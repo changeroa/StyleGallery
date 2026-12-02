@@ -15,6 +15,11 @@
       "lifecycle": "generated"
     },
     {
+      "repository_path": "CONTRIBUTING.md",
+      "domain": "shared",
+      "lifecycle": "stable"
+    },
+    {
       "repository_path": "DOMAINS.md",
       "domain": "shared",
       "lifecycle": "stable"
@@ -27,6 +32,11 @@
     {
       "repository_path": "GUIDE.md",
       "domain": "layout",
+      "lifecycle": "stable"
+    },
+    {
+      "repository_path": "README.ko.md",
+      "domain": "shared",
       "lifecycle": "stable"
     },
     {
@@ -313,6 +323,21 @@
       "repository_path": "design-terminology/typography-semantics.md",
       "domain": "design-terminology",
       "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "docs/cli.md",
+      "domain": "shared",
+      "lifecycle": "stable"
+    },
+    {
+      "repository_path": "docs/mcp.md",
+      "domain": "shared",
+      "lifecycle": "stable"
+    },
+    {
+      "repository_path": "docs/releasing.md",
+      "domain": "shared",
+      "lifecycle": "stable"
     },
     {
       "repository_path": "expression/anti-patterns.md",
@@ -1092,5 +1117,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:4a8e1a7764c9bbd7b50ff5b4274d474678ca8e390c6dafbff482436783ab702b"
+  "version_id": "sg:policy/material-admission-v2@sha256:bf19dbd60bad4e8d008b30e4db7d1dea862a10e939749f9df3678d27033ae598"
 }

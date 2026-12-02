@@ -15,4 +15,5 @@ Evidence references describe what sources and artifacts can support. They do not
 - [Blind design A/B evaluation](design-ab.md) - Compare guidance and baseline builds with anonymous captures, multiple judges, and separate machine failure counts.
 - [Design rationale](design-rationale.md) - Rationale and argument-structure references.
 - [Tokens](tokens.md) - Design token evidence and limits.
+- [Pattern contract audit](pattern-contract-audit.md) - Maps pattern document metadata, validator checks, and human review responsibilities.
 - [Search, metadata, and polyhierarchy](search-metadata-polyhierarchy.md) - Retrieval benchmark, metadata dictionary, and search adoption decision.

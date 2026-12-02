@@ -213,6 +213,8 @@ fs.writeFileSync(
     "description: Generated index of layout-gallery patterns.",
     "---",
     "",
+    "[Back to README](README.md) · Previous: [Layout Planning Guide](GUIDE.md) · Next: [StyleGallery Domains](DOMAINS.md)",
+    "",
     "# Layout Pattern Catalog",
     "",
     "Primary role: pattern lookup.",
