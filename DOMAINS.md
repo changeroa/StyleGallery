@@ -4,6 +4,8 @@ title: StyleGallery Domains
 description: Canonical domain ownership, scope, lifecycle, page membership, and provenance policy.
 ---
 
+[Back to README](README.md) · Previous: [Layout Pattern Catalog](CATALOG.md) · Next: [Layout](layout/index.md) and the other domain READMEs
+
 # StyleGallery Domains
 
 Primary role: domain manifest.

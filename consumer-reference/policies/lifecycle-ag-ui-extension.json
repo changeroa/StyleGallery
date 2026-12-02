@@ -94,8 +94,8 @@
         "scripts/test-lifecycle-disposition.mjs",
         "scripts/validate-lifecycle-disposition.mjs"
       ],
-      "scanned_file_count": 661,
-      "scanned_paths_content_id": "sha256:8a4fa1cd71711f1e347ed48c7ce27dd8b916143565e5aa61cf6692d054e3a008"
+      "scanned_file_count": 667,
+      "scanned_paths_content_id": "sha256:314d2be700eb8cc922e95b208470278ce9df1f0a0a4e1d934afaefe46427449d"
     },
     "implementation": {
       "path": "scripts/agent-native/v2/extensions/agui-projection.mjs",
@@ -115,8 +115,8 @@
           "start": 1,
           "end": 180
         },
-        "file_sha256": "f8beb0cfabd13d1b2aa6029b9dde9a9fece7d3fd0a23f496aeb522cdbf4305d2",
-        "content_id": "sha256:f8beb0cfabd13d1b2aa6029b9dde9a9fece7d3fd0a23f496aeb522cdbf4305d2",
+        "file_sha256": "9ea66c1069b9662951a462da8c1dc560bf6116d9700ff55f9069d38b2bc503c6",
+        "content_id": "sha256:9ea66c1069b9662951a462da8c1dc560bf6116d9700ff55f9069d38b2bc503c6",
         "reference_lines": [
           22
         ],
@@ -129,14 +129,14 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 235
+          "end": 237
         },
-        "file_sha256": "87dafd4ffbe53978ef16edd75834ff6c95ce31025a40445132b6b03eeaed3902",
-        "content_id": "sha256:87dafd4ffbe53978ef16edd75834ff6c95ce31025a40445132b6b03eeaed3902",
+        "file_sha256": "ebbb49bafaa3bcd1db69116dda8157321f008747c489b503e7f7d4ef2abfb466",
+        "content_id": "sha256:ebbb49bafaa3bcd1db69116dda8157321f008747c489b503e7f7d4ef2abfb466",
         "reference_lines": [
-          28,
-          92,
-          94
+          30,
+          94,
+          96
         ],
         "reference_kinds": [
           "documentation_reference"
@@ -203,13 +203,13 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 394
+          "end": 399
         },
-        "file_sha256": "83ae7a7d30be6cac7f2bf93b260b5130572fd8e29b3a2ac603459c34f9b23f84",
-        "content_id": "sha256:83ae7a7d30be6cac7f2bf93b260b5130572fd8e29b3a2ac603459c34f9b23f84",
+        "file_sha256": "1bf74f18683411b878dc5a122e41193fbba93d3fed4f80dbc62864a3fe802f80",
+        "content_id": "sha256:1bf74f18683411b878dc5a122e41193fbba93d3fed4f80dbc62864a3fe802f80",
         "reference_lines": [
-          255,
-          271
+          260,
+          276
         ],
         "reference_kinds": [
           "forwarder_path",
@@ -479,10 +479,10 @@
       "role": "installed_package_exposure",
       "lines": {
         "start": 1,
-        "end": 394
+        "end": 399
       },
-      "file_sha256": "83ae7a7d30be6cac7f2bf93b260b5130572fd8e29b3a2ac603459c34f9b23f84",
-      "content_id": "sha256:83ae7a7d30be6cac7f2bf93b260b5130572fd8e29b3a2ac603459c34f9b23f84"
+      "file_sha256": "1bf74f18683411b878dc5a122e41193fbba93d3fed4f80dbc62864a3fe802f80",
+      "content_id": "sha256:1bf74f18683411b878dc5a122e41193fbba93d3fed4f80dbc62864a3fe802f80"
     },
     "forwarding": {
       "path": "scripts/agent-native/agui-projection.mjs",

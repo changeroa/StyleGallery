@@ -76,12 +76,12 @@ function requireRootRoles() {
   for (const [relative, role] of rootRoles) {
     requireIncludes(relative, role);
   }
-  requireIncludes("README.md", "## Repository Entry Roles");
-  requireIncludes("README.md", "## Task Routes");
-  requireIncludes("README.md", "## Link Policy");
-  requireIncludes("README.md", "Navigation links");
-  requireIncludes("README.md", "Citation links");
-  requireIncludes("README.md", "Dependency links");
+  requireIncludes("GUIDE.md", "## Repository Entry Roles");
+  requireIncludes("GUIDE.md", "## Task Routes");
+  requireIncludes("CONTRIBUTING.md", "## Link Policy");
+  requireIncludes("CONTRIBUTING.md", "Navigation links");
+  requireIncludes("CONTRIBUTING.md", "Citation links");
+  requireIncludes("CONTRIBUTING.md", "Dependency links");
   requireIncludes("quality/index.md", "## Tree-Test Findability QA");
   requireIncludes("README.md", "[Consumer Reference](consumer-reference/index.md)");
   requireIncludes("index.md", "[Consumer reference](consumer-reference/index.md)");
@@ -95,10 +95,10 @@ function requireRootRoles() {
 }
 
 function requireTaskRoutes() {
-  const content = stripFencedCodeBlocks(read("README.md"));
+  const content = stripFencedCodeBlocks(read("GUIDE.md"));
   const section = content.split("## Task Routes")[1]?.split("\n## ")[0] ?? "";
   const routeRows = section.split("\n").filter((line) => /^\| `[^`]+` \| \[[^\]]+\]\([^)]+\) \|/.test(line));
-  if (routeRows.length < 10) failures.push(`README.md: expected at least 10 task route rows, found ${routeRows.length}`);
+  if (routeRows.length < 10) failures.push(`GUIDE.md: expected at least 10 task route rows, found ${routeRows.length}`);
 }
 
 function requireDomainRoutes() {

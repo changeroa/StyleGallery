@@ -21,8 +21,13 @@ Primary role: OKF bundle map.
 - [Consumer reference](consumer-reference/index.md) - Shared non-domain receiver contract for declared repository-local JSON records or reasoned non-applicability.
 - [Agent-Native StyleGallery](consumer-reference/agent-native/README.md) - Machine-facing identity, retrieval, operation, CLI, read-only MCP, task projection, and governed-learning contracts.
 - [Consumer migration readiness](design-engineering/consumer-migration-readiness.md) - Experimental Design Engineering method for consumer-owned conformance, runtime proof, and source-bound page evidence.
-- [Repository guide](README.md) - StyleGallery domain routes, shared policy, and Layout authoring principles.
-- [Layout planning guide](GUIDE.md) - Pre-design entry point for choosing and composing StyleGallery Layout patterns.
+- [Repository guide](README.md) - StyleGallery purpose, quick start, entry points by purpose, and the numbered documentation reading order.
+- [Korean repository guide](README.ko.md) - Korean version of the repository guide with the same structure.
+- [Contributing](CONTRIBUTING.md) - Link, CSS, class-naming, and token policies, the pattern contract, the verification matrix, and local checks.
+- [CLI reference](docs/cli.md) - Every `stylegallery` command, option, and search mode.
+- [MCP server and agent setup](docs/mcp.md) - Connecting Claude Code, Codex, and OmO, and configuring `stylegallery-mcp`.
+- [Releasing](docs/releasing.md) - npm Trusted Publishing release procedure.
+- [Layout planning guide](GUIDE.md) - Pre-design entry point for choosing and composing StyleGallery Layout patterns, plus repository entry roles, task routes, domain workflows, and worked examples.
 - [Webpage generation workflow](guides/webpage-generation-workflow.md) - Intake-to-implementation workflow for homepage and webpage creation.
 - [Documentation mode taxonomy](guides/documentation-mode-taxonomy.md) - Primary documentation modes, hybrid decisions, and task routing.
 - [Controlled vocabulary](guides/vocabulary.md) - Canonical terminology, aliases, deprecated terms, and scannability rules.

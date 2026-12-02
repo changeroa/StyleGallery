@@ -6,6 +6,8 @@ scheduled_stale_audit: deferred
 scheduled_evidence_audit: active_advisory
 ---
 
+[Back to README](README.md) · Previous: [Contributing](CONTRIBUTING.md) · Next: [Releasing](docs/releasing.md)
+
 # Governance, Lifecycle, And Docs-As-Code
 
 Primary role: governance reference.
