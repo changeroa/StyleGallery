@@ -25,7 +25,7 @@ Primary role: repository guide.
 
 ## Quick Start
 
-Requires Node.js 22 or newer.
+Requires Node.js 22+.
 
 ```sh
 npx stylegallery setup --dry-run                             # preview: install the search skill, register stylegallery-mcp
@@ -34,7 +34,7 @@ npx stylegallery search "sticky header"                      # find candidates
 npx stylegallery read sg:layout/sticky-header --section css  # read only the section you need
 ```
 
-Every command prints JSON. Options: [CLI reference](docs/cli.md). What `setup` changes: [MCP server and agent setup](docs/mcp.md).
+Every command prints JSON. Options: [CLI reference](docs/cli.md). Setup details: [MCP server and agent setup](docs/mcp.md).
 
 ## Start Here
 
@@ -42,6 +42,7 @@ Every command prints JSON. Options: [CLI reference](docs/cli.md). What `setup` c
 | --- | --- |
 | Connect StyleGallery to your agent | [MCP server and agent setup](docs/mcp.md) |
 | Find a pattern for a screen | [Layout Planning Guide](GUIDE.md) |
+| Hand work to an agent (Korean) | [에이전트에게 StyleGallery 맡기는 법](docs/agent-handoff.md) |
 | Contribute a pattern or document | [Contributing](CONTRIBUTING.md) |
 
 ## Domains
@@ -55,13 +56,13 @@ Every command prints JSON. Options: [CLI reference](docs/cli.md). What `setup` c
 | [Design Terminology](design-terminology/index.md) | Comparative design-term definitions, term families, and cross-system conflict cases for named systems. |
 | [Expression](expression/index.md) | Art direction for finished pages: direction briefs, named directions with values, visual technique recipes, and brand-study policy. |
 
-What each domain does not own: [StyleGallery Domains](DOMAINS.md).
+Not owned by each domain: [StyleGallery Domains](DOMAINS.md).
 
 [Consumer Reference](consumer-reference/index.md) is shared non-domain infrastructure for optional consumer-owned reference handoffs. It carries schema, routing, provenance, and evidence metadata without owning profiles, visual values, components, or a seventh domain.
 
 ## Documentation
 
-Read in this order the first time:
+Reading order:
 
 1. [Layout Planning Guide](GUIDE.md): read first. It classifies a screen before you pick patterns and holds the entry roles, task routes, domain workflows, and examples.
 2. [Layout Pattern Catalog](CATALOG.md) and [StyleGallery Domains](DOMAINS.md): read when you know the spatial problem (Catalog) or need to know which domain owns a question (Domains).

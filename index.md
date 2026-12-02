@@ -25,6 +25,7 @@ Primary role: OKF bundle map.
 - [Korean repository guide](README.ko.md) - Korean version of the repository guide with the same structure.
 - [Contributing](CONTRIBUTING.md) - Link, CSS, class-naming, and token policies, the pattern contract, the verification matrix, and local checks.
 - [CLI reference](docs/cli.md) - Every `stylegallery` command, option, and search mode.
+- [Handing StyleGallery work to agents](docs/agent-handoff.md) - Korean guide for non-designers: what to pass per request type, example prompts, and how to check that results stay consistent.
 - [MCP server and agent setup](docs/mcp.md) - Connecting Claude Code, Codex, and OmO, and configuring `stylegallery-mcp`.
 - [Releasing](docs/releasing.md) - npm Trusted Publishing release procedure.
 - [Layout planning guide](GUIDE.md) - Pre-design entry point for choosing and composing StyleGallery Layout patterns, plus repository entry roles, task routes, domain workflows, and worked examples.
