@@ -42,6 +42,7 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 | --- | --- |
 | 에이전트에 StyleGallery 연결하기 | [MCP server and agent setup](docs/mcp.md) |
 | 화면에 맞는 패턴 찾기 | [Layout Planning Guide](GUIDE.md) |
+| 에이전트에게 화면 작업 맡기기 | [에이전트에게 StyleGallery 맡기는 법](docs/agent-handoff.md) |
 | 패턴이나 문서 기여하기 | [Contributing](CONTRIBUTING.md) |
 
 ## 도메인
