@@ -74,6 +74,8 @@ Implementation handoff: `consumer_reference: consumer-reference/agent-native/reg
 Consumer reference: declared
 Consumer reference record: consumer-reference/agent-native/registry.json
 
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Transition Stability Conditions](../../ui-verification/transition-stability.md), [UI State Guidance And Next Actions](../../ui-verification/state-design.md).
+
 ## Navigation
 
 Parent: [Interaction Lab](README.md).

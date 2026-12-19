@@ -488,6 +488,7 @@ input {
 .domain-motion { --card-color: var(--coral); }
 .domain-engineering { --card-color: var(--cyan); }
 .domain-platform { --card-color: var(--purple); }
+.domain-verification { --card-color: var(--yellow); }
 
 .domain-card-head {
   align-items: start;

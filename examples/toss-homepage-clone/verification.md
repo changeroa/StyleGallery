@@ -42,3 +42,5 @@ Consumer reference: not_applicable
 Consumer reference reason: This standalone clone verification selects no consumer-reference profile or record.
 
 No design-terminology records were used.
+
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Krug Usability Review](../../ui-verification/usability-review.md).

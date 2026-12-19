@@ -1038,6 +1038,66 @@
       "repository_path": "showcase/README.md",
       "domain": "shared",
       "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/behavior-flow-tests.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/browser-evidence.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/client-runtime-review.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/exploratory-qa.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/index.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/sources.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/state-design-cases.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/state-design.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/transition-stability-tests.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/transition-stability.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/usability-review.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "ui-verification/usability-user-testing.md",
+      "domain": "ui-verification",
+      "lifecycle": "experimental"
     }
   ],
   "exclusions": [
@@ -1117,5 +1177,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:bf19dbd60bad4e8d008b30e4db7d1dea862a10e939749f9df3678d27033ae598"
+  "version_id": "sg:policy/material-admission-v2@sha256:4ac26142dcfa717b92c6c704c761212091d42428bc96ff7bee96bac2bc2bf2c2"
 }

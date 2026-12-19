@@ -20,6 +20,7 @@ export const requiredCodeowners = [
   "/design-engineering/ @changeroa",
   "/platform-guides/ @changeroa",
   "/expression/ @changeroa",
+  "/ui-verification/ @changeroa",
   "/showcase/ @changeroa",
   "/consumer-reference/ @changeroa",
   "/consumer-reference/baselines/ @changeroa",

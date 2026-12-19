@@ -10,7 +10,7 @@ description: Governed gallery of portable interface knowledge organized by domai
   <img width="1774" height="887" alt="ChatGPT Image 2026년 9월 17일 오후 04_28_00" src="https://github.com/user-attachments/assets/a5ce35c0-546a-4e19-9d79-751a51c5e103" />
 </p>
 
-A governed gallery of portable interface knowledge for coding agents: layout patterns, recipes, motion, design engineering, platform guides, design terminology, and expression, searchable from a CLI or an MCP server.
+A governed gallery of portable interface knowledge for coding agents: layout patterns, recipes, motion, design engineering, platform guides, design terminology, expression, and UI verification, searchable from a CLI or an MCP server.
 
 [한국어](README.ko.md) · [Guide](GUIDE.md) · [Catalog](CATALOG.md) · [CLI reference](docs/cli.md) · [MCP server](docs/mcp.md) · [Contributing](CONTRIBUTING.md)
 
@@ -55,10 +55,11 @@ Every command prints JSON. Options: [CLI reference](docs/cli.md). Setup details:
 | [Platform Guides](platform-guides/index.md) | Bounded comparison with named platform conventions. |
 | [Design Terminology](design-terminology/index.md) | Comparative design-term definitions, term families, and cross-system conflict cases for named systems. |
 | [Expression](expression/index.md) | Art direction for finished pages: direction briefs, named directions with values, visual technique recipes, and brand-study policy. |
+| [UI Verification](ui-verification/index.md) | Verifying product UI work: state guidance, client runtime review, flow tests, browser evidence, transition stability, exploratory QA, and usability review, with one verdict and evidence contract. |
 
 Not owned by each domain: [StyleGallery Domains](DOMAINS.md).
 
-[Consumer Reference](consumer-reference/index.md) is shared non-domain infrastructure for optional consumer-owned reference handoffs. It carries schema, routing, provenance, and evidence metadata without owning profiles, visual values, components, or a seventh domain.
+[Consumer Reference](consumer-reference/index.md) is shared non-domain infrastructure for optional consumer-owned reference handoffs. It carries schema, routing, provenance, and evidence metadata without owning profiles, visual values, components, or an eighth domain.
 
 ## Documentation
 
@@ -73,6 +74,7 @@ Reading order:
    - [Platform Guides](platform-guides/index.md)
    - [Design Terminology](design-terminology/index.md)
    - [Expression](expression/index.md)
+   - [UI Verification](ui-verification/index.md)
 4. [CLI reference](docs/cli.md) and [MCP server and agent setup](docs/mcp.md): read when you run StyleGallery from a terminal or connect it to an agent.
 5. [Contributing](CONTRIBUTING.md) and [Governance, Lifecycle, And Docs-As-Code](GOVERNANCE.md): read before you change a pattern, document, generator, or validator.
 

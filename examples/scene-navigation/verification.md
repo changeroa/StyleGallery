@@ -40,3 +40,5 @@ Implementation handoff: `consumer_reference: not_applicable` because these stand
 
 Consumer reference: not_applicable
 Consumer reference reason: These example-local observations select no consumer profile or canonical evidence record.
+
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Transition Stability Conditions](../../ui-verification/transition-stability.md).
