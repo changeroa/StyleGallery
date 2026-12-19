@@ -4,7 +4,7 @@ Domain classification: design-engineering. Lifecycle: `experimental`.
 
 ## Repository Boundary
 
-State management is a Design Engineering topic, not a seventh domain. It owns consumer UI decisions about authoritative values, events, effects, reconciliation, and lifetime. Layout continues to own spatial composition; Motion owns optional presentation timing. Server transaction protocols, universal library rankings, and shared component implementations are outside this collection.
+State management is a Design Engineering topic, not an eighth domain. It owns consumer UI decisions about authoritative values, events, effects, reconciliation, and lifetime. Layout continues to own spatial composition; Motion owns optional presentation timing. Server transaction protocols, universal library rankings, and shared component implementations are outside this collection.
 
 ## Reusable Method
 

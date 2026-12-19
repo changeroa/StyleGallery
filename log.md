@@ -1,5 +1,17 @@
 # StyleGallery Log
 
+## 2026-12-19
+
+Understood as: add UI Verification (UI 검증) as a seventh governed domain at `ui-verification/`, built from the owner's ui-verification skill bundle.
+
+- `ui-verification/index.md` is the domain hub: the question-to-document table and the shared verdict, evidence, severity, and reporting rules every leaf assumes. Eleven local leaves follow the bundle's references (state guidance and regression cases, client runtime review UI-01 to UI-08, behavior flow tests, browser evidence, transition stability and its test methods, exploratory QA with HAR, Krug usability review, moderated user testing, and sources). Bodies were translated from the Korean source into English like the rest of the corpus; Korean aliases and questions keep Korean search working. Korean-body drafts crowded Korean lexical search (heldout h13) and the must-pass ep06, so the English translation and tightened aliases restore `eval:search` to the baseline Hit@5 0.9213 with identical misses. The hub's browser-tool rule no longer names one tool.
+- Registered in the domain manifest, root routes, guides, governance rows and ownership, CODEOWNERS, validators and their fixtures, Material v2 identity, admission, search roots and schemas, the package inventory, and the example homepage's domain list. Domain-count sentences move to seven governed domains and an eighth-domain boundary. Material v2 admits 219 documents.
+- Example verification records gain one link line to the matching UI Verification pages; their observations are unchanged.
+- The domain-count sentence changes `quality/evidence/executable-evidence.md`, so its sealed hash in the page-evidence adoption record and its validator constant were refreshed. This seal refresh needs owner approval before merge.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds a documentation domain and selects no consumer-reference profile or record.
+
 ## 2026-10-20
 
 Understood as: release `stylegallery@0.1.19`, fixing remaining audit false positives without hiding accessibility failures.

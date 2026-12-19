@@ -18,27 +18,27 @@ const referenceDocuments = [
 const requiredCrossDomainStrings = [
   {
     relative: "guides/vocabulary.md",
-    required: "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, root routing, and `domain` frontmatter on governed leaves.",
+    required: "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, root routing, and `domain` frontmatter on governed leaves.",
     failure: "guides/vocabulary.md: missing canonical domain vocabulary list",
   },
   {
     relative: "quality/index.md",
-    required: "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, and Expression claims are admissible.",
+    required: "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, and UI Verification claims are admissible.",
     failure: "quality/index.md: missing canonical domain quality scope",
   },
   {
     relative: "README.md",
-    required: "without owning profiles, visual values, components, or a seventh domain",
+    required: "without owning profiles, visual values, components, or an eighth domain",
     failure: "README.md: missing canonical Consumer Reference boundary",
   },
   {
     relative: "quality/index.md",
-    required: "without classifying it as a seventh domain",
+    required: "without classifying it as an eighth domain",
     failure: "quality/index.md: missing canonical Consumer Reference boundary",
   },
   {
     relative: "quality/evidence/executable-evidence.md",
-    required: "Six governed domains and their declared leaves are reachable and attributed.",
+    required: "Seven governed domains and their declared leaves are reachable and attributed.",
     failure: "quality/evidence/executable-evidence.md: missing canonical domain validator coverage",
   },
 ];
@@ -166,6 +166,23 @@ export const canonicalDomains = [
       { path: "expression/anti-patterns.md", provenance: "external", sourcePath: "skills/taste-skill/references/tells.md" },
     ],
   },
+  {
+    slug: "ui-verification",
+    label: "UI Verification",
+    leaves: [
+      { path: "ui-verification/state-design.md", provenance: "local" },
+      { path: "ui-verification/state-design-cases.md", provenance: "local" },
+      { path: "ui-verification/client-runtime-review.md", provenance: "local" },
+      { path: "ui-verification/behavior-flow-tests.md", provenance: "local" },
+      { path: "ui-verification/browser-evidence.md", provenance: "local" },
+      { path: "ui-verification/transition-stability.md", provenance: "local" },
+      { path: "ui-verification/transition-stability-tests.md", provenance: "local" },
+      { path: "ui-verification/exploratory-qa.md", provenance: "local" },
+      { path: "ui-verification/usability-review.md", provenance: "local" },
+      { path: "ui-verification/usability-user-testing.md", provenance: "local" },
+      { path: "ui-verification/sources.md", provenance: "local" },
+    ],
+  },
 ];
 export const domainRegistry = canonicalDomains;
 
@@ -232,8 +249,8 @@ function checkManifest() {
     && content.includes(`snapshot \`${revision}\``)
     && content.includes("## Shared Non-Domain Infrastructure")
     && content.includes("[Consumer Reference](consumer-reference/index.md)")
-    && content.includes("infrastructure outside the six-domain contract")
-    && content.includes("cannot add a seventh domain row");
+    && content.includes("infrastructure outside the seven-domain contract")
+    && content.includes("cannot add an eighth domain row");
 
   for (const domain of domains) {
     const domainRow = domainRows.find((row) => row[0] === domain.label);

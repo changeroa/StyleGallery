@@ -312,7 +312,19 @@
     "scripts/stylegallery-cli.mjs",
     "scripts/stylegallery-setup.mjs",
     "showcase/README.md",
-    "skills/stylegallery-search/SKILL.md"
+    "skills/stylegallery-search/SKILL.md",
+    "ui-verification/behavior-flow-tests.md",
+    "ui-verification/browser-evidence.md",
+    "ui-verification/client-runtime-review.md",
+    "ui-verification/exploratory-qa.md",
+    "ui-verification/index.md",
+    "ui-verification/sources.md",
+    "ui-verification/state-design-cases.md",
+    "ui-verification/state-design.md",
+    "ui-verification/transition-stability-tests.md",
+    "ui-verification/transition-stability.md",
+    "ui-verification/usability-review.md",
+    "ui-verification/usability-user-testing.md"
   ],
   "bin": {
     "sg-material": "scripts/legacy-sg-material.mjs",

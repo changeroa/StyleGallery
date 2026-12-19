@@ -54,3 +54,5 @@ Consumer reference: not_applicable
 Consumer reference reason: This example-local verification does not select a consumer-reference profile or canonical evidence record.
 
 No design-terminology records were used.
+
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Transition Stability Test Methods](../../ui-verification/transition-stability-tests.md).
