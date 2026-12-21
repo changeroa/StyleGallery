@@ -29,7 +29,7 @@ const sentinels = [
   "scripts/sg-mcp-shadow.mjs",
 ];
 const mandatory = ["README.md", "package.json"];
-const legalDocuments = ["LICENSE", "LICENSE-DOCS", "NOTICE"];
+const legalDocuments = ["LICENSE", "docs/LICENSE-CC-BY-4.0.txt", "NOTICE"];
 const stickyPaths = [
   "patterns/split-sidebar/sticky-aside.md",
   "patterns/viewport-shell/sticky-header.md",

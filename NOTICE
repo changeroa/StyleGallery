@@ -3,9 +3,12 @@ Copyright (c) 2026 IYEN
 
 Licensing of this repository is split by kind of content:
 
-- Source code: MIT License, see LICENSE.
+- Source code: MIT License, see LICENSE. This covers scripts, CLI and MCP
+  server implementations, the website and server code under `site/`,
+  validators, and test code.
 - Documentation: Creative Commons Attribution 4.0 International, see
-  LICENSE-DOCS.
+  docs/LICENSE-CC-BY-4.0.txt. This covers the Markdown documentation, pattern
+  and recipe prose, and domain documents.
 
 Third-party material
 
