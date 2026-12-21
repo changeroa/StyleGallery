@@ -68,7 +68,7 @@ Record each required check item from applying this page as pass, fail, unverifie
 
 ## Source, License, And Attribution
 
-Locally authored. Adapted to the repository's document conventions and translated into English from `references/usability-user-testing.md` (2026-11-23 revision) of the `ui-verification` verification bundle maintained by the StyleGallery owner, written in Korean; the judgment criteria in the body are unchanged. External literature is summarized, not copied; per-source applicability is in [UI Verification Sources And Scope](sources.md). Documentation is licensed under [LICENSE-DOCS](../LICENSE-DOCS).
+Locally authored. Adapted to the repository's document conventions and translated into English from `references/usability-user-testing.md` (2026-11-23 revision) of the `ui-verification` verification bundle maintained by the StyleGallery owner, written in Korean; the judgment criteria in the body are unchanged. External literature is summarized, not copied; per-source applicability is in [UI Verification Sources And Scope](sources.md). Documentation is licensed under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt).
 
 ## IA Navigation
 

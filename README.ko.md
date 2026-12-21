@@ -111,4 +111,4 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 
 ## 라이선스
 
-소스 코드는 MIT License([LICENSE](LICENSE))를 따릅니다. 문서는 Creative Commons Attribution 4.0 International([LICENSE-DOCS](LICENSE-DOCS))을 따릅니다. 외부 출처에서 가져온 자료는 원래 권리를 유지합니다. [NOTICE](NOTICE)와 [External Adaptation Contract](DOMAINS.md#external-adaptation-contract)를 참고하세요.
+소스 코드는 MIT License([LICENSE](LICENSE))를 따릅니다. 문서는 Creative Commons Attribution 4.0 International([CC BY 4.0](docs/LICENSE-CC-BY-4.0.txt))을 따릅니다. 외부 출처에서 가져온 자료는 원래 권리를 유지합니다. [NOTICE](NOTICE)와 [External Adaptation Contract](DOMAINS.md#external-adaptation-contract)를 참고하세요.
