@@ -2,11 +2,11 @@
 type: Domain Guide
 title: Text Input And Internationalization
 description: Design composition-aware editing, explicit text units, bidirectional content, and locale-bound presentation without corrupting user input.
-aliases: ["IME","composition events","RTL","bidi","한글 입력","입력기 조합"]
+aliases: ["IME","composition events","RTL","bidi","한글 입력","입력기 조합","search matching"]
 domain: design-engineering
 lifecycle: experimental
 provenance_kind: local
-reviewed_on: 2026-09-21
+reviewed_on: 2026-12-21
 ---
 
 # Text Input And Internationalization
@@ -50,6 +50,28 @@ Local policy: preserve the browser's in-progress composition. Do not move focus,
 
 The exact native event order is a target observation, not prescribed here. Test the real IME in each supported browser/OS; synthetic composition events do not recreate the operating system's input method. Use [latest request wins](state-management/patterns/latest-request-wins.md) for replaceable reads.
 
+### Filtering While Composition Is Open
+
+Composition is not limited to Hangul, kana, or Han input. The handwriting example in [UI Events](https://www.w3.org/TR/uievents/#events-compositionevents) holds the Latin words "test" and "text" in one composition session, and a phone keyboard may hold a Latin word the same way. A live filter that ignores all input while `isComposing` is true can therefore appear dead until the word is committed.
+
+Local proposal for a filter over data the page already holds: wait for commit when the composing text contains a script whose intermediate form is misleading, such as an unfinished Hangul syllable, and filter normally when it contains only Latin text. Apply the final value on `compositionend`, because no `input` event is guaranteed after it. A server-backed search may choose to wait in both cases. Keep the Enter and candidate rules above unchanged.
+
+This proposal comes from one trial that used simulated composition in Chromium. It was not checked with a real Android or Korean input method.
+
+### Matching A Typed Query
+
+Decide which differences a search ignores, write the rule down, and apply one function to both the query and the searched text. Otherwise `Sticky header`, `sticky-header`, and `sticky  header` can return different results for the same intent.
+
+| Difference | Local starting point for names and tags | Boundary |
+| --- | --- | --- |
+| Composed and decomposed Hangul or accents | Normalize both sides to NFC. | [UAX #15](https://www.unicode.org/reports/tr15/) defines this canonical equivalence. |
+| Letter case | Compare case-folded text. | Case mapping can depend on language; see [Character Model: String Matching](https://www.w3.org/TR/charmod-norm/). |
+| Leading, trailing, and repeated spaces | Trim and collapse. | Do not rewrite the text in the field. |
+| Space, hyphen, and underscore | Treat as the same separator. | Keep them distinct for codes and identifiers where they carry meaning. |
+| No separator at all | Decide explicitly, especially for Korean, where spacing often varies. | Removing separators can join unrelated words into a false match. |
+
+Keep the boundary between searched fields so that a query cannot match across the end of one field and the start of the next. The original query stays visible and is the value to store or share. The separator rows are local proposals, not requirements of the linked sources.
+
 ### Text Units And Limits
 
 For a visible “characters remaining” count, decide what users should perceive as one unit, then compare that policy with the backend limit. A grapheme count cannot guarantee that a byte-limited service accepts the value. Show the relevant limit rather than truncating silently after submission.
@@ -78,13 +100,13 @@ One code point is not necessarily one perceived character. A keypress is not the
 
 ## Verification Contract
 
-The proposed cases cover real composition, candidate selection, paste, undo/redo, replacement selection, autofill, server rejection, mixed direction, and locale change with an unfinished draft. Bind observed input and submitted data to the same scenario; independently inspect the accepted backend value where that claim matters.
+The proposed cases cover real composition, a Latin word held in composition, spelling variants of one query, candidate selection, paste, undo/redo, replacement selection, autofill, server rejection, mixed direction, and locale change with an unfinished draft. Bind observed input and submitted data to the same scenario; independently inspect the accepted backend value where that claim matters.
 
 Record both intended and observed event/selection outcomes, without storing private user input in diagnostic artifacts. The examples above are test data proposals; no IME, browser, or backend execution is claimed. Re-review after editor, formatter, runtime, or locale-policy changes.
 
 ## Source, License, And Attribution
 
-Locally authored synthesis of the linked primary sources, inspected 2026-09-21. No upstream examples are reproduced. `consumer_reference: not_applicable` because no consumer editor record is selected.
+Locally authored synthesis of the linked primary sources, inspected 2026-09-21; UI Events, UAX #15, and Character Model: String Matching were read 2026-12-21 for the filtering and matching sections. No upstream examples are reproduced. `consumer_reference: not_applicable` because no consumer editor record is selected.
 
 ## IA Navigation
 

@@ -62,6 +62,8 @@ Do not guess timing by waiting a fixed duration; wait for an observable event or
 
 For responsive web with no specified device, check desktop 1440×900 and narrow mobile 390×844 CSS px by default, and if the product supports dark mode, check light and dark as a pair. These are representative values, not certification values for every device. If any size or theme in the default range was not checked, state in the report what was skipped and why, and exclude the skipped conditions from the verified scope. A mobile-size check does not prove real-device keyboard and touch behavior, and only the conditions actually run go into the results.
 
+When the change affects responsive layout, the default pair is not enough. Add 320 CSS px, the width used by WCAG 2.2 [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) for vertically scrolling content, and both sides of each width where the layout changes. Check that no control extends past the viewport edge as well as that the page does not scroll sideways, and look at the capture: an overflow check can pass while a control is cut off.
+
 #### Safety boundary
 
 This domain is verification guidance; it grants no authority to install or run tools, change code, file external issues, deploy, or send external messages. A review request extends to findings and suggested fixes, and changes are made within the approved scope only when implementation was requested.

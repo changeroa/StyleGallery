@@ -2,12 +2,12 @@
 type: Domain Guide
 title: Faceted Filter Selection
 description: Make applied filters visible and removable while matching selection logic to the user's search task.
-aliases: ["faceted filters","applied filters","filter chips","OR filter values"]
+aliases: ["faceted filters","applied filters","filter chips","OR filter values","facet counts"]
 questions: ["How should multiple filter values combine and remain visible?"]
 domain: design-engineering
 lifecycle: experimental
 provenance_kind: local
-reviewed_on: 2026-10-19
+reviewed_on: 2026-12-21
 ---
 
 # Faceted Filter Selection
@@ -31,6 +31,9 @@ Users forget hidden constraints and mistake a narrowed result set for the entire
 3. Local proposal: provide one clear-all action when multiple optional constraints are active. Define which mandatory scope it cannot remove.
 4. Choose immediate application or an explicit Apply action from measured query cost and task behavior. Keep draft choices distinct from applied choices.
 5. Update the count and list from the same accepted request. Preserve the query and selected filters on no results; offer reversible broadening.
+6. Local proposal: when an option shows a count, make it the number of results the user would get by choosing that option now. Apply the current query and the selections in every other facet, and leave out the selections in the option's own facet. If a count means something else, such as the whole catalog, say so beside it.
+
+For rule 6, take a query that matches four items: two red and medium, one red and small, one blue and small. With red selected, the size facet shows medium 2 and small 1. The color facet still shows red 3 and blue 1, because switching to blue would give one result. In a facet that allows several values, define whether the count is for that value alone or for the combined selection. Compute counts and results from the same accepted state, as in [Derived State](../state-management/patterns/derived-state.md).
 
 ### Evidence
 
@@ -78,11 +81,11 @@ OR within every group is wrong for queries such as "contains all these ingredien
 
 ## Verification Contract
 
-Proposed checks: two values in one facet, two facet types, direct URL, Back, clear-one, clear-all, zero results, obsolete response, and mobile sheet dismissal. Accessibility requires labeled groups, keyboard removal, stable focus after removal, and concise announced result updates for dynamic changes. No consumer execution is claimed. Re-review on query logic or application-policy changes.
+Proposed checks: two values in one facet, two facet types, each displayed count against the results after choosing that option, direct URL, Back, clear-one, clear-all, zero results, obsolete response, and mobile sheet dismissal. Accessibility requires labeled groups, keyboard removal, stable focus after removal, and concise announced result updates for dynamic changes. No consumer execution is claimed. Re-review on query logic or application-policy changes.
 
 ## Source, License, And Attribution
 
-Locally authored synthesis and fragment; primary sources rechecked 2026-10-19, no upstream samples copied. `consumer_reference: not_applicable` because no consumer search record is selected.
+Locally authored synthesis and fragment; primary sources rechecked 2026-10-19, no upstream samples copied. The count rule was added 2026-12-21 from one small search-screen trial and has no external source. `consumer_reference: not_applicable` because no consumer search record is selected.
 
 ## IA Navigation
 

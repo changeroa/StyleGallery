@@ -6,7 +6,7 @@ aliases: ["loading state","spinner","skeleton","progress indicator","로딩 상�
 domain: design-engineering
 lifecycle: experimental
 provenance_kind: local
-reviewed_on: 2026-10-19
+reviewed_on: 2026-12-21
 ---
 
 # Loading, Progress, And Feedback
@@ -62,6 +62,18 @@ The editor submits a snapshot. Connectivity drops after the server may have rece
 
 Keep the submitted snapshot distinct from edits made while saving. A successful acknowledgement for the earlier snapshot cannot mark the newer draft saved. Compose [submitted snapshot](state-management/patterns/submitted-snapshot.md) with [draft and baseline](state-management/patterns/draft-and-baseline.md).
 
+### Failed Or Late Images
+
+When a card has its text but not its image, treat it as a partial result: keep the text usable and give the image slot its own state.
+
+- Reserve the slot at its final size, so that pending, failed, and loaded states do not move the card.
+- On the image's `error` event, show a short message and a retry button inside the slot. Do not leave a blank slot that looks loaded, and do not report the failure only in a toast.
+- A time limit chosen by the page is not a failure reported by the browser. After it passes, the message may say that the image is taking too long, but keep listening: a later `load` for the same source must replace the message with the image.
+- While a retry runs, block a second press without dropping keyboard focus. Give the retry button a name that identifies the item.
+- Ignore a result that belongs to an earlier source or attempt.
+
+The [HTML image model](https://html.spec.whatwg.org/multipage/images.html) defines the `load` and `error` events; the slot treatment is a local proposal. Decorative images do not need a retry control.
+
 ### Indicator Choice And Time Boundaries
 
 Extend this owner rather than creating a second loading-state catalog. A skeleton is useful only when the eventual structure is sufficiently predictable; keep placeholders stationary under reduced motion and reserve realistic space. A spinner conveys indeterminate waiting, not a completion percentage. Prefer real progress when completed and total work are meaningful. None of these choices proves shorter perceived waiting for the current task.
@@ -105,13 +117,13 @@ A spinner cannot prove ongoing backend work. A good INP cannot prove a successfu
 
 ## Verification Contract
 
-The unexecuted scenario set includes immediate completion, slow completion, stale success, stale error, partial response, cancelled request, lost acknowledgement, retry, unmount, and reduced motion. Observe focus and announcements as well as the displayed status.
+The unexecuted scenario set includes immediate completion, slow completion, stale success, stale error, partial response, failed image, image that loads after the time limit, cancelled request, lost acknowledgement, retry, unmount, and reduced motion. Observe focus and announcements as well as the displayed status.
 
 For latency claims, collect a timestamp for input, first useful presentation, authoritative result, and final presentation where each is observable. Name the clock boundary; client and server timestamps cannot be subtracted without a supported synchronization method. Separate local repeatable scenarios from field distributions. Re-review after request policy, feedback ownership, or instrumentation changes.
 
 ## Source, License, And Attribution
 
-Locally authored synthesis. The linked specifications and first-party performance guidance were inspected 2026-09-21. No source samples are reproduced. `consumer_reference: not_applicable` because no consumer request or evidence record is selected.
+Locally authored synthesis. The linked specifications and first-party performance guidance were inspected 2026-09-21; the HTML image model was read 2026-12-21. No source samples are reproduced. `consumer_reference: not_applicable` because no consumer request or evidence record is selected.
 
 ## IA Navigation
 

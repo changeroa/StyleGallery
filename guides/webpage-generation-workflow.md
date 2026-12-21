@@ -154,6 +154,42 @@ Ignore from image:
 
 Do not treat a generated image as proof of usability, accessibility, or brand fit. It is a visual reference that still needs quality gates and real implementation verification.
 
+### Scene Set For One Interactive Screen
+
+One reference image shows one moment. When an interactive screen will be built from images, plan a set of scenes before generating any of them. Choose the layout first with one image per candidate, using the same content and the same visual styling in each so that only the layout differs. Then plan scenes for the chosen layout in four groups:
+
+- Base: the ordinary filled state, once per layout state worth drawing, such as wide and narrow. Settle these first.
+- Time axis: what changes while the user waits or continues, such as first entry, partly loaded, loaded, scrolled, and settled.
+- Event axis: what changes because something happened, such as open, select, mistyped input, failure, no results, and undo.
+- Extremes: very long text, very many items, exactly one item, and missing optional values.
+
+Take the states from the [UI State Guidance](../ui-verification/state-design.md) table rather than inventing them. Replace a scene that cannot occur on this screen and record why. A screen that filters data it already holds has no refetching scene.
+
+Write one row per scene before generating:
+
+| Scene and viewport | What happened | What changes | What stays | What disappears | Rule used |
+| --- | --- | --- | --- | --- | --- |
+
+Produce later scenes by editing the base image, and put the changes, stays, and disappears cells in the prompt. Compare each result with the base in the regions that must stay. Mark sample data as sample data in the table. Keep a list of visible defects per image so that the implementer does not copy them.
+
+### Widths To Draw And Widths To Check
+
+Draw the layout states, not every width. Images at one wide and one narrow viewport say nothing about the widths between and below them. After implementation, check the [Layout verification matrix](../layout/index.md#verification-matrix), which starts at `320px`, and both sides of every change point in the brief.
+
+### When The Image, Scene Table, And Behavior Disagree
+
+Settle behavior rules in writing before drawing: what a count means, what a query matches, and what each clear action removes. An image cannot decide them, and a number drawn in an image is not a requirement.
+
+When the sources still disagree, use this order and record the decision:
+
+1. Agreed product behavior and accessibility requirements.
+2. The scene table and layout brief, including their stated constraints.
+3. The image, for region placement, hierarchy, and approximate spacing.
+
+Take exact color, type, and spacing values from the product's tokens. If a disagreement changes what the user can do or understand, ask the decision owner instead of applying the order silently, and correct the scene table.
+
+These three subsections are a local proposal from one trial on one small search screen, not a measured method. In that trial, mockups at 1440 and 390 CSS px settled region placement and named states that are easy to skip. The two layout defects found after implementation were at 320 and about 600 CSS px, and several drawn filter counts contradicted the agreed behavior. No comparison with a code-first build was run.
+
 ## Implementation Handoff
 
 Before implementation, hand off a compact contract:
