@@ -205,8 +205,8 @@
           "start": 1,
           "end": 411
         },
-        "file_sha256": "a655d5b7aff1525a240df4fd0aa990a28c093c2205ec85c98b3f7b541097e125",
-        "content_id": "sha256:a655d5b7aff1525a240df4fd0aa990a28c093c2205ec85c98b3f7b541097e125",
+        "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
+        "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
         "reference_lines": [
           260,
           276
@@ -329,8 +329,8 @@
           "start": 1,
           "end": 303
         },
-        "file_sha256": "7f2f6d5548d35f6d9738bb1a123cc8cf93285b55ccd283957cdc20f4a665a51b",
-        "content_id": "sha256:7f2f6d5548d35f6d9738bb1a123cc8cf93285b55ccd283957cdc20f4a665a51b",
+        "file_sha256": "b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
+        "content_id": "sha256:b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
         "reference_lines": [
           55
         ],
@@ -438,8 +438,8 @@
           "start": 1,
           "end": 303
         },
-        "file_sha256": "7f2f6d5548d35f6d9738bb1a123cc8cf93285b55ccd283957cdc20f4a665a51b",
-        "content_id": "sha256:7f2f6d5548d35f6d9738bb1a123cc8cf93285b55ccd283957cdc20f4a665a51b"
+        "file_sha256": "b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
+        "content_id": "sha256:b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2"
       }
     ],
     "docs_and_registry": [
@@ -481,8 +481,8 @@
         "start": 1,
         "end": 411
       },
-      "file_sha256": "a655d5b7aff1525a240df4fd0aa990a28c093c2205ec85c98b3f7b541097e125",
-      "content_id": "sha256:a655d5b7aff1525a240df4fd0aa990a28c093c2205ec85c98b3f7b541097e125"
+      "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
+      "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa"
     },
     "forwarding": {
       "path": "scripts/agent-native/agui-projection.mjs",
