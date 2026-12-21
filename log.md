@@ -1,5 +1,20 @@
 # StyleGallery Log
 
+## 2026-12-21
+
+Understood as: add the guidance that had to be decided by judgment while one small search screen was rebuilt from image mockups. Existing pages are extended; no page, domain, or pattern is added.
+
+- `guides/webpage-generation-workflow.md`: a scene set for one interactive screen (base, time axis, event axis, extremes) with a scene table, which widths to draw and which to check, and an order for settling disagreements between image, scene table, and behavior.
+- `ui-verification/index.md`: responsive layout changes add 320 CSS px and both sides of each change point to the default 1440 and 390 pair.
+- `ui-verification/client-runtime-review.md`: UI-06 covers new HTML served with an old cached stylesheet or script, with content-versioned URLs as the usual fix.
+- `design-engineering/evidence-patterns/faceted-filters.md`: what a facet count means under the current query and the other facets.
+- `design-engineering/text-input-and-internationalization.md`: live filtering while composition is open, including Latin words, and matching across Unicode form, case, spaces, and hyphens.
+- `design-engineering/loading-and-feedback.md`: a failed or late thumbnail keeps its slot, offers retry, and accepts a late load.
+- Guidance that rests only on this trial is marked as a local proposal. Clearing filters without clearing the query was already covered by Faceted Filter Selection and Empty States, so nothing was added for it.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change extends general guidance and selects no consumer-reference profile or record.
+
 ## 2026-12-19
 
 Understood as: add UI Verification (UI 검증) as a seventh governed domain at `ui-verification/`, built from the owner's ui-verification skill bundle.

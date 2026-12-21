@@ -7,7 +7,7 @@ questions: ["Which client code paths can make the UI show a wrong result?", "요
 domain: ui-verification
 lifecycle: experimental
 provenance_kind: local
-reviewed_on: 2026-12-19
+reviewed_on: 2026-12-21
 ---
 
 # Client Runtime Defect Review
@@ -62,6 +62,10 @@ Check whether semantic elements and event handling can break keyboard activation
 
 Check browser API availability and exceptions, storage denial and quota exceedance, and initial-value differences between server and client and hydration. Trace refresh, deep links, back/forward, session changes in other tabs, and reconnection through to the actual state owner. Confirm framework/platform version behavior from primary sources. Do not invent unsupported environments and turn them into contract requirements.
 
+When a change alters markup together with its stylesheet or script, check whether a returning visitor can receive the new HTML with an old cached asset. Compare the `Cache-Control` headers of the document and of each asset. During `max-age` a browser can reuse the stored file without asking, and `stale-while-revalidate` lets it keep serving the old file for a further stated period while it refetches in the background. If an asset keeps the same URL across releases, this mix is reachable even when both files are correct on the server.
+
+The usual fix is a URL that changes with the file's content, such as a build-time content hash. A hand-maintained version needs a check that fails when the file changes and the version does not. Versioning fixes new HTML with an old asset; it does not stop already cached HTML from requesting the old URL, so decide whether that URL must keep working. Reproduce the case by loading the new HTML with the previous asset at each layout state. A test in a fresh browser profile cannot show it.
+
 ##### UI-07: Value Conversion at the Client Boundary
 
 Trace how dates and time zones, locales, numeric units, and identifiers transform between display values, draft state, storage, and API payloads. Do not assume the string shown on screen round-trips; check the parser and serializer. Where the contract requires it, preserve absence of a value distinctly from 0 or empty input. Translation quality and line breaking on screen are outside this rule's scope.
@@ -87,6 +91,8 @@ Write findings as unconfirmed candidates, and if context needed for judgment is 
 - [React effects and cleanup](https://react.dev/reference/react/useEffect)
 - [HTML form control infrastructure](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html)
 - [W3C accessibility guidance](https://www.w3.org/WAI/WCAG22/quickref/)
+- [HTTP Caching, RFC 9111](https://www.rfc-editor.org/rfc/rfc9111.html) and [stale-while-revalidate, RFC 5861](https://www.rfc-editor.org/rfc/rfc5861.html)
+- [MDN HTTP caching guide, cache busting](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching)
 
 ## Opinionated Guidance
 
@@ -106,7 +112,7 @@ Record each required check item from applying this page as pass, fail, unverifie
 
 ## Source, License, And Attribution
 
-Locally authored. Adapted to the repository's document conventions and translated into English from `references/client-runtime-review.md` (2026-11-23 revision) of the `ui-verification` verification bundle maintained by the StyleGallery owner, written in Korean; the judgment criteria in the body are unchanged. External literature is summarized, not copied; per-source applicability is in [UI Verification Sources And Scope](sources.md). Documentation is licensed under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt).
+Locally authored. Adapted to the repository's document conventions and translated into English from `references/client-runtime-review.md` (2026-11-23 revision) of the `ui-verification` verification bundle maintained by the StyleGallery owner, written in Korean. The judgment criteria from that source are unchanged; the cached-asset check in UI-06 was added in this repository on 2026-12-21 from the linked HTTP caching sources. External literature is summarized, not copied; per-source applicability is in [UI Verification Sources And Scope](sources.md). Documentation is licensed under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt).
 
 ## IA Navigation
 
