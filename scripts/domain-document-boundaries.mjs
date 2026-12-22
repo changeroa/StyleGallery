@@ -15,14 +15,30 @@ function walkMarkdown(dir) {
   });
 }
 
+function referenceCollectionMembers(root, collection) {
+  if (!collection) return [];
+  const index = path.join(root, collection.index);
+  if (!fs.existsSync(index)) return [];
+  const destinations = markdownLinkDestinations(fs.readFileSync(index, "utf8"));
+  return destinations.filter((target) => collection.member.test(target))
+    .map((target) => path.posix.join(path.posix.dirname(collection.index), target));
+}
+
 function undeclaredDomainDocumentFailures(root, domains) {
   return domains.flatMap((domain) => {
-    const declared = new Set([`${domain.slug}/index.md`, ...domain.leaves.map(([leaf]) => leaf), ...(domain.referenceDocuments ?? [])]);
-    return walkMarkdown(path.join(root, domain.slug)).flatMap((absolute) => {
+    const declared = new Set([
+      `${domain.slug}/index.md`,
+      ...domain.leaves.map(([leaf]) => leaf),
+      ...(domain.referenceDocuments ?? []),
+      ...referenceCollectionMembers(root, domain.referenceCollection),
+    ]);
+    const missingIndex = domain.referenceCollection && !fs.existsSync(path.join(root, domain.referenceCollection.index));
+    const failures = missingIndex ? [`${domain.referenceCollection.index}: missing reference collection index`] : [];
+    return failures.concat(walkMarkdown(path.join(root, domain.slug)).flatMap((absolute) => {
       const relative = path.relative(root, absolute);
       if (generatedReference.test(relative) || declared.has(relative)) return [];
       return [`${relative}: undeclared governed domain document`];
-    });
+    }));
   });
 }
 

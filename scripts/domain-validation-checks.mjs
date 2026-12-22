@@ -49,8 +49,15 @@ export function createDomainValidationChecks({
         failures.push(`${relative}: missing leaf route ${target}`);
       }
     }
-    if (domain.referenceDocuments?.length > 0 && !content.includes("[Reference Profiles](reference-profiles/index.md)")) {
+    if (domain.slug === "design-engineering" && domain.referenceDocuments?.length > 0
+        && !content.includes("[Reference Profiles](reference-profiles/index.md)")) {
       failures.push(`${relative}: missing reference profile route`);
+    }
+    if (domain.referenceCollection) {
+      const target = path.posix.relative(domain.slug, domain.referenceCollection.index);
+      if (!markdownLinkDestinations(content).includes(target)) {
+        failures.push(`${relative}: missing reference collection route ${target}`);
+      }
     }
   }
 

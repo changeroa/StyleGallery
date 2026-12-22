@@ -31,6 +31,7 @@ Out of scope: layout mechanics and scroll ownership (Layout), timing, interrupti
 | Add the finishing detail of edge-fade masks, rounded clips, wipes, blur-in, and hairlines. | [Masks, Clips, And Hairlines](techniques/surface-detail.md) |
 | Check a generated page for AI-slop looks: headline-only gradient screens, emoji icons, soft shadows, static links, fake calls to action. | [AI-Slop UI Anti-Patterns](anti-patterns.md) |
 | Find a finished brand study to learn from, and the lessons 54 studies taught. | [Study Atlas](study-atlas.md) |
+| Browse examples of visual expression across 1,000 website captures. | [Site Classification](site-classification/index.md) |
 | Reinterpret a real brand as an unofficial study. | [Brand Studies](brand-studies.md) |
 
 Build the result in [Showcase](../showcase/README.md) and add motion from [Motion techniques](../motion/techniques/scroll-choreography.md).

@@ -430,6 +430,13 @@ for (const route of ["state-management/index.md", "state-management/recipes/inde
     ? `${line.slice(0, -2)}, \`design-engineering/${route}\` |` : line).join("\n");
 }
 
+const classificationIndex = "expression/site-classification/index.md";
+baseFiles[classificationIndex] = "# Site Classification\n\n- [C001](c001.md)\n";
+baseFiles["expression/site-classification/c001.md"] = "# Example classification\n";
+baseFiles["expression/index.md"] += "\n- [Site Classification](site-classification/index.md)\n";
+baseFiles["DOMAINS.md"] = baseFiles["DOMAINS.md"].split("\n").map((line) => line.includes("| `expression/index.md` |")
+  ? `${line.slice(0, -2)}, \`${classificationIndex}\` |` : line).join("\n");
+
 const cases = [
   { name: "empty_manifest", mutate: ["DOMAINS.md", baseFiles["DOMAINS.md"], "# Empty manifest\n"], expect: "DOMAINS.md: missing canonical domain contract" },
   { name: "manifest_extra_domain", mutate: ["DOMAINS.md", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |\n| Other | [Other](other/index.md) | `experimental` |"], expect: "DOMAINS.md: missing canonical domain contract" },
@@ -448,6 +455,7 @@ const cases = [
   { name: "manifest_missing_expression_row", mutate: ["DOMAINS.md", "| Expression | [Expression](expression/index.md) | `experimental` |\n", ""], expect: "DOMAINS.md: missing canonical domain contract" },
   { name: "missing_expression_hub", omit: ["expression/index.md"], expect: "expression/index.md: missing file" },
   { name: "missing_expression_leaf", omit: ["expression/techniques/webgl-hero.md"], expect: "expression/techniques/webgl-hero.md: missing file" },
+  { name: "undeclared_site_classification", add: ["expression/site-classification/c999.md", "# Unlisted category\n"], expect: "expression/site-classification/c999.md: undeclared governed domain document" },
   { name: "undeclared_expression_leaf", add: ["expression/directions/rogue.md", "# Rogue\n"], expect: "expression/directions/rogue.md: undeclared governed domain document" },
   { name: "expression_leaf_wrong_domain", mutate: ["expression/brand-studies.md", "domain: expression", "domain: platform-guides"], expect: "expression/brand-studies.md: domain platform-guides does not match expression" },
   { name: "unreachable_expression_domain", mutate: ["README.md", "- [Expression](expression/index.md)\n", ""], expect: "README.md: missing [Expression](expression/index.md)" },

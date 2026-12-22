@@ -143,6 +143,11 @@ export const canonicalDomains = [
   {
     slug: "expression",
     label: "Expression",
+    referenceDocuments: ["expression/site-classification/index.md"],
+    referenceCollection: {
+      index: "expression/site-classification/index.md",
+      member: /^c\d{3}\.md$/,
+    },
     leaves: [
       { path: "expression/direction-brief.md", provenance: "local" },
       { path: "expression/brand-studies.md", provenance: "local" },
