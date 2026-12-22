@@ -48,6 +48,20 @@ Mood: a well-made independent magazine. Off-white paper, heavy grotesk display, 
 | Images | One picture or drawn plate per spread and at least one per screen ([Image Weight](../techniques/image-weight.md)), duotone via `mix-blend-mode: multiply` over `--spot`, or grayscale plus [halftone](../techniques/grain-and-texture.md#halftone) |
 | Motion density | Few entrances, crisp: 0.6-0.8s, `--ease-out`, line-by-line reveals, one horizontal marquee of headlines, and underline or color responses on every link and card at 150-250ms |
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 6 |
+| Open area | At least 45% |
+| Density | Medium |
+| First screen holds | Name and navigation, headline, one standfirst, one button or read link, one plate, one mono label |
+| Moves below the fold | Story indexes, the headline marquee, secondary plates, inset panels, contributor lists |
+
 ## Opinionated Guidance
 
 Light editorial pages die from timidity, but the cure is pictures and a strict grid, not size. Give every spread an image, let one headline break the grid, and keep everything else strictly on it.

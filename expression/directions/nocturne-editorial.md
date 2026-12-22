@@ -56,6 +56,20 @@ Mood: a city at 3am seen through glass. Dark ground, warm glowing accents, overs
 | Imagery | A picture, drawn scene, or live product surface on every screen, framed with a rounded clip and an edge-fade mask where it bleeds into the ground ([Image Weight](../techniques/image-weight.md), [Masks, Clips, And Hairlines](../techniques/surface-detail.md)) |
 | Motion density | One entrance sequence, three to four scroll scenes, one ambient loop, and responsive states on every link, card, tab, and media frame at 150-300ms. Easing `expo.out`, entrances 0.6-0.9s, 0.06s word stagger |
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 60% |
+| Density | Low |
+| First screen holds | Name and navigation, headline, one dim supporting line, one button, one framed picture or scene |
+| Moves below the fold | Secondary stories, card pairs, credits, marquees, the ghost button |
+
 ## Opinionated Guidance
 
 Use the gradient only on one italic word per headline; used on whole sentences it turns into a gaming UI. Keep body copy dim and let imagery and display type share the contrast. A dark page with only type and an aurora reads empty after the first screen; give every screen something to look at.

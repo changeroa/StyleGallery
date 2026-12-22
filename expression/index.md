@@ -13,6 +13,7 @@ Out of scope: layout mechanics and scroll ownership (Layout), timing, interrupti
 | Task | Route |
 | --- | --- |
 | Decide what a page should feel like before building it. | [Expression Direction Brief](direction-brief.md) |
+| Choose an expression direction, then find a matching category and reference captures. | [Choose a Direction From Site Captures](direction-brief.md#choose-a-direction-from-site-captures) |
 | Start from a complete dark editorial system. | [Nocturne Editorial Direction](directions/nocturne-editorial.md) |
 | Start from a complete light, warm, print-like system. | [Warm Print Direction](directions/warm-print.md) |
 | Add glowing, drifting color behind content. | [Gradient Atmosphere](techniques/gradient-atmosphere.md) |
@@ -31,6 +32,7 @@ Out of scope: layout mechanics and scroll ownership (Layout), timing, interrupti
 | Add the finishing detail of edge-fade masks, rounded clips, wipes, blur-in, and hairlines. | [Masks, Clips, And Hairlines](techniques/surface-detail.md) |
 | Check a generated page for AI-slop looks: headline-only gradient screens, emoji icons, soft shadows, static links, fake calls to action. | [AI-Slop UI Anti-Patterns](anti-patterns.md) |
 | Find a finished brand study to learn from, and the lessons 54 studies taught. | [Study Atlas](study-atlas.md) |
+| Browse examples of visual expression across 1,000 website captures. | [Site Classification](site-classification/index.md) |
 | Reinterpret a real brand as an unofficial study. | [Brand Studies](brand-studies.md) |
 
 Build the result in [Showcase](../showcase/README.md) and add motion from [Motion techniques](../motion/techniques/scroll-choreography.md).

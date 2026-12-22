@@ -52,6 +52,20 @@ The direction is distilled from the showcase studies of Linear, Raycast, Resend,
 | Keyboard | Visible shortcut chips (`kbd`) that actually work on the page |
 | Motion density | One typed or streamed sequence on first view, blur-in for arriving text, and hover responses on about 140 elements at 100-160ms (`color`, `background`, `filter`); no ambient loops except a caret. The studies transitioned about 10 elements at 300ms. See [Measured Expression Benchmarks](../measured-benchmarks.md) |
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 6 |
+| Open area | At least 45% |
+| Density | Medium |
+| First screen holds | Name and navigation, headline, one supporting line, one button, one working product pane, one install command or shortcut hint |
+| Moves below the fold | Feature grids, customer logos, code-sample tabs, shortcut lists, version history, a second product pane |
+
 ## Opinionated Guidance
 
 Ship a keyboard path. Every developer-tool study that felt right made its mock respond to keys: the Raycast palette filters as you type and Enter runs the demo, the Linear board moves an issue with shortcuts. A mock you can only look at reads as a screenshot.

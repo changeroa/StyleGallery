@@ -30,7 +30,7 @@ The JSON file is the source of the exact rules. It defines the shared terms once
 
 ### Evidence grades
 
-Every entry records `first_seen` as an ISO calendar date: the date its id first entered this repository, not the date someone believes the visual device originated. All current ids were introduced by commit `edded3eb698625f9013b58da4cc45dc0d98ea2ee` on 2026-10-19. Preserve that date when revising an entry.
+Every entry records `first_seen` as an ISO calendar date: the date its id first entered this repository, not the date someone believes the visual device originated. Ids dated 2026-10-19 were introduced by commit `edded3eb698625f9013b58da4cc45dc0d98ea2ee`; `slop.overloaded-first-screen` was added on 2026-12-23. Preserve that date when revising an entry.
 
 `evidence_grade` describes the support for the rule, separately from its detection kind:
 
@@ -39,7 +39,7 @@ Every entry records `first_seen` as an ISO calendar date: the date its id first 
 - `consensus-opinion`: an unmeasured concern named in at least three independent skill collections; name those collections before assigning it. Repetition is not measurement.
 - `owner-taste`: a maintainer preference or contextual review judgment without that measurement or documented independent consensus.
 
-The existing machine rules retain `measured-baseline`; their QA-derived operational cutoffs, including emoji and CTA checks, are local policy choices, not separately measured strong/weak effects. Rhythm review also uses our measured baseline. Copy, proof, and gradient-text review conservatively use `owner-taste`; their contextual judgments have no direct calibration here. No current entry claims `measured-differential` or `consensus-opinion`. Both opinion grades must remain `detectable: review` with severity `review`, never machine errors.
+The existing machine rules retain `measured-baseline`; their QA-derived operational cutoffs, including emoji and CTA checks, are local policy choices, not separately measured strong/weak effects. Rhythm review also uses our measured baseline. Copy, proof, gradient-text, and first-screen review conservatively use `owner-taste`; their contextual judgments have no direct calibration here. No current entry claims `measured-differential` or `consensus-opinion`. Both opinion grades must remain `detectable: review` with severity `review`, never machine errors.
 
 ### Machine Entries
 
@@ -74,6 +74,20 @@ The existing machine rules retain `measured-baseline`; their QA-derived operatio
 | `slop.generic-copy` | Generic marketing copy | With the product name removed, can a reader tell what the product does, for whom, and what is different? |
 | `slop.fabricated-proof` | Fabricated social proof | Is every logo, quote, rating, and number sourced, or visibly marked as illustrative? |
 | `slop.uniform-section-rhythm` | Uniform section rhythm | Do sections differ in length, density, and opener so the page is paced? |
+| `slop.overloaded-first-screen` | Overloaded first screen | Does the first screen carry one message, one primary button, and no more elements than its direction's first-screen budget allows? |
+
+### What To Leave Out
+
+For `slop.overloaded-first-screen`, check the first screen against the [First-Screen Budget](direction-brief.md#first-screen-budget) and leave these out unless one of them is the message:
+
+- A second offer, notice, or announcement beside the headline.
+- A second filled button.
+- Rows of cards, product tiles, category tabs, ranks, or badges.
+- Statistics, logos, ratings, and other proof.
+- Extra pictures that repeat what the main one already shows.
+- Labels above the headline and captions that only restate it.
+
+Move each item to a named later screen. Do not shrink everything until it fits.
 
 ### Taste-Skill Adaptations
 

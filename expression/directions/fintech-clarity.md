@@ -55,6 +55,20 @@ The direction is distilled from the showcase studies of Toss, KakaoBank, Toss Ba
 | Motion density | Count-ups on first view, one scroll-scrubbed product reveal, and responsive states on about 80 elements (buttons, links, tabs, cards) at 300ms; no ambient loops |
 | Measured medians | 11 originals, 2026-09-28: body 14px, largest 58px, display tracking -0.009em, 9.6 viewports long, about 35 masked or clipped elements, 9% gradient area. See [Measured Expression Benchmarks](../measured-benchmarks.md) |
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 55% |
+| Density | Low |
+| First screen holds | Name and navigation, headline, one supporting line, one button, one figure or product panel |
+| Moves below the fold | Fee tables, calculators, partner logos, security badges, secondary figures, app-store links |
+
 ## Opinionated Guidance
 
 Make one number interactive. The strongest studies each let the visitor change an input and watch a figure respond: the Wise converter shows fee, rate, and arrival in reading order; the Revolut hero switches currencies; the Rivian and Tesla estimators, although not fintech, borrow the same move. A calculator converts better than a paragraph about savings.

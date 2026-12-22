@@ -15,6 +15,44 @@ Primary role: art-direction handoff template.
 
 This brief records one product page's direction. Its values belong to that page or to a named direction. They never become reusable Layout values, and they are not consumer-reference tokens.
 
+## Choose A Direction From Site Captures
+
+Write down the product type, intended audience and the impression or action that matters on the first screen. Choose the question that best matches that priority. When two directions fit, use the one that supports the primary visitor task and compare its colour, type, density, image weight and motion cues with the assets you have.
+
+| Question | Direction | Category and example capture | Leave out of the first screen |
+| --- | --- | --- | --- |
+| Does the visitor need to remember a campaign or character? | [Campaign Pop](site-classification/direction-campaign.md) | Character-led → [C002 Comic Character Pop](site-classification/c002.md) → `sesamestreet.org` / Poster-scale launch → [C009 Big-Type Campaign Wall](site-classification/c009.md) → `roland.com` | Other promotions, product line-ups, schedules |
+| Does a buyer need to understand the product before taking action? | [Product Story](site-classification/direction-product-story.md) | Interface-led tour → [C084 Rounded Product Tour](site-classification/c084.md) → `sketch.com` / Technical evaluation → [C096 Dark Technical Grid](site-classification/c096.md) → `postman.com` | Benefit cards, customer logos, a second product view |
+| Should shoppers compare products or notice an offer? | [Retail Browse](site-classification/direction-retail-browse.md) | Small assortment → [C017 Soft White Product Grid](site-classification/c017.md) → `cosrx.com` / Dense marketplace → [C018 Dense Marketplace Shelf](site-classification/c018.md) → `rakuten.co.jp` | Product grid, prices, category tabs, ranks, badges |
+| Should the visitor inspect images, objects or spaces in a quiet frame? | [Light Image Gallery](site-classification/direction-light-gallery.md) | Exhibition with context → [C027 Gallery Editorial Scroll](site-classification/c027.md) → `guggenheim.org` / Captioned image gallery → [C028 Quiet Gallery Caption](site-classification/c028.md) → `worldpressphoto.org` | Other works, thumbnails, long captions |
+| Should a broad audience recognise an institution and find an official answer? | [Public Information](site-classification/direction-public-information.md) | Institutional overview → [C035 Institutional Plainspoken](site-classification/c035.md) → `europa.eu` / Text-led public reference → [C039 Plain Public Reference](site-classification/c039.md) → `gov.uk` | Notice lists, department grids, statistics |
+| Should visitors choose or read a story? | [Print Editorial](site-classification/direction-print-editorial.md) | Long features → [C075 Long-Form Magazine](site-classification/c075.md) → `newscientist.com` / Dense news edition → [C080 Dense Print Broadsheet](site-classification/c080.md) → `nikkei.com` | Every story except the lead, ranks, section indexes |
+| Should letterforms or a short statement set the identity? | [Type-Led Statement](site-classification/direction-type-led.md) | Letterform comparison → [C053 Type Specimen Index](site-classification/c053.md) → `grillitype.com` / One bright headline → [C054 Light Type Monument](site-classification/c054.md) → `swisstypefaces.com` | Supporting paragraphs, project lists, image plates |
+| Should repeat visitors scan many destinations, listings or media items? | [Service Discovery](site-classification/direction-service-discovery.md) | Control-led service → [C061 Dense Service Console](site-classification/c061.md) → `korail.com` / Image-led discovery → [C058 Dense Discovery Grid](site-classification/c058.md) → `itch.io` | Listing grid, category directory, notices |
+| Should a large dark scene convey scale or atmosphere? | [Cinematic Media Stage](site-classification/direction-cinematic-stage.md) | One full-bleed scene → [C066 Monumental Full-Bleed](site-classification/c066.md) → `nio.com` / Several framed scenes → [C069 Rounded Media Showroom](site-classification/c069.md) → `blueorigin.com` | Specifications, further scenes, news |
+| Can visitors start the primary task on the first screen? | [Focused Utility](site-classification/direction-focused-utility.md) | One search input → [C044 Bare Text Utility](site-classification/c044.md) → `google.com` / Working map canvas → [C047 Functional Tool Canvas](site-classification/c047.md) → `openstreetmap.org` | Suggestions, categories, feature explanations |
+
+Open the direction for the full category list. Inspect the chosen category's examples, record the specific treatment to borrow in the brief's `reference` field, then fill in the values below. The examples describe captured desktop pages.
+
+## First-Screen Budget
+
+Direction documents say what to add. This budget says when to stop. Set it before choosing elements, then drop or move whatever does not fit. The default is one message per screen.
+
+| Budget | Default | How to count |
+| --- | --- | --- |
+| Messages | 1 | Claims a visitor must take in. A supporting line that explains the headline is the same message; a second offer, notice, or statistic is another |
+| Primary buttons | 1 | Filled or otherwise dominant actions. A second action is a text link or moves below |
+| Distinct elements | At most 5 | Name and navigation together count as one while they sit in one row at the top, at body scale; a name set as large as the headline is a second message. Every other headline, text block, control, picture, card, tile, badge, or statistic counts as one each, so a row of four cards is four |
+| Open area | At least 50% | Share of the screen with no text, control, or framed picture on it. The calm part of a full-bleed picture counts as open |
+| Density | Low | Low is up to 5 elements, medium is 6 to 8, high is 9 or more. No direction uses high on the first screen |
+| Moves below the fold | Everything else | Name each item and the screen it moves to, so it is placed rather than lost |
+
+The first screen is the first 1440x900 on desktop and the first 390x844 on a phone. On a phone, keep the message and the button and let the picture crop. Each direction document sets its own numbers; use them in place of these defaults. A dense direction such as [Korean Service](directions/korean-service.md) is dense from the second screen on.
+
+When the budget is full, a new element must replace one. Remove in this order: badges and labels, statistics, secondary actions, extra pictures, then the supporting line.
+
+These numbers are a maintainer rule for starting work, not a measured benchmark.
+
 ## Reusable Method
 
 A strong one-shot page comes from committing to a few specific choices. Fill every field with an actual value; "modern" or "clean" is not a value.
@@ -24,6 +62,8 @@ subject: # what the page is for, in one sentence
 memory: # the one image or moment a visitor should remember
 reference: # a real site, film, print piece, or place, plus what to take from it
 register: # the voice of the copy, e.g. "late-night radio host, warm and dry"
+first_screen: # the one message, the one primary button, element limit, open area %, density
+leave_out: # what the first screen omits, and which later screen each item moves to
 type:
   display: # family, weight, tracking, line height, largest size
   body: # family, weight, size, line height
@@ -71,7 +111,7 @@ No palette, type pairing, or density is correct for every subject. A filled brie
 
 ## Verification Contract
 
-The brief is ready when every field has a concrete value, `imagery` names a slot for every screen, and `signature` names a specific move. The built page is verified by `node scripts/check-showcase.mjs --work <slug> --richness error`, which fails an empty screen, too few responsive elements, slow link transitions, and missing masks or hairlines, and by reviewing its screenshots against `memory` and `signature`.
+The brief is ready when every field has a concrete value, `imagery` names a slot for every screen, `signature` names a specific move, and the elements listed in `first_screen` fit the direction's budget. The built page is verified by `node scripts/check-showcase.mjs --work <slug> --richness error`, which fails an empty screen, too few responsive elements, slow link transitions, and missing masks or hairlines, and by reviewing its screenshots against `memory` and `signature`.
 
 ## Source, License, And Attribution
 
