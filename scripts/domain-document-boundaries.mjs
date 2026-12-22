@@ -19,9 +19,17 @@ function referenceCollectionMembers(root, collection) {
   if (!collection) return [];
   const index = path.join(root, collection.index);
   if (!fs.existsSync(index)) return [];
+  const directory = path.posix.dirname(collection.index);
   const destinations = markdownLinkDestinations(fs.readFileSync(index, "utf8"));
-  return destinations.filter((target) => collection.member.test(target))
-    .map((target) => path.posix.join(path.posix.dirname(collection.index), target));
+  const groups = destinations.filter((target) => collection.group?.test(target));
+  const members = destinations.filter((target) => collection.member.test(target));
+  for (const group of groups) {
+    const file = path.join(root, directory, group);
+    if (!fs.existsSync(file)) continue;
+    const links = markdownLinkDestinations(fs.readFileSync(file, "utf8"));
+    members.push(...links.filter((target) => collection.member.test(target)));
+  }
+  return [...groups, ...members].map((target) => path.posix.join(directory, target));
 }
 
 function undeclaredDomainDocumentFailures(root, domains) {

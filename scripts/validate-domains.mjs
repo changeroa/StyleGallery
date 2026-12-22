@@ -147,6 +147,7 @@ export const canonicalDomains = [
     referenceCollection: {
       index: "expression/site-classification/index.md",
       member: /^c\d{3}\.md$/,
+      group: /^direction-[a-z]+(?:-[a-z]+)*\.md$/,
     },
     leaves: [
       { path: "expression/direction-brief.md", provenance: "local" },

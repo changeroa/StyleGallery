@@ -15,6 +15,25 @@ Primary role: art-direction handoff template.
 
 This brief records one product page's direction. Its values belong to that page or to a named direction. They never become reusable Layout values, and they are not consumer-reference tokens.
 
+## Choose A Direction From Site Captures
+
+Write down the product type, intended audience and the impression or action that matters on the first screen. Choose the question that best matches that priority. When two directions fit, use the one that supports the primary visitor task and compare its colour, type, density, image weight and motion cues with the assets you have.
+
+| Question | Direction | Category and example capture |
+| --- | --- | --- |
+| Does the visitor need to remember a campaign or character? | [Campaign Pop](site-classification/direction-campaign.md) | Character-led → [C002 Comic Character Pop](site-classification/c002.md) → `sesamestreet.org` / Poster-scale launch → [C009 Big-Type Campaign Wall](site-classification/c009.md) → `roland.com` |
+| Does a buyer need to understand the product before taking action? | [Product Story](site-classification/direction-product-story.md) | Interface-led tour → [C084 Rounded Product Tour](site-classification/c084.md) → `sketch.com` / Technical evaluation → [C096 Dark Technical Grid](site-classification/c096.md) → `postman.com` |
+| Should shoppers compare products or notice an offer? | [Retail Browse](site-classification/direction-retail-browse.md) | Small assortment → [C017 Soft White Product Grid](site-classification/c017.md) → `cosrx.com` / Dense marketplace → [C018 Dense Marketplace Shelf](site-classification/c018.md) → `rakuten.co.jp` |
+| Should the visitor inspect images, objects or spaces in a quiet frame? | [Light Image Gallery](site-classification/direction-light-gallery.md) | Exhibition with context → [C027 Gallery Editorial Scroll](site-classification/c027.md) → `guggenheim.org` / Captioned image gallery → [C028 Quiet Gallery Caption](site-classification/c028.md) → `worldpressphoto.org` |
+| Should a broad audience recognise an institution and find an official answer? | [Public Information](site-classification/direction-public-information.md) | Institutional overview → [C035 Institutional Plainspoken](site-classification/c035.md) → `europa.eu` / Text-led public reference → [C039 Plain Public Reference](site-classification/c039.md) → `gov.uk` |
+| Should visitors choose or read a story? | [Print Editorial](site-classification/direction-print-editorial.md) | Long features → [C075 Long-Form Magazine](site-classification/c075.md) → `newscientist.com` / Dense news edition → [C080 Dense Print Broadsheet](site-classification/c080.md) → `nikkei.com` |
+| Should letterforms or a short statement set the identity? | [Type-Led Statement](site-classification/direction-type-led.md) | Letterform comparison → [C053 Type Specimen Index](site-classification/c053.md) → `grillitype.com` / One bright headline → [C054 Light Type Monument](site-classification/c054.md) → `swisstypefaces.com` |
+| Should repeat visitors scan many destinations, listings or media items? | [Service Discovery](site-classification/direction-service-discovery.md) | Control-led service → [C061 Dense Service Console](site-classification/c061.md) → `korail.com` / Image-led discovery → [C058 Dense Discovery Grid](site-classification/c058.md) → `itch.io` |
+| Should a large dark scene convey scale or atmosphere? | [Cinematic Media Stage](site-classification/direction-cinematic-stage.md) | One full-bleed scene → [C066 Monumental Full-Bleed](site-classification/c066.md) → `nio.com` / Several framed scenes → [C069 Rounded Media Showroom](site-classification/c069.md) → `blueorigin.com` |
+| Can visitors start the primary task on the first screen? | [Focused Utility](site-classification/direction-focused-utility.md) | One search input → [C044 Bare Text Utility](site-classification/c044.md) → `google.com` / Working map canvas → [C047 Functional Tool Canvas](site-classification/c047.md) → `openstreetmap.org` |
+
+Open the direction for the full category list. Inspect the chosen category's examples, record the specific treatment to borrow in the brief's `reference` field, then fill in the values below. The examples describe captured desktop pages.
+
 ## Reusable Method
 
 A strong one-shot page comes from committing to a few specific choices. Fill every field with an actual value; "modern" or "clean" is not a value.

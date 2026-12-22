@@ -13,6 +13,7 @@ Out of scope: layout mechanics and scroll ownership (Layout), timing, interrupti
 | Task | Route |
 | --- | --- |
 | Decide what a page should feel like before building it. | [Expression Direction Brief](direction-brief.md) |
+| Choose an expression direction, then find a matching category and reference captures. | [Choose a Direction From Site Captures](direction-brief.md#choose-a-direction-from-site-captures) |
 | Start from a complete dark editorial system. | [Nocturne Editorial Direction](directions/nocturne-editorial.md) |
 | Start from a complete light, warm, print-like system. | [Warm Print Direction](directions/warm-print.md) |
 | Add glowing, drifting color behind content. | [Gradient Atmosphere](techniques/gradient-atmosphere.md) |

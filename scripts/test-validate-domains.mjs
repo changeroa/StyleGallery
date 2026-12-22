@@ -431,7 +431,8 @@ for (const route of ["state-management/index.md", "state-management/recipes/inde
 }
 
 const classificationIndex = "expression/site-classification/index.md";
-baseFiles[classificationIndex] = "# Site Classification\n\n- [C001](c001.md)\n";
+baseFiles[classificationIndex] = "# Site Classification\n\n- [Campaign](direction-campaign.md)\n";
+baseFiles["expression/site-classification/direction-campaign.md"] = "# Campaign\n\n- [C001](c001.md)\n";
 baseFiles["expression/site-classification/c001.md"] = "# Example classification\n";
 baseFiles["expression/index.md"] += "\n- [Site Classification](site-classification/index.md)\n";
 baseFiles["DOMAINS.md"] = baseFiles["DOMAINS.md"].split("\n").map((line) => line.includes("| `expression/index.md` |")
