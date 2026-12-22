@@ -17,6 +17,22 @@ Use for portals, aggregators, communities and service directories. Returning use
 
 Use a neutral ground and one accent for sections or selected controls. A dark ground suits luminous media thumbnails. Keep labels compact, group many entries with rules or flat cards and scale imagery by how much it helps recognition. Use motion for filtering, selection or preview feedback.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 50% |
+| Density | Low on the first screen, high below it |
+| First screen holds | Name and navigation, one line saying what can be found here, one search or filter as the primary action, one hint, one featured item |
+| Moves below the fold | Listing grids, category directories, ranks, notices, tag clouds, feeds, secondary filters |
+
+Density belongs below the first screen, including for [C058 Dense Discovery Grid](c058.md), [C061 Dense Service Console](c061.md), and [C064 Flat Text Index](c064.md): their listings start with the second screen.
+
 ## Member Categories
 
 - [C056 Bright Accent Bulletin](c056.md) — Choose a bright accent bulletin when short notices need clear priority within a dense overview.

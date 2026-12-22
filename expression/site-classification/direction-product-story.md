@@ -17,6 +17,20 @@ Use for software, services and complex physical products whose prospective buyer
 
 Choose neutral grounds and a single accent, or alternate light and dark bands to mark chapters. Use a clear sans-serif hierarchy with readable supporting copy and medium density. Show the interface, product or proof at a size that can be read. Use motion to reveal the next step or demonstrate a specific feature.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 50% |
+| Density | Low |
+| First screen holds | Name and navigation, one proposition, one supporting line, one button, one product view |
+| Moves below the fold | Benefit cards, customer logos, comparison tables, further interface views, pricing |
+
 ## Member Categories
 
 - [C013 Two-Tone Gradient Story](c013.md) — Choose a two-tone gradient and paced chapters when a technical explanation needs a calm opening.

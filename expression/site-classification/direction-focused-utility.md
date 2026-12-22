@@ -17,6 +17,20 @@ Use for search, maps, translators, sign-in and first-run entry points. Visitors 
 
 Use a plain ground, a compact sans-serif hierarchy and one action accent. Keep the entry area sparse and give any working canvas most of the space. Use imagery only for the task or necessary orientation. Use motion for input feedback, progress and changes in results.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 4 |
+| Open area | At least 65% |
+| Density | Low |
+| First screen holds | Name and navigation, one prompt, one input whose submit is the primary button, one hint; a working canvas replaces the prompt and hint |
+| Moves below the fold | Recent items, suggestions, categories, feature explanations, app promotion |
+
 ## Member Categories
 
 - [C044 Bare Text Utility](c044.md) — Choose a bare text or search surface when a single input or link is the whole entry point.

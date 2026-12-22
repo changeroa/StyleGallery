@@ -17,6 +17,20 @@ Use for portfolios, exhibitions, lookbooks and design-led product introductions.
 
 Use pale or neutral framing and small, legible captions. Leave room between images for close viewing, or let one scene bleed edge to edge for immersion. Use high-quality images at the largest useful scale. Limit motion to a controlled image change or an occasional media reveal.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 4 |
+| Open area | At least 60% |
+| Density | Low |
+| First screen holds | Name and navigation, one title or caption, one link, one image |
+| Moves below the fold | Other works, exhibition lists, opening details, thumbnails, long captions |
+
 ## Member Categories
 
 - [C026 Bare Tiny-Type Lookbook](c026.md) — Choose almost unframed photography and tiny labels when the work should fill the lookbook.

@@ -17,6 +17,20 @@ Use for institutions, public programmes, universities and regulated services. A 
 
 Use white or pale neutral grounds with a limited blue, teal or brand accent. Prefer readable sans-serif type, clear page labels and moderate density. Use documentary photography where it helps orient the reader. Keep motion to feedback and controlled changes of featured content.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 6 |
+| Open area | At least 50% |
+| Density | Medium |
+| First screen holds | Institution name and navigation, one page title, one sentence with the answer or current status, one action or search, one orienting visual, one urgent notice only while it is live |
+| Moves below the fold | Department grids, notice lists, statistics, related links, campaign banners, publications |
+
 ## Member Categories
 
 - [C035 Institutional Plainspoken](c035.md) — Choose a plainspoken mix of practical photography and clear headings when visitors need institutional orientation.

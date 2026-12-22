@@ -17,7 +17,7 @@ These values are a starting point for product pages in `showcase/` or a consumer
 
 ## Reusable Method
 
-Mood: a quiet showroom where each object gets its own stage. One product per viewport, a big name, a short line, three numbers, and two buttons. Everything else stays out of the light.
+Mood: a quiet showroom where each object gets its own stage. One product per viewport, a big name, and a short line; the opening stage has one button, and later stages add three numbers and a second button. Everything else stays out of the light.
 
 The direction is distilled from the showcase studies of Apple iPhone, Apple MacBook Pro, Nothing, teenage engineering, Tesla Model 3, and Rivian. Those early studies used CSS/SVG stand-ins under an older asset policy. Do not repeat that compromise: reuse existing product photography or renders, and create vectors only for deliberately schematic graphics.
 
@@ -36,7 +36,7 @@ The direction is distilled from the showcase studies of Apple iPhone, Apple MacB
 
 | Role | Value |
 | --- | --- |
-| Stage | A 100svh section in a three-row grid: title at the top, object in the middle, stats and actions at the bottom |
+| Stage | A 100svh section in a three-row grid: title at the top, object in the middle, stats and actions at the bottom; the opening stage keeps one action and no stats |
 | Product name | Either medium 500 at `clamp(2.2rem, 4.6vw, 3.4rem)` (Tesla, Apple) or enormous 800 at `clamp(6rem, 24vw, 22rem)` with the object overlapping the letters (Rivian). Measured originals: 80px largest over a 12px body (ratio 6.7), weight 574, tracking 0em, line height 1.11 |
 | Stats row | Three figures, 500 weight, `clamp(1.6rem, 2.6vw, 2.2rem)`, 13px unit label under each |
 | Actions | Two equal-width buttons (Tesla uses 264px min width, 4px radius) or pill pairs (Rivian, Apple) |
@@ -45,6 +45,20 @@ The direction is distilled from the showcase studies of Apple iPhone, Apple MacB
 | Object | An existing product render or photograph that fills the stage, in both a study and a real product page. Paint swatches can select existing variant assets. Use a recolourable SVG symbol only for an intentionally vector illustration, never as a substitute for photographic detail |
 | Motion density | The object settles or rolls in with scroll progress; configurators respond instantly; about 66 elements with responsive states at 200ms; no idle loops |
 | Length | Several stages per product, not one: measured originals run 17.5 viewports, the studies 3.9. See [Measured Expression Benchmarks](../measured-benchmarks.md) |
+
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 60% |
+| Density | Low |
+| First screen holds | Name and navigation, product name, one short line, one button, one object |
+| Moves below the fold | The three-figure stats row, the second action, paint swatches, the catalogue grid, prices of other products |
 
 ## Opinionated Guidance
 

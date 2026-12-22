@@ -17,6 +17,22 @@ Use for magazines, cultural publishers, newspapers and brand journals. Readers s
 
 Use paper tones, dark ink and a narrow set of section colours. Combine distinctive headlines with legible body text and thin rules. Move from generous reading columns to tighter indexes as the number of competing stories rises. Crop documentary images for story hierarchy and keep motion secondary to scanning and reading.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 6 |
+| Open area | At least 40% |
+| Density | Medium on the first screen, high below it for news |
+| First screen holds | Masthead and navigation, one lead headline, one standfirst, one read link, one lead image, one section label |
+| Moves below the fold | Other headlines, most-read ranks, section indexes, opinion columns, thumbnails, newsletters |
+
+Density belongs below the first screen, including for [C077 Dense Card Mosaic](c077.md), [C078 Dense Headline Grid](c078.md), and [C080 Dense Print Broadsheet](c080.md): the edition opens on one lead story.
+
 ## Member Categories
 
 - [C041 Off-White Long-Form Editorial](c041.md) — Choose muted paper tones and inset imagery when sustained reading needs an unhurried pace.

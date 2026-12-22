@@ -17,6 +17,20 @@ Use for vehicle, hardware, entertainment and destination pages where a strong im
 
 Choose a deep neutral or saturated stage, light type and a sparse composition. Let media occupy most of each scene and keep supporting copy and navigation legible. Use slow scene changes, a deliberate cut or an optional reel and hold the rest of the interface steady.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 4 |
+| Open area | At least 70% |
+| Density | Low |
+| First screen holds | Name and navigation, one title, one button, one full scene |
+| Moves below the fold | Specifications, further scenes, reels, release lists, news |
+
 ## Member Categories
 
 - [C066 Monumental Full-Bleed](c066.md) — Choose a dark full-bleed image or film when one subject should dominate the whole viewport.

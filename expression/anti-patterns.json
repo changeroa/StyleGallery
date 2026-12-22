@@ -388,6 +388,21 @@
       ]
     },
     {
+      "id": "slop.overloaded-first-screen",
+      "first_seen": "2026-12-23",
+      "evidence_grade": "owner-taste",
+      "title": "Overloaded first screen",
+      "definition": "The first screen competes with itself: several messages, several primary buttons, or rows of cards, tabs, badges, and statistics before the visitor knows what the page is for.",
+      "detectable": "review",
+      "severity": "review",
+      "review_question": "Does the first screen carry one message, one primary button, and no more elements than its direction's first-screen budget allows?",
+      "rationale": "The owner's rule is one message per screen. expression/direction-brief.md defines how to count, and each direction document sets its limits and names what moves below the fold. The measured originals run 9.1 viewports (expression/measured-benchmarks.md), so there is room to move content down. No measurement here supports an exact cutoff, so this stays a review question.",
+      "sources": [
+        "expression/direction-brief.md",
+        "expression/measured-benchmarks.md"
+      ]
+    },
+    {
       "id": "slop.eyebrow-label",
       "first_seen": "2026-10-20",
       "evidence_grade": "measured-differential",

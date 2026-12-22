@@ -1,5 +1,17 @@
 # StyleGallery Log
 
+## 2026-12-23
+
+Understood as: tell a page author what to leave off the first screen, because the direction documents only listed what to add and generated comps came out crowded.
+
+- `expression/direction-brief.md`: a First-Screen Budget with counting rules (one message, one primary button, element limit, open area, density, what moves below the fold), a leave-out column in the direction table, and `first_screen` and `leave_out` fields in the brief template.
+- All six named directions and ten site-classification directions set their own budget. Korean Service, Retail Browse, Service Discovery, and Print Editorial place their density below the first screen.
+- `expression/anti-patterns.md` and `.json`: `slop.overloaded-first-screen`, a review question and a list of what to leave out. The numbers are a maintainer rule, not a measurement, so it is never a machine error.
+- The material registry, the search embeddings, and the A2A and AG-UI extension source inventories were regenerated. The two inventories were already stale at `8b4332d` because this branch had added documents.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change extends expression guidance and selects no consumer-reference profile or record.
+
 ## 2026-12-21
 
 Understood as: add the guidance that had to be decided by judgment while one small search screen was rebuilt from image mockups. Existing pages are extended; no page, domain, or pattern is added.

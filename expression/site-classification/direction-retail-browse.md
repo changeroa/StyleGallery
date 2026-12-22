@@ -17,6 +17,22 @@ Use for storefronts and marketplaces where shoppers compare items, spot promotio
 
 Keep the ground pale and use colour to signal offers and browsing actions. Keep product names and prices compact and aligned as grid density rises. Use consistent image crops for comparison and larger photos for collections. Keep motion to hover previews, carousel controls and selection feedback.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 50% |
+| Density | Low on the first screen, high below it |
+| First screen holds | Name and navigation, one offer or collection line, one supporting line, one button, one product image |
+| Moves below the fold | Product grids, prices, category tabs, ranks, badges, review counts, second and third promotions |
+
+Density belongs below the first screen, including for [C018 Dense Marketplace Shelf](c018.md) and [C022 Photo Mosaic Feed](c022.md): their shelves start with the second screen.
+
 ## Member Categories
 
 - [C017 Soft White Product Grid](c017.md) — Choose softly framed, evenly spaced tiles when a small catalogue can give each item room.

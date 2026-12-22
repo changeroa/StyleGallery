@@ -17,6 +17,20 @@ Use for launches, seasonal promotions and character brands addressing a broad pu
 
 Use candy accents for approachable brands or one saturated field for a confident launch. Pair large display type with compact labels, give each scene one focal point and give illustrations or campaign photography substantial space. Reserve motion for a character gesture, media loop or a single reveal.
 
+## First-Screen Budget
+
+Counting rules and the default are in the [Expression Direction Brief](../direction-brief.md#first-screen-budget).
+
+| Budget | Value |
+| --- | --- |
+| Messages | 1 |
+| Primary buttons | 1 |
+| Distinct elements | At most 5 |
+| Open area | At least 45% |
+| Density | Low |
+| First screen holds | Name and navigation, campaign phrase, one supporting line, one button, one character or campaign image |
+| Moves below the fold | Other promotions, product line-ups, terms, event schedules, social feeds |
+
 ## Member Categories
 
 - [C001 Candy Brand Canvas](c001.md) — Choose for a bold consumer launch that needs candy colours and overscale rounded media.
