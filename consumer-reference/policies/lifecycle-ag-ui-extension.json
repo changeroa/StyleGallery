@@ -205,8 +205,8 @@
           "start": 1,
           "end": 417
         },
-        "file_sha256": "27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
-        "content_id": "sha256:27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
+        "file_sha256": "237548c20ae55adabcb4558f0e4fc74468fc583f3f09443b5ae7d5ab2eef5aba",
+        "content_id": "sha256:237548c20ae55adabcb4558f0e4fc74468fc583f3f09443b5ae7d5ab2eef5aba",
         "reference_lines": [
           266,
           282
@@ -481,8 +481,8 @@
         "start": 1,
         "end": 417
       },
-      "file_sha256": "27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
-      "content_id": "sha256:27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac"
+      "file_sha256": "237548c20ae55adabcb4558f0e4fc74468fc583f3f09443b5ae7d5ab2eef5aba",
+      "content_id": "sha256:237548c20ae55adabcb4558f0e4fc74468fc583f3f09443b5ae7d5ab2eef5aba"
     },
     "forwarding": {
       "path": "scripts/agent-native/agui-projection.mjs",
