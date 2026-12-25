@@ -13,8 +13,8 @@
     "media_type": { "const": "text/markdown" },
     "allowed_materials": {
       "type": "array",
-      "minItems": 219,
-      "maxItems": 219,
+      "minItems": 225,
+      "maxItems": 225,
       "items": {
         "type": "object",
         "additionalProperties": false,
