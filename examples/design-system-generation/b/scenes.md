@@ -65,4 +65,3 @@ description: "Raw output of the design system generation trial."
 | Corner radius | Tight `4px` panels, buttons, and search input; `2px` compact status badges; `0px` table dividers — exact match to Block 07/08. | Tight `4px` panels, inputs, buttons, and alert box; `2px` dock pill and 판정 badges; `0px` table row lines. | Match |
 | Border and shadow | Completely flat (`shadow: none`), crisp `1px` solid `#7B90AD` structural borders across KPI cards, queue panel, table rows, and inspector. | Flat (`shadow: none`), uniform `1px` solid borders separating scan toolbar, 5-row table, inputs, and confirmation panel. | Match |
 | Icon style | All icons (box brand mark, bell, plus, search, warning triangle, barcode) use uniform `2px` round-cap outline SVGs matching Block 06. | All icons (box brand mark, user, barcode, alert triangle) share exact `2px` round/round outline stroke. | Match |
-

@@ -65,4 +65,3 @@ description: "Raw output of the design system generation trial."
 | Corner radius | Cards `12px`, buttons/icon chips `8px`, progress bar & `지연` badge `4px` — identical role mapping to Block 07/08. | Cards `12px`, chips/input/buttons `8px`, status tag & timeline markers `4px`. | Match |
 | Border and shadow | Completely flat (`shadow: none`), crisp `1px` hairline borders (`#8A8562`, normalized to WCAG 3:1) separating cards and header/nav cleanly. | Flat (`shadow: none`), crisp `1px` borders framing 2x2 criteria cells, form card, input, secondary button, and history dividers. | Match |
 | Icon style | All icons (header search/bell, card alert/droplet/spray, CTA droplet, completed check, all 4 bottom nav tabs) are uniform `1.5px` rounded-end outline SVGs; specimen's filled home tab defect was fixed. | All icons (back arrow, edit pencil, droplet/sun/cloud/calendar, chip icons, validation alert) share exact `1.5px` round/round outline stroke. | Match |
-
