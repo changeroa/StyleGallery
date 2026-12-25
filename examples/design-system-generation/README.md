@@ -6,7 +6,7 @@ description: A fresh agent session followed only the domain documents to build t
 
 # Design System Generation Trial
 
-On 2026-12-25 a new Antigravity (`agy`) session received [the trial prompt](trial-prompt.txt), the six [Design System Generation](../../design-system-generation/index.md) documents, and the webpage generation workflow, and nothing else from this repository. Nobody gave it method instructions while it ran. The documents it read differ from the committed ones only in page frontmatter, added template sections, and the hub's scope lines.
+On 2026-12-25 a new Antigravity (`agy`) session received [the trial prompt](trial-prompt.txt), the six [Design System Generation](../../design-engineering/design-system-generation/index.md) documents, and the webpage generation workflow, and nothing else from this repository. Nobody gave it method instructions while it ran. The documents it read differ from the committed ones only in page frontmatter, added template sections, and the hub's scope lines.
 
 | Product | Specimen | Value file | Derivation | Screens |
 | --- | --- | --- | --- | --- |

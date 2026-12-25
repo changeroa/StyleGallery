@@ -320,6 +320,26 @@ const additionalLocalLeaves = {
 
 additionalLocalLeaves["design-engineering"].push(...[
   [
+    "design-system-generation/specimen-brief.md",
+    "Specimen Brief"
+  ],
+  [
+    "design-system-generation/specimen-prompt.md",
+    "Specimen Sheet Prompt"
+  ],
+  [
+    "design-system-generation/specimen-selection.md",
+    "Specimen Selection"
+  ],
+  [
+    "design-system-generation/value-normalization.md",
+    "Value Normalization"
+  ],
+  [
+    "design-system-generation/reference-reuse.md",
+    "Reference Reuse"
+  ],
+  [
     "state-management/decision-tree.md",
     "State Management Decision Tree"
   ],
@@ -423,7 +443,7 @@ for (const [relative, sourcePath] of [
   }
 }
 
-for (const route of ["state-management/index.md", "state-management/recipes/index.md", "evidence-patterns/index.md"]) {
+for (const route of ["design-system-generation/index.md", "state-management/index.md", "state-management/recipes/index.md", "evidence-patterns/index.md"]) {
   baseFiles[`design-engineering/${route}`] = indexPage("State navigation", [["Design Engineering", "../index.md"]]);
   baseFiles["design-engineering/index.md"] += `\n- [State navigation](${route})\n`;
   baseFiles["DOMAINS.md"] = baseFiles["DOMAINS.md"].split("\n").map((line) => line.includes("| `design-engineering/index.md` |")

@@ -2,11 +2,11 @@
 
 ## 2026-12-25
 
-Understood as: keep an unregistered draft of the design system generation guidance and its trial record. The owner is regrouping the top-level categories, so the eighth-domain registration is on hold and the final location of these pages is undecided.
+Understood as: add guidance for making a first product design system with image generation inside Design Engineering. The owner chose a document collection there over a new top-level domain.
 
-- `design-system-generation/`: a hub and five leaves (specimen brief, specimen sheet prompt, specimen selection, value normalization, reference reuse).
+- `design-engineering/design-system-generation/`: a hub and five leaves (specimen brief, specimen sheet prompt, specimen selection, value normalization, reference reuse).
 - `examples/design-system-generation/`: one trial of two products by a fresh agent session.
-- Not registered: no domain manifest row, root route, search index entry, or package file entry, and `scripts/validate-domains.mjs` does not check these pages yet. No sealed hash changed.
+- Registered as Design Engineering pages. No domain was added and no sealed hash changed.
 
 Consumer reference: not_applicable
 Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
