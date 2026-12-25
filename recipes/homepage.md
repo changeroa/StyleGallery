@@ -24,7 +24,7 @@ Use this recipe when raw content needs to become a homepage, landing page, campa
 
 ## Content-To-Layout Matching
 
-Map content blocks to section jobs before selecting visual treatment.
+Map content blocks to section jobs before selecting visual treatment. To decide what those blocks are and which comes first, use the [Design Decision Sequence](../design-engineering/design-decision-sequence.md).
 
 - Hook: use `cover` or a constrained first section when the opening message needs viewport-level framing.
 - Explain: use `content-limiter` and `stack` for readable copy and progressive disclosure.

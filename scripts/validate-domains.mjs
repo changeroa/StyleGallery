@@ -85,6 +85,7 @@ const domainDetails = {
       { path: "design-engineering/interface-craft.md", provenance: "external", sourcePath: "skills/emil-design-eng/SKILL.md" },
       { path: "design-engineering/consumer-migration-readiness.md", provenance: "local" },
       { path: "design-engineering/decision-tree.md", provenance: "local" },
+      { path: "design-engineering/design-decision-sequence.md", provenance: "local" },
       { path: "design-engineering/component-contract.md", provenance: "local" },
       { path: "design-engineering/worked-examples.md", provenance: "local" },
       { path: "design-engineering/state-management/decision-tree.md", provenance: "local" },

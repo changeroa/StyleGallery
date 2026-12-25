@@ -58,6 +58,7 @@
     "design-engineering/component-contract.md",
     "design-engineering/consumer-migration-readiness.md",
     "design-engineering/decision-tree.md",
+    "design-engineering/design-decision-sequence.md",
     "design-engineering/evidence-patterns/autocomplete.md",
     "design-engineering/evidence-patterns/bottom-navigation.md",
     "design-engineering/evidence-patterns/breadcrumbs.md",

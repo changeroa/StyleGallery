@@ -12,6 +12,7 @@ Out of scope: a second universal principle set, unsupported claims of beauty or 
 
 | Task | Route |
 | --- | --- |
+| Decide information hierarchy before visual hierarchy. | [Design Decision Sequence](design-decision-sequence.md) |
 | Route the uncertain product decision. | [Design Engineering Decision Tree](decision-tree.md) |
 | Specify semantics, state, requests, and focus. | [Component Contract](component-contract.md) |
 | Apply settings, search, and destructive-action contracts. | [Design Engineering Worked Examples](worked-examples.md) |
