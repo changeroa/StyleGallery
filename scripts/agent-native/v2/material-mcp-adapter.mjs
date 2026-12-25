@@ -9,6 +9,7 @@ import { z } from "zod";
 
 import { canonicalize } from "../canonical-json.mjs";
 import { parseMaterialStableRef } from "./material-identity.mjs";
+import { loadMovedReferences, oldAddresses, STABLE_REF_FORM } from "./moved-references.mjs";
 import { createMaterialOperationRegistry, materialOperationSpecs } from "./material-operation-registry.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -157,8 +158,10 @@ function resourceContents(uri, value) {
   return { contents: [{ uri, mimeType: "application/json", text: canonicalize(value) }] };
 }
 
+const resourceUri = (reference) => `sg://v2/material/${encodeURIComponent(reference)}`;
+
 export function materialResourceUri(stableRef) {
-  return `sg://v2/material/${encodeURIComponent(parseMaterialStableRef(stableRef).stable_ref)}`;
+  return resourceUri(parseMaterialStableRef(stableRef).stable_ref);
 }
 
 function materialReference(encoded) {
@@ -172,6 +175,8 @@ function materialReference(encoded) {
   if (encodeURIComponent(decoded) !== encoded) {
     throw new McpError(ErrorCode.InvalidParams, "material resource reference is not canonically encoded once");
   }
+  // A moved StableRef passes through so material-get can name the new location.
+  if (STABLE_REF_FORM.test(decoded) && loadMovedReferences(repositoryRoot).some((entry) => oldAddresses(entry).includes(decoded))) return decoded;
   try { return parseMaterialStableRef(decoded).stable_ref; } catch {
     throw new McpError(ErrorCode.InvalidParams, "material resource reference must decode to one canonical v2 StableRef");
   }
@@ -191,7 +196,7 @@ function materialReferenceFromUri(uri) {
   }
   const encoded = uri.slice(prefix.length);
   const reference = materialReference(encoded);
-  if (materialResourceUri(reference) !== uri) {
+  if (resourceUri(reference) !== uri) {
     throw new McpError(ErrorCode.InvalidParams, "material resource URI is not canonical");
   }
   return reference;

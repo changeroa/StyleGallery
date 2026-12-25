@@ -94,8 +94,8 @@
         "scripts/test-lifecycle-disposition.mjs",
         "scripts/validate-lifecycle-disposition.mjs"
       ],
-      "scanned_file_count": 680,
-      "scanned_paths_content_id": "sha256:32a58d8543bccc7bc89b1779e8ca7a0627a8974220256d591693cf18c335c556"
+      "scanned_file_count": 684,
+      "scanned_paths_content_id": "sha256:447304662fb07e34bcb78515a6b21f0cae11a505912a2adcf564956fb3e4e4b4"
     },
     "implementation": {
       "path": "scripts/agent-native/v2/extensions/a2a-projection.mjs",
@@ -145,13 +145,13 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 411
+          "end": 415
         },
-        "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
-        "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
+        "file_sha256": "4c928f8e34d5842ea05cb20a20f39744259dd4e0b698743ca56730ffc030eeef",
+        "content_id": "sha256:4c928f8e34d5842ea05cb20a20f39744259dd4e0b698743ca56730ffc030eeef",
         "reference_lines": [
-          259,
-          275
+          260,
+          277
         ],
         "reference_kinds": [
           "forwarder_path",
@@ -279,12 +279,12 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 303
+          "end": 344
         },
-        "file_sha256": "b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
-        "content_id": "sha256:b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
+        "file_sha256": "2a04c8ae850cad8799cdb1fdd1af63cabf8e44fe0453ef7dfc91ac97d05cf9a4",
+        "content_id": "sha256:2a04c8ae850cad8799cdb1fdd1af63cabf8e44fe0453ef7dfc91ac97d05cf9a4",
         "reference_lines": [
-          54
+          55
         ],
         "reference_kinds": [
           "forwarder_path",
@@ -389,10 +389,10 @@
         "role": "projection_adapter_conformance_test",
         "lines": {
           "start": 1,
-          "end": 303
+          "end": 344
         },
-        "file_sha256": "b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2",
-        "content_id": "sha256:b5138650ab8158a806222971b20a44a085c81df87e1781a6e39934fed496fab2"
+        "file_sha256": "2a04c8ae850cad8799cdb1fdd1af63cabf8e44fe0453ef7dfc91ac97d05cf9a4",
+        "content_id": "sha256:2a04c8ae850cad8799cdb1fdd1af63cabf8e44fe0453ef7dfc91ac97d05cf9a4"
       }
     ],
     "docs_and_registry": [
@@ -432,10 +432,10 @@
       "role": "installed_package_exposure",
       "lines": {
         "start": 1,
-        "end": 411
+        "end": 415
       },
-      "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
-      "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa"
+      "file_sha256": "4c928f8e34d5842ea05cb20a20f39744259dd4e0b698743ca56730ffc030eeef",
+      "content_id": "sha256:4c928f8e34d5842ea05cb20a20f39744259dd4e0b698743ca56730ffc030eeef"
     },
     "forwarding": {
       "path": "scripts/agent-native/a2a-projection.mjs",

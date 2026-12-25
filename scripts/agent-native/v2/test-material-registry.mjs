@@ -25,6 +25,7 @@ import {
   validateMaterialRegistry,
   writeMaterialRegistry,
 } from "./material-registry.mjs";
+import { loadMovedReferences, movedReferenceFailures } from "./moved-references.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const v1RegistryPath = path.join(repositoryRoot, "consumer-reference/agent-native/registry.json");
@@ -286,4 +287,17 @@ test("excluded, untracked, symlink, and path escape vectors remain rejected befo
   const untrackedRoot = createCompleteRepository();
   git(untrackedRoot, ["rm", "--cached", "--quiet", "layout/index.md"]);
   assert.throws(() => generateMaterialRegistry({ repositoryRoot: untrackedRoot }), (error) => error.code === "material_path_untracked");
+});
+
+test("moved reference table points at admitted documents and never at a live address", () => {
+  const { materials } = loadMaterialRegistry({ repositoryRoot });
+  assert.deepEqual(loadMovedReferences(repositoryRoot), [], "no document has moved yet");
+
+  const entry = { old_path: "retired/old-sticky.md", old_id: "sg:retired/old-sticky", new_path: "patterns/viewport-shell/sticky-header.md" };
+  assert.deepEqual(movedReferenceFailures([entry], materials), []);
+  assert.deepEqual(codes({ failures: movedReferenceFailures([{ ...entry, new_path: "retired/missing.md" }], materials) }), ["moved_reference_target_missing"]);
+  for (const live of [{ old_path: "patterns/viewport-shell/sticky-footer.md" }, { old_id: "sg:layout/sticky-footer" }]) {
+    const failures = movedReferenceFailures([{ ...entry, ...live }], materials);
+    assert.ok(failures.length > 0 && failures.every(({ code }) => code === "moved_reference_still_live"), JSON.stringify(live));
+  }
 });

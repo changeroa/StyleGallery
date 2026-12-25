@@ -12,6 +12,8 @@ import {
 } from "./material-admission.mjs";
 import { parseMaterialStableRef, materialIdentityForRecord } from "./material-identity.mjs";
 import { MATERIAL_REGISTRY_PATH } from "./material-registry.mjs";
+import { DOMAIN_IDS } from "./domains.mjs";
+import { findMovedReference, loadMovedReferences, movedMessage, STABLE_REF_FORM } from "./moved-references.mjs";
 
 export const MATERIAL_QUERY_MAX_BYTES = 4096;
 export const MATERIAL_GET_MAX_BYTES = 64 * 1024;
@@ -350,7 +352,7 @@ export function materialDiscover({ repositoryRoot, fileSystem = fs }) {
     .filter(({ identity }) => identity.kind === "domain")
     .map(({ record, identity }) => ({ identity, source: sourceIdentity(record), lifecycle: record.lifecycle }))
     .sort((left, right) => compare(left.identity.stable_ref, right.identity.stable_ref));
-  if (domains.length !== 7) fail("material_domain_set_invalid", "material manifest does not contain the seven governed domains");
+  if (domains.length !== DOMAIN_IDS.length) fail("material_domain_set_invalid", "material manifest does not contain every governed domain");
   return deepFreeze({ schema_version: "2.0", manifest_version_id: manifest.version_id, domains });
 }
 
@@ -449,7 +451,19 @@ function validateGetInput(input) {
   return { parsed, offset, length };
 }
 
+// Runs before StableRef parsing: a retired domain id no longer parses.
+function assertNotMoved({ repositoryRoot, input, fileSystem, snapshot }) {
+  const reference = input?.reference;
+  if (typeof reference !== "string" || !STABLE_REF_FORM.test(reference)) return;
+  const entries = loadMovedReferences(repositoryRoot, fileSystem);
+  if (entries.length === 0) return;
+  const state = snapshot ? requireSnapshot(snapshot) : loadMetadata(repositoryRoot, fileSystem);
+  const moved = findMovedReference(entries, state.manifest.materials, reference);
+  if (moved) throw Object.assign(new MaterialQueryError("material_reference_moved", movedMessage(moved)), { moved });
+}
+
 export function materialGet({ repositoryRoot, input, fileSystem = fs, sourceReader, gitRunner, snapshot, contextUtf8SafeEnd = false }) {
+  assertNotMoved({ repositoryRoot, input, fileSystem, snapshot });
   const normalized = validateGetInput(input);
   const state = snapshot ? requireSnapshot(snapshot) : loadMetadata(repositoryRoot, fileSystem);
   const { root, manifest } = state;

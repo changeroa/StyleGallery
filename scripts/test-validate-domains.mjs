@@ -587,7 +587,33 @@ if (requestedCase && selectedCases.length === 0) {
   process.exit();
 }
 
+// domains.mjs is the source of domain ids: a change on either side alone must fail a copy of the real repository.
+function runSourceCase({ name, file, before, after, expect }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `stylegallery-domains-${name}-`));
+  fs.cpSync(root, dir, { recursive: true, filter: (source) => ![".git", "node_modules"].includes(path.basename(source)) });
+  if (file) {
+    const target = path.join(dir, file);
+    fs.writeFileSync(target, fs.readFileSync(target, "utf8").replace(before, after));
+  }
+  const result = spawnSync(process.execPath, [path.join(dir, "scripts", "validate-domains.mjs"), "--json"], { cwd: dir, encoding: "utf8" });
+  let output;
+  try { output = JSON.parse(result.stdout); } catch { output = { ok: false, failures: [result.stderr] }; }
+  fs.rmSync(dir, { force: true, recursive: true });
+  const passed = expect ? !output.ok && output.failures.includes(expect) : output.ok;
+  return { name, ok: passed, expected: expect ?? "ok:true", actual: output };
+}
+
+const admissionSchema = "consumer-reference/agent-native/v2/schema/admission-policy.schema.json";
+const recordSchema = "consumer-reference/agent-native/v2/schema/material-record.schema.json";
+const sourceCases = [
+  { name: "source_copy_unchanged", expect: null },
+  { name: "source_only_domain", file: "scripts/agent-native/v2/domains.mjs", before: '"ui-verification"', after: '"ui-verification", "invented"', expect: "validate-domains.mjs: domain invented differs from domains.mjs" },
+  { name: "admission_schema_enum_drift", file: admissionSchema, before: '"expression", ', after: "", expect: `${admissionSchema}: domain enum differs from domains.mjs` },
+  { name: "record_schema_enum_drift", file: recordSchema, before: '"expression"', after: '"invented"', expect: `${recordSchema}: domain enum differs from domains.mjs` },
+];
+
 const results = await Promise.all(selectedCases.map(runCase));
+if (!requestedCase) results.push(...sourceCases.map(runSourceCase));
 const report = { ok: results.every((result) => result.ok), results };
 console.log(JSON.stringify(report, null, 2));
 process.exitCode = report.ok ? 0 : 1;
