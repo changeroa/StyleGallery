@@ -80,6 +80,36 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "design-engineering/design-system-generation/index.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/design-system-generation/reference-reuse.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/design-system-generation/specimen-brief.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/design-system-generation/specimen-prompt.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/design-system-generation/specimen-selection.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/design-system-generation/value-normalization.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "design-engineering/evidence-patterns/autocomplete.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
@@ -1182,5 +1212,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:ebae997e11529302169b59deeb0006ad9be505b1053ced0e9c623d120d8f10b7"
+  "version_id": "sg:policy/material-admission-v2@sha256:254ce8242acb9ce1358dece647f2e3c662c986798b76f9b9e7a1305c6959056c"
 }

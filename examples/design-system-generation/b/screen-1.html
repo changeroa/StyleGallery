@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>입고데스크 — 입고 대기 목록</title>
+  <style>
+    /* ============================================================
+       Visual Tokens — copied once from ./tokens.json (no other visual literals)
+       ============================================================ */
+    :root {
+      --color-background: #F5F6F0;
+      --color-surface: #FFFFFF;
+      --color-text: #1B1F22;
+      --color-muted: #5E676E;
+      --color-accent: #1A365B;
+      --color-border: #D4D7DE;
+      --color-error: #C43332;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 28px;
+
+      --type-display-size: 32px;
+      --type-display-lh: 40px;
+      --type-display-weight: 700;
+
+      --type-title-size: 24px;
+      --type-title-lh: 32px;
+      --type-title-weight: 700;
+
+      --type-heading-size: 18px;
+      --type-heading-lh: 24px;
+      --type-heading-weight: 600;
+
+      --type-body-size: 16px;
+      --type-body-lh: 24px;
+      --type-body-weight: 400;
+
+      --type-label-size: 16px;
+      --type-label-lh: 20px;
+      --type-label-weight: 600;
+
+      --type-caption-size: 16px;
+      --type-caption-lh: 20px;
+      --type-caption-weight: 400;
+
+      --font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+
+      --radius-1: 4px;
+      --radius-2: 6px;
+      --radius-3: 12px;
+
+      --border-width: 1px;
+      --shadow: none;
+      --icon-stroke-width: 2;
+
+      /* Layout constraints (recorded separately per reference-reuse.md) */
+      --layout-viewport-w: 1440px;
+      --layout-viewport-h: 900px;
+      --layout-header-h: 60px;
+      --layout-aside-w: 360px;
+      --layout-search-w: 300px;
+      --layout-select-w: 148px;
+      --layout-control-h: 36px;
+      --layout-focus-w: 2px;
+      --layout-focus-offset: 2px;
+      --layout-icon-sm: 18px;
+      --layout-icon-md: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-body-weight);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: var(--layout-viewport-h);
+      display: flex;
+      flex-direction: column;
+      background: var(--color-background);
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      height: var(--layout-header-h);
+      background: var(--color-surface);
+      border-bottom: var(--border-width) solid var(--color-border);
+      padding: 0 var(--space-7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-7);
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-title-weight);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-5);
+      height: 100%;
+    }
+
+    .top-nav-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--color-muted);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-caption-weight);
+      border-bottom: var(--layout-focus-w) solid transparent;
+      padding: 0 var(--space-1);
+    }
+
+    .top-nav-link:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .top-nav-link:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .top-nav-link[aria-current="page"] {
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .shift-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    /* Main workspace */
+    .workspace {
+      width: 100%;
+      max-width: var(--layout-viewport-w);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-7) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      flex: 1;
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+
+    .kpi-card {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .kpi-value {
+      margin: 0;
+      font-size: var(--type-display-size);
+      line-height: var(--type-display-lh);
+      font-weight: var(--type-display-weight);
+      color: var(--color-text);
+    }
+
+    .kpi-value--error {
+      color: var(--color-error);
+    }
+
+    /* Two-column body */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--layout-aside-w);
+      gap: var(--space-5);
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      box-shadow: var(--shadow);
+    }
+
+    .queue-header {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
+      color: var(--color-text);
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: var(--layout-search-w);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-2);
+      color: var(--color-muted);
+    }
+
+    .search-box:focus-within {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-color: var(--color-accent);
+    }
+
+    .input-control {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      padding: 0;
+    }
+
+    .input-control:focus {
+      outline: none;
+    }
+
+    .input-control::placeholder {
+      color: var(--color-muted);
+    }
+
+    .select-control {
+      height: var(--layout-control-h);
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-2);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      width: var(--layout-select-w);
+      padding: var(--space-1) var(--space-3);
+    }
+
+    .select-control:focus {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-color: var(--color-accent);
+    }
+
+    /* Status tabs */
+    .status-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding: 0 var(--space-5);
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .status-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: var(--layout-focus-w) solid transparent;
+      padding: var(--space-3) var(--space-1);
+      color: var(--color-muted);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-caption-weight);
+      cursor: pointer;
+    }
+
+    .status-tab:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .status-tab:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .status-tab[aria-selected="true"] {
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+      border-bottom-color: var(--color-accent);
+    }
+
+    /* Dense data table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+      border-bottom: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      white-space: nowrap;
+    }
+
+    thead th:first-child, tbody td:first-child {
+      padding-left: var(--space-5);
+    }
+
+    thead th:last-child, tbody td:last-child {
+      padding-right: var(--space-5);
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: var(--border-width) solid var(--color-border);
+      cursor: pointer;
+    }
+
+    tbody tr[aria-selected="true"] td:first-child {
+      border-left: var(--space-1) solid var(--color-accent);
+      padding-left: var(--space-4);
+      font-weight: var(--type-label-weight);
+    }
+
+    tbody tr:hover td {
+      background: var(--color-background);
+    }
+
+    tbody td {
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-text);
+      white-space: nowrap;
+    }
+
+    .cell-muted {
+      color: var(--color-muted);
+    }
+
+    /* Status badges — strictly 7 color roles, no 8th tint fill */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-1);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      border: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      color: var(--color-text);
+    }
+
+    .status-tag--hold {
+      border-color: var(--color-error);
+      background: var(--color-surface);
+      color: var(--color-error);
+      font-weight: var(--type-label-weight);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-1);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+    }
+
+    .btn--primary:hover {
+      text-decoration: underline;
+    }
+
+    .btn--secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .btn:disabled {
+      background: var(--color-background);
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    .table-footer {
+      padding: var(--space-3) var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .footer-count {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .pager {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .empty-state {
+      padding: var(--space-7) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .empty-state[hidden], .table-wrap[hidden] {
+      display: none;
+    }
+
+    .empty-state__title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .empty-state__desc {
+      margin: 0;
+      color: var(--color-muted);
+    }
+
+    /* Right summary panel */
+    .aside-panel {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .aside-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .aside-title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .kv-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+    }
+
+    .kv-row dt {
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    .kv-row dd {
+      margin: 0;
+      color: var(--color-text);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      text-align: right;
+    }
+
+    .kv-row dd.is-error {
+      color: var(--color-error);
+    }
+
+    .aside-note {
+      padding: var(--space-3);
+      background: var(--color-background);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-text);
+      margin: 0;
+    }
+
+    .aside-note--error {
+      background: var(--color-surface);
+      border-color: var(--color-error);
+      color: var(--color-error);
+    }
+
+    .icon-sm {
+      width: var(--layout-icon-sm);
+      height: var(--layout-icon-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-md {
+      width: var(--layout-icon-md);
+      height: var(--layout-icon-md);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="screen-1.html">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10l9-6 9 6v10H3V10z"></path>
+            <path d="M9 20v-7h6v7"></path>
+          </svg>
+          <span>입고데스크</span>
+        </a>
+        <nav class="top-nav" aria-label="주 업무 화면">
+          <a class="top-nav-link" href="screen-1.html" aria-current="page">입고 대기</a>
+          <a class="top-nav-link" href="screen-2.html">품목 검수</a>
+        </nav>
+      </div>
+      <div class="shift-meta">
+        <span>A동 물류센터 · 2026-06-12 주간조 · 검수원 김철수</span>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.5"></circle>
+          <path d="M5 20c1.4-3.6 4-5.5 7-5.5s5.6 1.9 7 5.5"></path>
+        </svg>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="kpi-grid" aria-label="당일 입고 현황 요약">
+        <div class="kpi-card">
+          <p class="kpi-label">오늘 입고</p>
+          <p class="kpi-value">12건</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">하역 대기</p>
+          <p class="kpi-value">5건</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">검수 진행</p>
+          <p class="kpi-value">4건</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">보류 / 차이</p>
+          <p class="kpi-value kpi-value--error">3건</p>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" aria-labelledby="queue-heading">
+          <div class="queue-header">
+            <h1 class="panel-title" id="queue-heading">입고 대기 목록 (12건)</h1>
+            <div class="toolbar">
+              <div class="search-box">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <label class="sr-only" for="search-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">송장 번호 또는 차량번호 검색</label>
+                <input class="input-control" id="search-input" type="search" placeholder="송장 번호 또는 차량번호 검색">
+              </div>
+              <label for="dock-select" style="position:absolute;width:1px;height:1px;overflow:hidden;">도크 필터</label>
+              <select class="select-control" id="dock-select">
+                <option value="all">도크: 전체</option>
+                <option value="도크 01">도크 01</option>
+                <option value="도크 02">도크 02</option>
+                <option value="도크 03">도크 03</option>
+                <option value="도크 04">도크 04</option>
+                <option value="도크 05">도크 05</option>
+                <option value="도크 06">도크 06</option>
+                <option value="도크 07">도크 07</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="status-tabs" role="tablist" aria-label="입고 상태 필터">
+            <button type="button" class="status-tab" role="tab" aria-selected="true" data-status="all">전체 (12)</button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="대기">대기 (5)</button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="검수중">검수중 (4)</button>
+            <button type="button" class="status-tab" role="tab" aria-selected="false" data-status="보류">보류 (3)</button>
+          </div>
+
+          <div class="table-wrap" id="table-region">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">도크</th>
+                  <th scope="col">차량번호</th>
+                  <th scope="col">송장번호</th>
+                  <th scope="col">화물 유형</th>
+                  <th scope="col">수량</th>
+                  <th scope="col">상태</th>
+                  <th scope="col">작업</th>
+                </tr>
+              </thead>
+              <tbody id="shipment-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h2 class="empty-state__title">조건에 맞는 입고 건이 없습니다</h2>
+            <p class="empty-state__desc">검색어나 도크·상태 필터를 초기화하면 당일 전체 입고 목록을 다시 볼 수 있습니다.</p>
+            <button type="button" class="btn btn--secondary" id="reset-filter-btn">필터 초기화</button>
+          </div>
+
+          <div class="table-footer">
+            <p class="footer-count" id="footer-count">1 - 6 / 전체 12건</p>
+            <div class="pager">
+              <button type="button" class="btn btn--secondary" id="prev-page-btn" disabled>이전</button>
+              <button type="button" class="btn btn--secondary" id="next-page-btn">다음</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel aside-panel" aria-labelledby="aside-heading">
+          <div class="aside-header">
+            <h2 class="aside-title" id="aside-heading">선택 도크 요약 · 도크 02</h2>
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+            </svg>
+          </div>
+          <dl class="kv-list" id="aside-kv"></dl>
+          <p class="aside-note" id="aside-note"></p>
+          <a class="btn btn--primary btn--full" id="aside-action" href="screen-2.html">검수 화면 열기 →</a>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SHIPMENTS = [
+      { id: "INV-20240901", dock: "도크 02", plate: "서울88바1234", cargo: "냉장 팔레트", qty: "24 PLT", status: "대기", supplier: "한강물류 (주)", arrival: "13:45 도착", skus: "4개 SKU", note: "냉장 차량 온도 2.4°C 확인. 바로 품목 검수를 시작할 수 있습니다." },
+      { id: "INV-20240904", dock: "도크 04", plate: "경기91사5678", cargo: "일반 박스", qty: "120 CTN", status: "검수중", supplier: "서부유통", arrival: "13:20 도착", skus: "6개 SKU", note: "4개 품목 검수 완료, 2개 품목 수량 확인 진행 중입니다." },
+      { id: "INV-20240905", dock: "도크 01", plate: "인천72아9012", cargo: "위험물 드럼", qty: "16 DRM", status: "보류", supplier: "대한화성", arrival: "12:55 도착", skus: "2개 SKU", note: "보류 사유: 외관 파손 의심 2 DRM · 안전 관리자 확인 필요." },
+      { id: "INV-20240908", dock: "도크 05", plate: "부산77배3456", cargo: "전자 부품", qty: "48 CTN", status: "대기", supplier: "동남로지스", arrival: "13:50 도착", skus: "8개 SKU", note: "정전기 방지 포장 확인 후 바코드 스캔 검수를 진행하세요." },
+      { id: "INV-20240909", dock: "도크 03", plate: "경기84머2190", cargo: "의류 잡화", qty: "65 PLT", status: "보류", supplier: "태양어패럴", arrival: "12:30 도착", skus: "5개 SKU", note: "보류 사유: 송장 대비 3 PLT 부족 · 출고처 재확인 대기." },
+      { id: "INV-20240910", dock: "도크 06", plate: "충남63누4812", cargo: "상온 식품", qty: "90 PLT", status: "검수중", supplier: "중부식자재", arrival: "13:10 도착", skus: "7개 SKU", note: "유통기한 표기 확인 및 수량 입력이 진행 중입니다." },
+      { id: "INV-20240911", dock: "도크 07", plate: "대전52바8841", cargo: "냉동 가공", qty: "30 PLT", status: "보류", supplier: "금강콜드체인", arrival: "11:40 도착", skus: "3개 SKU", note: "보류 사유: 차량 냉동 온도 이탈(-12°C) · 품질 검수 보류." },
+      { id: "INV-20240912", dock: "도크 02", plate: "서울74라9921", cargo: "생활 용품", qty: "52 CTN", status: "대기", supplier: "성광물산", arrival: "14:05 도착", skus: "4개 SKU", note: "도크 02 하역 완료 대기. 이전 화물 종료 후 검수 시작." }
+    ];
+
+    let activeStatus = "all";
+    let activeDock = "all";
+    let query = "";
+    let selectedId = SHIPMENTS[0].id;
+    let page = 0;
+    const PAGE_SIZE = 6;
+
+    const tbody = document.getElementById("shipment-tbody");
+    const tableRegion = document.getElementById("table-region");
+    const emptyState = document.getElementById("empty-state");
+    const footerCount = document.getElementById("footer-count");
+    const prevBtn = document.getElementById("prev-page-btn");
+    const nextBtn = document.getElementById("next-page-btn");
+    const searchInput = document.getElementById("search-input");
+    const dockSelect = document.getElementById("dock-select");
+    const tabs = document.querySelectorAll(".status-tab");
+    const asideHeading = document.getElementById("aside-heading");
+    const asideKv = document.getElementById("aside-kv");
+    const asideNote = document.getElementById("aside-note");
+
+    function getFiltered() {
+      const q = query.trim().toLowerCase();
+      return SHIPMENTS.filter(s => {
+        if (activeStatus !== "all" && s.status !== activeStatus) return false;
+        if (activeDock !== "all" && s.dock !== activeDock) return false;
+        if (q && !(s.id.toLowerCase().includes(q) || s.plate.toLowerCase().includes(q) || s.supplier.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderAside(item) {
+      if (!item) return;
+      asideHeading.textContent = `선택 도크 요약 · ${item.dock}`;
+      const isHold = item.status === "보류";
+      asideKv.innerHTML = `
+        <div class="kv-row"><dt>송장번호</dt><dd>${item.id}</dd></div>
+        <div class="kv-row"><dt>공급업체</dt><dd>${item.supplier}</dd></div>
+        <div class="kv-row"><dt>차량번호</dt><dd>${item.plate}</dd></div>
+        <div class="kv-row"><dt>도착 시각</dt><dd>${item.arrival}</dd></div>
+        <div class="kv-row"><dt>예정 수량</dt><dd>${item.qty} / ${item.skus}</dd></div>
+        <div class="kv-row"><dt>화물 유형</dt><dd>${item.cargo}</dd></div>
+        <div class="kv-row"><dt>현재 상태</dt><dd class="${isHold ? "is-error" : ""}">${item.status}</dd></div>
+      `;
+      asideNote.textContent = item.note;
+      asideNote.className = isHold ? "aside-note aside-note--error" : "aside-note";
+    }
+
+    function render() {
+      tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.status === activeStatus ? "true" : "false"));
+      const filtered = getFiltered();
+      const maxPage = Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1);
+      if (page > maxPage) page = maxPage;
+
+      if (filtered.length === 0) {
+        tableRegion.hidden = true;
+        emptyState.hidden = false;
+        footerCount.textContent = "0건 표시";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      tableRegion.hidden = false;
+      emptyState.hidden = true;
+
+      if (!filtered.some(s => s.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      const start = page * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+      tbody.innerHTML = "";
+
+      slice.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.setAttribute("aria-selected", s.id === selectedId ? "true" : "false");
+        tr.dataset.id = s.id;
+
+        const tagClass = s.status === "보류" ? "status-tag status-tag--hold" : "status-tag";
+        const actionBtn = s.status === "대기"
+          ? `<a class="btn btn--primary" href="screen-2.html">검수 시작</a>`
+          : s.status === "보류"
+            ? `<a class="btn btn--secondary" href="screen-2.html">상세 확인</a>`
+            : `<a class="btn btn--secondary" href="screen-2.html">검수 계속</a>`;
+
+        tr.innerHTML = `
+          <td>${s.dock}</td>
+          <td>${s.plate}</td>
+          <td>${s.id}</td>
+          <td>${s.cargo}</td>
+          <td>${s.qty}</td>
+          <td><span class="${tagClass}">${s.status}</span></td>
+          <td>${actionBtn}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const totalLabel = activeStatus === "all" && activeDock === "all" && !query.trim()
+        ? "전체 12건"
+        : `${activeStatus === "all" ? "검색 결과" : activeStatus} ${filtered.length}건`;
+      footerCount.textContent = `${start + 1} - ${start + slice.length} / ${totalLabel}`;
+      prevBtn.disabled = page === 0;
+      nextBtn.disabled = page >= maxPage;
+
+      renderAside(filtered.find(s => s.id === selectedId));
+    }
+
+    tbody.addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-id]");
+      if (!tr || e.target.closest("a")) return;
+      selectedId = tr.dataset.id;
+      render();
+    });
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeStatus = tab.dataset.status;
+        page = 0;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", () => {
+      query = searchInput.value;
+      page = 0;
+      render();
+    });
+
+    dockSelect.addEventListener("change", () => {
+      activeDock = dockSelect.value;
+      page = 0;
+      render();
+    });
+
+    document.getElementById("reset-filter-btn").addEventListener("click", () => {
+      activeStatus = "all";
+      activeDock = "all";
+      query = "";
+      searchInput.value = "";
+      dockSelect.value = "all";
+      page = 0;
+      render();
+    });
+
+    prevBtn.addEventListener("click", () => { if (page > 0) { page--; render(); } });
+    nextBtn.addEventListener("click", () => { page++; render(); });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Generation failed for prompt: out/b/prompts/06-screen-2-base.txt
+Tool: Built-in image-generator subagent (Nano Banana / gemini-nano-banana-3)
+Timestamp: 2026-12-25T18:48:21Z
+Error: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 4h41m9s.
+Action taken: Prompt preserved per index.md ("Keep a prompt whose generation failed and write the error next to it"). Further Screen 2 image generation calls for Product A and Product B were halted due to quota exhaustion, and Screen 2 HTML implementations rely strictly on tokens.json, the chosen specimen sheet, Screen 1 base reference, and scenes.md per reference-reuse.md.

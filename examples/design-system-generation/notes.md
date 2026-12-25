@@ -1,0 +1,57 @@
+---
+type: Example Record
+title: "Method Documentation Gaps, Ambiguities, and Decisions (notes.md)"
+description: "Raw output of the design system generation trial."
+---
+
+# Method Review Notes
+
+Document version read: `4c7b2f1`
+
+Below is every place where the provided documents under `./design-engineering/design-system-generation/`, `./guides/`, and `./ui-verification/` were unclear, missing, or forced a judgment call while executing Products A and B.
+
+## 1. Missing Cross-Referenced Documents
+
+The provided directory contains only 8 files, while those files link to many documents that are absent and sometimes explicitly warn not to judge without them:
+
+- `ui-verification/state-design.md` states *"This page assumes the common verdict and evidence rules in UI Verification... Do not judge from this page alone"* and links to `client-runtime-review.md`, `usability-review.md` ("step 2 Screen and flow observation"), `usability-user-testing.md`, `state-design-cases.md`, `sources.md`, `../design-engineering/evidence-patterns/empty-states.md`, and `../design-engineering/loading-and-feedback.md`. None of these files exist in the workspace, forcing us to assume standard verdict definitions (`pass`, `fail`, `unverified`, `not applicable`) and infer Krug usability checks directly.
+- `guides/webpage-generation-workflow.md` links to missing recipes (`homepage.md`, `dashboard.md`, `article-page.md`, `form-flow.md`, `command-surface.md`, `list-detail.md`, `primitive-to-recipe-matrix.md`), `layout-brief.md`, `../quality/gates/harmony-evaluation.md`, `../layout/index.md#verification-matrix`, and `../consumer-reference/contract.md`. We had to pick pattern stacks (`scroll-body-shell`, `stack`, `cluster`, `page-grid`) from the inline route summaries alone without seeing the actual recipe or verification-matrix rules.
+- `design-engineering/design-system-generation/index.md` and step pages link to `../../DOMAINS.md`, `../../platform-guides/index.md`, `../../layout/index.md`, `../../docs/LICENSE-CC-BY-4.0.txt`, and mention `scripts/validate-domains.mjs`, none of which are present.
+
+## 2. Unspecified Output Files & Record Placement
+
+- `index.md` defines the canonical output filenames as `brief.yaml`, `prompts/NN-name.txt`, `images/NN-name.jpg`, `selection.md`, `tokens.json`, `derivation.md`, `screen-1.html`, `screen-1.png`, `screen-2.html`, `screen-2.png`. However, the method also requires recording:
+  1. a **scene set table** (`webpage-generation-workflow.md`),
+  2. a **UI state table** (`state-design.md`),
+  3. a **Verification Contract** table for each step,
+  4. **fixed layout constraints** recorded separately from visual tokens (`reference-reuse.md`), and
+  5. an **Implementation Handoff** contract (`webpage-generation-workflow.md`).
+  The docs do not specify which files hold these records. We placed the scene set, UI state table, and tone verification in `scenes.md`, Step 1–3 verification in `selection.md`, Step 4 verification in `derivation.md`, and fixed layout constraints in a clearly marked `:root` block inside each HTML file.
+- `index.md` instructs *"Keep a prompt whose generation failed and write the error next to it"*, without clarifying whether "next to it" means appending the error inside `prompts/NN-name.txt` (which would violate keeping the prompt "exactly as sent") or creating a sibling file. We kept `out/b/prompts/06-screen-2-base.txt` verbatim and wrote the error to `out/b/prompts/06-screen-2-base.error.txt`.
+- `index.md` specifies `.jpg` (`images/NN-name.jpg`) even though image tools vary in output format (JPEG vs PNG). Our built-in generator happened to produce JPEG, so no conversion was needed, but the rule is ambiguous when a tool outputs PNG.
+- `specimen-brief.md` says *"When the request is silent, choose one answer, mark it `assumed`, and continue"* in a YAML template, without specifying whether `assumed` should be a YAML comment, inline string tag, or structured field.
+
+## 3. Image Count, Reference Editing, And Quota Handling
+
+- **Tension on how many screen images to generate:** `reference-reuse.md` Step 2 says *"One base image per screen is enough; further states may be built in code from the scene table."* Meanwhile `guides/webpage-generation-workflow.md` ("Scene Set For One Interactive Screen") says *"Choose the layout first with one image per candidate... Then plan scenes for the chosen layout in four groups... Produce later scenes by editing the base image."* The documents do not reconcile when a single base image suffices versus when layout candidates and edited state scenes are expected.
+- **No aspect-ratio guidance for Step 5 screen references:** `specimen-prompt.md` specifies `Landscape 16:9` for specimen sheets, whereas `reference-reuse.md` gives no aspect-ratio guidance when generating mobile (`390×844` ≈ `9:19.5`, generated as `9:16` = `756×1344`) or desktop (`1440×900` = `16:10`, generated as `16:9` = `1344×756`) reference screens.
+- **No rate-limit or quota fallback guidance across multi-product runs:** Firing 6 image-generation subagents in parallel triggered transient `HTTP 503 UNAVAILABLE` capacity errors on 5 of 6 calls (switching to 2-way batches resolved the 503s). Later, after saving 10 images (5 for Product A + 5 for Product B, plus internal refinement retries run by the `image-generator` subagent), `out/b/prompts/06-screen-2-base.txt` hit a hard `HTTP 429 RESOURCE_EXHAUSTED` quota error (`resets after 4h41m9s`). We preserved the failed prompt + error file, halted remaining Screen 2 generations (`A 06/07`, `B 07`), and built Screen 2 of both products from `tokens.json`, the chosen specimen, and Screen 1 references per `reference-reuse.md`'s fallback (*"record that and rely on the value file"*).
+
+## 4. Gaps & Edge Cases In `value-normalization.md` (Step 4)
+
+- **Color space unspecified in Rule 6:** Rule 6 says *"keep hue and saturation and change only the lightness of the foreground in 1% steps until it passes"*, without specifying **HSL** vs **OKLCH** vs **CIELAB**. We assumed standard sRGB **HSL** (`colorsys.rgb_to_hls`).
+- **Dual-role contrast adjustment for `accent` and `error`:** Rule 6 speaks only of adjusting *"the lightness of the foreground"*, without stating how to resolve `accent` or `error` if it must pass 4.5:1 both as foreground text on `background`/`surface` AND as a fill color behind `surface` text (darkening helps both on light themes, as happened for Product A `error` `#CD533B` → `#C24932`, but on dark themes or mid-tone themes these constraints can conflict).
+- **High `sheetScale` distortion on desktop viewports:** `value-normalization.md` computes `sheetScale = target viewport width / Block 8 drawn width`. On a `1344×756` 16:9 sheet, Product B's Block 8 fragment was `597px` wide, producing `sheetScale = 1440 / 597 = 2.4121`. This `2.41×` multiplier amplifies small 1px JPEG anti-aliasing differences in Block 8 corners and gaps by `2.4–4.8px`, inflating desktop radii and spacing compared to the visual density of the sheet. The doc also does not define whether Block 8 drawn width is outer-border-to-outer-border (`x1 - x0 + 1`) or interior width (`x1 - x0 - 1`).
+- **Low-resolution Hangul glyph quantization collapses type levels:** Locking `body = 16px` and scaling by measured Hangul syllable height failed to separate `body`, `label`, and `caption` in Product B because all three rendered at `11px` across luminance thresholds `100–170` on the `1344×756` sheet. While the doc notes *"Two levels that round to the same size may share it and differ by weight"*, it does not address **three** levels collapsing to `16px`, nor whether dense desktop tables can introduce a smaller `14px`/`12px` caption when sheet resolution is too low to distinguish 10px/11px/13px Hangul.
+- **No derivation rule for `weight` or `lineHeight`:** The doc requires recording a `weight` and a `lineHeight` (multiple of 4px) for every type level, but provides no pixel-measurement or ratio rule to derive them from the sheet. We chose standard weights (`400`, `600`, `700`) matching Block 2 visual contrast and multiples of 4px (`20, 24, 32, 36, 40`) appropriate for Korean legibility.
+- **No rounding rule for `icon.strokeWidth`:** Spacing (nearest 4px, up on tie), type (nearest even, ≥12px), radius (nearest 2px), and borderWidth (`1px` or `2px`) all have explicit rounding rules, whereas `icon.strokeWidth` has none. In addition, Block 6 icons and Block 8 icons can have different drawn stroke widths even when `crossBlockRatio = 1.0` (Product A: Block 8 droplet `1px × 1.3495 = 1.35px` vs Block 6 icons `2px × 1.3495 = 2.70px`). We prioritized Block 8 in-context measurements and rounded `1.35px → 1.5` (Product A) and `2.41px → 2` (Product B).
+- **Corner radius measurement threshold ambiguity:** *"the drawn distance from the box's outer edge to where the straight side begins"* depends on the luminance threshold used to separate anti-aliased JPEG border pixels from the fill, and does not specify how to reconcile `dx` vs `dy` when a generated corner is slightly asymmetric (e.g., `2px` horizontal vs `3px` vertical).
+- **Unclear whether `sheetScale` / `crossBlockRatio` belong in `tokens.json`:** The Value File schema omits them, while the text says to record `sheetScale` in the derivation table. We kept `tokens.json` strictly matching the documented schema and placed both ratios in `derivation.md`.
+
+## 5. Gaps & Conflicts In `reference-reuse.md` (Step 5)
+
+- **Literal conflict on Focus outline (`2px`):** `reference-reuse.md` states both *"Define each value once, for example as a CSS custom property, and use no other literal"* AND *"Focus: 2px `accent` outline with an offset"*. When `tokens.json` has `borderWidth: 1` and `space[0]: 4`, neither `2px` outline width nor a `2px` offset exists in `tokens.json`. We recorded `--layout-focus-width: 2px` and `--layout-focus-offset: 2px` under the separate Layout constraints block.
+- **Disabled button prompt mismatch:** `specimen-prompt.md` asks for a disabled button without specifying its flat styling, so generators draw a gray-filled button without an outline; `reference-reuse.md` then requires `background` fill + `border` outline + `muted` text. Adding that guidance to `specimen-prompt.md` would prevent a recurring defect across every candidate.
+- **Status styling & selected edge thickness:** `reference-reuse.md` says *"Selected: `accent` edge or mark plus a weight change"* and *"Neutral or positive status: Text label, with an icon or an outline in an existing role"* without specifying edge thickness (e.g., `2px` tab underline vs `4px` left table-row bar). We used existing token values (`--space-1` = `4px`, `--border-width` = `1px`, `--layout-focus-w` = `2px`).
+- **Independent tone review impossible in autonomous mode:** `reference-reuse.md` states *"Someone other than the builder should make the final tone judgment when the result matters."* Because no human reviewer is available, we marked that check `unverified` in `scenes.md`.
+- **Interactive state capture scope:** The docs ask for *"a capture of each built screen"* (`screen-1.png`, `screen-2.png`) while also requiring interactive states (`hover`, `focus`, `disabled`, `filtered`, `validation error`). It is not stated whether additional PNG captures of interactive states are required; we implemented full live interactive states in each HTML file and captured the primary base state PNGs (`screen-1.png`, `screen-2.png`) at the exact product viewports.

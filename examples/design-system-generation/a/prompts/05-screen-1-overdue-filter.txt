@@ -1,0 +1,14 @@
+Edit the attached base screen image (/home/changeroa/trial-H2sVkQ/out/a/images/04-screen-1-base.jpg) to show the Event-axis filtered state of Screen 1 ("오늘의 돌봄") after the user taps the "미룬 돌봄 1" filter tab.
+
+What changes:
+- In the segmented filter tab bar, "미룬 돌봄 1" is now the selected tab with a crisp white fill, bold dark text, and forest-sage green (#436950) accent outline; "전체 4" becomes an inactive unselected tab in muted text (#687368).
+- Only the 1 overdue plant card ("몬스테라 알보" with terracotta red #C24932 outlined status label "연체 2일째", subtitle "물주기 · 거실 창가 · 겉흙이 바짝 마름", and action button "물주기 완료") is displayed, followed by a brief flat guidance line in muted text ("연체된 돌봄을 먼저 마치면 오늘 일정으로 돌아갑니다.").
+- The primary full-width forest-sage accent button updates to "연체 돌봄 완료 (1)".
+
+What stays:
+- Exact same 9:16 mobile portrait layout, top header ("오늘의 돌봄" and "6월 12일 수요일"), segmented filter tab strip position, bottom navigation bar ("오늘" selected, "내 식물", "일정", "마이"), exact 7 color roles, 6/8/18px corners, 1px borders, flat fills with no shadows, and thin monochrome outline icons.
+
+What disappears:
+- The non-overdue cards ("테이블야자", "스킨답서스", "올리브나무") from the base list.
+
+Flat front-facing 9:16 mobile UI, no phone frame, no perspective, Korean interface text.

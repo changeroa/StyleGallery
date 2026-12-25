@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초록일지 — 오늘의 돌봄</title>
+  <style>
+    /* ============================================================
+       Visual Tokens — copied once from ./tokens.json (no other visual literals)
+       ============================================================ */
+    :root {
+      --color-background: #FAF6ED;
+      --color-surface: #FFFFFF;
+      --color-text: #27342A;
+      --color-muted: #687368;
+      --color-accent: #436950;
+      --color-border: #E3DACD;
+      --color-error: #C24932;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+
+      --type-display-size: 30px;
+      --type-display-lh: 36px;
+      --type-display-weight: 700;
+
+      --type-title-size: 24px;
+      --type-title-lh: 32px;
+      --type-title-weight: 700;
+
+      --type-heading-size: 18px;
+      --type-heading-lh: 24px;
+      --type-heading-weight: 600;
+
+      --type-body-size: 16px;
+      --type-body-lh: 24px;
+      --type-body-weight: 400;
+
+      --type-label-size: 14px;
+      --type-label-lh: 20px;
+      --type-label-weight: 600;
+
+      --type-caption-size: 14px;
+      --type-caption-lh: 20px;
+      --type-caption-weight: 400;
+
+      --font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+
+      --radius-1: 6px;
+      --radius-2: 8px;
+      --radius-3: 18px;
+
+      --border-width: 1px;
+      --shadow: none;
+      --icon-stroke-width: 1.5;
+
+      /* Layout constraints (recorded separately per reference-reuse.md) */
+      --layout-viewport-w: 390px;
+      --layout-viewport-h: 844px;
+      --layout-focus-width: 2px;
+      --layout-focus-offset: 2px;
+      --layout-icon-sm: 18px;
+      --layout-icon-md: 22px;
+      --layout-nav-h: 68px;
+      --layout-touch-min: 40px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-body-weight);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: var(--layout-viewport-w);
+      min-height: var(--layout-viewport-h);
+      margin: 0 auto;
+      background: var(--color-background);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .app-header {
+      padding: var(--space-6) var(--space-5) var(--space-4);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
+      color: var(--color-text);
+    }
+
+    .page-date {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      color: var(--color-muted);
+      white-space: nowrap;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 0 var(--space-5) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* Segmented filter tabs */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-1);
+      padding: var(--space-1);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: var(--border-width) solid transparent;
+      background: transparent;
+      color: var(--color-muted);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-2) var(--space-1);
+      border-radius: var(--radius-1);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      text-decoration: underline;
+    }
+
+    .tab-btn:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--color-background);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+    }
+
+    /* Care cards list */
+    .care-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .care-card {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .plant-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .plant-name-link {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .plant-name-link:hover {
+      text-decoration: underline;
+    }
+
+    .plant-name-link:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-radius: var(--radius-1);
+    }
+
+    .care-card.is-done .plant-name-link {
+      color: var(--color-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-1);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge--overdue {
+      color: var(--color-error);
+      border: var(--border-width) solid var(--color-error);
+      background: var(--color-surface);
+    }
+
+    .status-badge--today {
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      font-weight: var(--type-caption-weight);
+    }
+
+    .status-badge--done {
+      color: var(--color-muted);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-1) 0;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .card-meta {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      color: var(--color-muted);
+    }
+
+    .card-meta--overdue {
+      color: var(--color-text);
+    }
+
+    /* Buttons (secondary outline uses muted >= 4.5:1; disabled follows reference-reuse.md) */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: var(--layout-touch-min);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-1);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .btn--secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .btn--primary {
+      width: 100%;
+      background: var(--color-accent);
+      color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+    }
+
+    .btn--primary:hover {
+      text-decoration: underline;
+    }
+
+    .btn:disabled {
+      background: var(--color-background);
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .empty-guidance {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .empty-guidance__title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+    }
+
+    .empty-guidance__body {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .action-footer {
+      margin-top: auto;
+      padding-top: var(--space-2);
+    }
+
+    /* Bottom navigation bar */
+    .bottom-nav {
+      background: var(--color-surface);
+      border-top: var(--border-width) solid var(--color-border);
+      min-height: var(--layout-nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: var(--space-2) var(--space-2);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      text-decoration: none;
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-1);
+      border-top: var(--layout-focus-width) solid transparent;
+    }
+
+    .nav-item:hover {
+      text-decoration: underline;
+    }
+
+    .nav-item:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .nav-item[aria-current="page"] {
+      color: var(--color-accent);
+      font-weight: var(--type-label-weight);
+      border-top-color: var(--color-accent);
+    }
+
+    .icon-sm {
+      width: var(--layout-icon-sm);
+      height: var(--layout-icon-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-md {
+      width: var(--layout-icon-md);
+      height: var(--layout-icon-md);
+      flex-shrink: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: var(--border-width);
+      height: var(--border-width);
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="page-title">오늘의 돌봄</h1>
+      <p class="page-date">6월 12일 수요일</p>
+    </header>
+
+    <main class="main-content">
+      <div class="filter-tabs" role="tablist" aria-label="돌봄 상태 필터">
+        <button type="button" class="tab-btn" role="tab" id="tab-all" aria-selected="true" data-filter="all">전체 4</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-overdue" aria-selected="false" data-filter="overdue">미룬 돌봄 1</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-done" aria-selected="false" data-filter="done">완료 1</button>
+      </div>
+
+      <p class="sr-only" aria-live="polite" id="live-status"></p>
+
+      <ul class="care-list" id="care-list"></ul>
+
+      <div class="action-footer">
+        <button type="button" class="btn btn--primary" id="complete-all-btn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+          </svg>
+          <span id="complete-all-label">남은 돌봄 모두 완료 (3)</span>
+        </button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <a href="screen-1.html" class="nav-item" aria-current="page">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5z"></path>
+          <path d="M9.5 14l2 2 3.5-4"></path>
+        </svg>
+        <span>오늘</span>
+      </a>
+      <a href="screen-2.html" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20v-9"></path>
+          <path d="M12 13c-4 0-7-2.5-7-6.5 4 0 7 2.5 7 6.5z"></path>
+          <path d="M12 11c4 0 7-2.5 7-6.5-4 0-7 2.5-7 6.5z"></path>
+        </svg>
+        <span>내 식물</span>
+      </a>
+      <a href="#schedule" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+          <path d="M8 3v4M16 3v4M4 10h16"></path>
+        </svg>
+        <span>일정</span>
+      </a>
+      <a href="#profile" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.5"></circle>
+          <path d="M5 20c1.2-3.5 4-5.5 7-5.5s5.8 2 7 5.5"></path>
+        </svg>
+        <span>마이</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const INITIAL_ITEMS = [
+      { id: "monstera", name: "몬스테라 알보", status: "overdue", badge: "연체 2일째", meta: "물주기 · 거실 창가 · 겉흙이 바짝 마름", actionLabel: "물주기 완료", kind: "water" },
+      { id: "palm", name: "테이블야자", status: "today", badge: "오늘", meta: "물주기 · 침실 선반 · 7일 주기", actionLabel: "물주기 완료", kind: "water" },
+      { id: "pothos", name: "스킨답서스", status: "today", badge: "오늘", meta: "잎 분무 · 서재 책장 · 3일 주기", actionLabel: "분무 완료", kind: "mist" },
+      { id: "olive", name: "올리브나무", status: "done", badge: "완료 · 오전 8:20", meta: "물주기 · 베란다", actionLabel: "완료됨", kind: "water" }
+    ];
+
+    let items = INITIAL_ITEMS.map(x => ({ ...x }));
+    let currentFilter = "all";
+
+    const listEl = document.getElementById("care-list");
+    const liveEl = document.getElementById("live-status");
+    const completeAllBtn = document.getElementById("complete-all-btn");
+    const completeAllLabel = document.getElementById("complete-all-label");
+    const tabAll = document.getElementById("tab-all");
+    const tabOverdue = document.getElementById("tab-overdue");
+    const tabDone = document.getElementById("tab-done");
+
+    function iconSvg(kind) {
+      if (kind === "mist") {
+        return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5C9.5 8 7 10.7 7 14a5 5 0 0 0 10 0c0-3.3-2.5-6-5-9.5z"></path><path d="M18 6h1.5M19 9.5h1.5"></path></svg>`;
+      }
+      if (kind === "check") {
+        return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>`;
+      }
+      return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.2 7.5 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2.7-6.5-5.5-10.5z"></path></svg>`;
+    }
+
+    function leafIcon() {
+      return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19c2-7 7-12 13-13-1 6-5 11-12 12"></path><path d="M6 19l5-5"></path></svg>`;
+    }
+
+    function render() {
+      const overdueCount = items.filter(i => i.status === "overdue").length;
+      const doneCount = items.filter(i => i.status === "done").length;
+      const pendingCount = items.filter(i => i.status !== "done").length;
+
+      tabAll.textContent = `전체 ${items.length}`;
+      tabOverdue.textContent = `미룬 돌봄 ${overdueCount}`;
+      tabDone.textContent = `완료 ${doneCount}`;
+
+      [tabAll, tabOverdue, tabDone].forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.filter === currentFilter ? "true" : "false");
+      });
+
+      const visible = items.filter(i => {
+        if (currentFilter === "overdue") return i.status === "overdue";
+        if (currentFilter === "done") return i.status === "done";
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      if (visible.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty-guidance";
+        li.innerHTML = currentFilter === "overdue"
+          ? `<p class="empty-guidance__title">미룬 돌봄이 없습니다</p><p class="empty-guidance__body">모든 연체 식물을 처리했습니다. 전체 탭에서 오늘 일정을 확인하세요.</p>`
+          : `<p class="empty-guidance__title">완료한 돌봄이 아직 없습니다</p><p class="empty-guidance__body">전체 탭에서 오늘 해야 할 식물을 완료해 보세요.</p>`;
+        listEl.appendChild(li);
+      } else {
+        visible.forEach(item => {
+          const li = document.createElement("li");
+          li.className = `care-card${item.status === "done" ? " is-done" : ""}`;
+
+          const badgeClass = item.status === "overdue"
+            ? "status-badge status-badge--overdue"
+            : item.status === "done"
+              ? "status-badge status-badge--done"
+              : "status-badge status-badge--today";
+
+          const btnHtml = item.status === "done"
+            ? `<button type="button" class="btn btn--secondary" disabled>${iconSvg("check")}<span>완료됨</span></button>`
+            : `<button type="button" class="btn btn--secondary" data-complete-id="${item.id}">${iconSvg(item.kind)}<span>${item.actionLabel}</span></button>`;
+
+          li.innerHTML = `
+            <div class="card-top">
+              <div class="plant-title-group">
+                ${leafIcon()}
+                <a class="plant-name-link" href="screen-2.html">${item.name}</a>
+              </div>
+              <span class="${badgeClass}">${item.badge}</span>
+            </div>
+            <div class="card-bottom">
+              <p class="card-meta${item.status === "overdue" ? " card-meta--overdue" : ""}">${item.meta}</p>
+              ${btnHtml}
+            </div>
+          `;
+          listEl.appendChild(li);
+        });
+      }
+
+      const targetRemaining = currentFilter === "overdue" ? overdueCount : pendingCount;
+      if (targetRemaining === 0) {
+        completeAllBtn.disabled = true;
+        completeAllLabel.textContent = "오늘 돌봄을 모두 마쳤습니다";
+      } else {
+        completeAllBtn.disabled = false;
+        completeAllLabel.textContent = currentFilter === "overdue"
+          ? `연체 돌봄 완료 (${targetRemaining})`
+          : `남은 돌봄 모두 완료 (${targetRemaining})`;
+      }
+    }
+
+    listEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-complete-id]");
+      if (!btn) return;
+      const item = items.find(i => i.id === btn.dataset.completeId);
+      if (!item || item.status === "done") return;
+      item.status = "done";
+      item.badge = "완료 · 방금";
+      item.actionLabel = "완료됨";
+      liveEl.textContent = `${item.name} 돌봄을 완료했습니다.`;
+      render();
+    });
+
+    [tabAll, tabOverdue, tabDone].forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    completeAllBtn.addEventListener("click", () => {
+      items.forEach(item => {
+        if (currentFilter === "overdue" && item.status !== "overdue") return;
+        if (item.status !== "done") {
+          item.status = "done";
+          item.badge = "완료 · 방금";
+          item.actionLabel = "완료됨";
+        }
+      });
+      liveEl.textContent = "선택한 돌봄을 모두 완료했습니다.";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Using the attached UI design system specimen sheet (/home/changeroa/trial-H2sVkQ/out/a/images/01-warm-soft.jpg) as the strict visual style reference, generate a flat, front-facing mobile app UI screen for "초록일지" — Screen 1: "오늘의 돌봄" (today's houseplant care checklist).
+
+What stays from the reference specimen sheet:
+- Exact seven color roles only: warm cream background (#FAF6ED), pure white surface cards (#FFFFFF), deep charcoal-green text (#27342A), muted sage-gray secondary text and control outlines (#687368), forest-sage green accent (#436950) ONLY for primary actions and active selection, warm beige 1px card borders (#E3DACD), terracotta red error (#C24932) ONLY for overdue watering alerts. Do not add extra tinted badge backgrounds or gradients.
+- Same type hierarchy (bold Korean title, clear semibold plant headings, crisp body and caption hierarchy), same softly rounded corners (6px buttons, 8px cards), same crisp 1px borders, completely flat elevation with no drop shadows, same uniform thin monochrome outline icon style.
+
+Viewport & layout: Mobile portrait 9:16 (representing 390x844 CSS px). Flat screen layout filling the frame, no phone bezel, no device mockup frame, no perspective, no photographs, no gradients.
+
+Content (Korean interface text, sample data):
+- Top header: "오늘의 돌봄" on the left, "6월 12일 수요일" in muted text on the right.
+- Segmented filter tabs on a single horizontal strip: "전체 4" (selected), "미룬 돌봄 1", "완료 1".
+- Vertical list of 4 white plant care cards separated by 1px beige borders:
+  1. Overdue card: "몬스테라 알보" with an error-outlined status label "연체 2일째" in terracotta red, subtitle "물주기 · 거실 창가 · 겉흙이 바짝 마름", and an outline-bordered action button "물주기 완료".
+  2. Due today card: "테이블야자" with label "오늘", subtitle "물주기 · 침실 선반 · 7일 주기", and an outline-bordered action button "물주기 완료".
+  3. Due today card: "스킨답서스" with label "오늘", subtitle "잎 분무 · 서재 책장 · 3일 주기", and an outline-bordered action button "분무 완료".
+  4. Completed card: "올리브나무" with muted text and label "완료 · 오전 8:20", subtitle "물주기 · 베란다", disabled outline button "완료됨".
+- Full-width primary forest-sage accent button near the bottom: "남은 돌봄 모두 완료 (3)" with white text.
+- Simple flat bottom navigation bar with 4 monochrome outline icons and Korean labels: "오늘" (selected in accent green), "내 식물", "일정", "마이".

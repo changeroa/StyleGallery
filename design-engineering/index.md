@@ -19,6 +19,16 @@ Out of scope: a second universal principle set, unsupported claims of beauty or 
 
 These workflows and worked cases are usable experimental guidance. Expected-result tables are test designs; actual product, engine, and reader evidence must be recorded separately. Review on a failed task, a source change, or a changed ownership contract.
 
+## Design System Generation
+
+Choose [Design System Generation](design-system-generation/index.md) (이미지 생성 디자인 시스템) when a product has no design system yet and you have an image generation tool.
+
+- [Specimen brief](design-system-generation/specimen-brief.md)
+- [Specimen sheet prompt](design-system-generation/specimen-prompt.md)
+- [Specimen selection](design-system-generation/specimen-selection.md)
+- [Value normalization](design-system-generation/value-normalization.md)
+- [Reference reuse](design-system-generation/reference-reuse.md)
+
 ## State Management
 
 Choose [State Management](state-management/index.md) for UI state ownership, transitions, asynchronous consistency, and lifetime. The collection contains 12 patterns and four behavior recipes within this domain.

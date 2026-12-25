@@ -1,0 +1,20 @@
+Using the attached UI design system specimen sheet (/home/changeroa/trial-H2sVkQ/out/b/images/03-quiet-precision.jpg) as the strict visual style reference, generate a flat, front-facing desktop web UI screen for "입고데스크" — Screen 2: "입고 품목 검수" (warehouse shipment item inspection and receiving confirmation).
+
+What stays from the reference specimen sheet:
+- Exact seven color roles only: warm-neutral stone-white canvas (#F5F6F0), pure white surface panels (#FFFFFF), dark graphite text (#1B1F22), muted slate secondary text and control outlines (#5E676E), restrained navy-slate accent (#1A365B) ONLY for primary actions, focused input border, and active nav selection, crisp 1px cool-gray borders (#D4D7DE), crimson red error (#C43332) ONLY for discrepancies/errors. No gradients, no extra tinted pill colors.
+- Same crisp, dense, utilitarian type hierarchy, same tight corner radii (4px buttons, 6px inputs, 12px outer panels), same sharp 1px borders, completely flat elevation with no drop shadows, same uniform monochrome outline icon style.
+
+Viewport & layout: Desktop widescreen 16:9 (representing 1440x900 CSS px). Flat full-viewport web interface filling the frame, no browser chrome, no monitor mockup, no perspective, no photographs, no gradients.
+
+Content (Korean interface text, sample data):
+- Same compact top workspace header bar: brand "입고데스크" + nav links "입고 대기" and "품목 검수" (active navy underline); right shift info "A동 물류센터 · 2026-06-12 주간조 · 검수원 김철수".
+- Compact breadcrumb & shipment header bar: back link "← 입고 대기 목록", title "입고 품목 검수 · INV-20240901", metadata strip "도크 02 · 한강물류 (주) · 서울88바1234 · 도착 13:45 · 상태: 검수중".
+- Two-column desktop layout: left wide item inspection workspace (72% width) and right confirmation summary panel (28% width).
+- Left panel top toolbar: barcode scan text input ("바코드 또는 SKU 코드 스캔") with focused navy (#1A365B) outline and outline barcode icon, plus secondary outline button "전체 예정 수량 반영".
+- Dense 6-column SKU inspection table (columns: SKU 코드, 품목명, 예정 수량, 실수령 수량, 차이, 불량·차이 사유) with 4 rows:
+  1. SKU-88401 | 냉장 우유 1L (12입) | 8 PLT | numeric input "8" | 0 | select "없음"
+  2. SKU-88402 | 냉장 요거트 500ml | 6 PLT | numeric input "6" | 0 | select "없음"
+  3. SKU-88403 | 냉장 치즈 블록 2kg | 5 PLT | numeric input "5" | 0 | select "없음"
+  4. SKU-88404 | 생크림 1L (업소용) | 5 PLT | numeric input "5" | 0 | select "없음"
+- Bottom note field inside left panel: label "검수 메모 (선택)" and default outline text input "온도계 확인 완료 (2.4°C), 이상 없음".
+- Right confirmation summary panel ("검수 요약"): key-value rows showing "검수 품목: 4 / 4 SKU", "예정 총수량: 24 PLT", "실수령 총수량: 24 PLT", "차이 수량: 0 PLT", "검수 상태: 일치", followed by full-width primary navy button "입고 확정" and full-width secondary outline button "임시 저장".

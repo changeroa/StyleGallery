@@ -1,0 +1,26 @@
+# Specimen Brief — Product A (Consumer Houseplant Care Mobile App)
+# Fields marked "(assumed)" were decided where the user request was silent.
+
+product: "집에서 키우는 반려식물의 물주기·돌봄 일정과 생육 기록을 관리해 식물을 건강하게 유지하도록 돕는 소비자용 모바일 앱 (가칭: 초록일지, assumed)."
+users: "(assumed) 집에서 3~15종의 반려식물을 키우는 20~40대 일반 사용자가 아침·저녁으로 하루 1~2회 가정에서 한 손으로 사용."
+platform: "mobile app, viewport 390x844 CSS px"
+screens:
+  - name: "오늘의 돌봄" # (assumed)
+    id: "screen-1"
+    main_task: "오늘 물주기·분무·영양제 등 돌봄이 필요한 식물을 확인하고 완료 체크하며, 기한이 지난 식물을 우선 처리한다."
+  - name: "식물 상세 및 관리 기록" # (assumed)
+    id: "screen-2"
+    main_task: "선택한 식물의 기본 환경·최근 관리 이력을 확인하고 새 물주기·상태 메모를 입력해 저장한다."
+mood: # (assumed)
+  - "warm = 따뜻한 미색(오프화이트) 바탕과 차분한 식물성 초록 강조색을 사용해 차갑지 않고 생활 공간에 자연스럽게 어울린다."
+  - "gentle = 넉넉한 여백, 부드럽게 둥근 모서리, 얇고 은은한 카드 구분선으로 화면이 빡빡하거나 위압적이지 않다."
+  - "clear = 오늘 해야 할 핵심 행동 버튼과 물주기 지연 오류가 본문과 즉시 구분되고 텍스트 대비가 선명하다."
+theme: "light (assumed)"
+language: "Korean (한국어)"
+must_keep: "none (assumed; no existing brand color, logo, or font provided)"
+forbidden: # (assumed)
+  - "gradient backgrounds or gradient button fills"
+  - "glassmorphism, backdrop blur, or translucent frosted cards"
+  - "photographs, photorealistic botanical art, or textured paper backgrounds"
+  - "heavy drop shadows, perspective tilt, or 3D phone device mockups"
+  - "neon or fluorescent accent colors"

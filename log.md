@@ -7,6 +7,14 @@ Understood as: add one Design Engineering page that orders design decisions from
 - `design-engineering/design-decision-sequence.md`, linked from the Layout Brief Template and the Homepage recipe.
 - Registered as a Design Engineering page. No domain was added and no Layout pattern or CSS changed.
 
+## 2026-12-25
+
+Understood as: add guidance for making a first product design system with image generation inside Design Engineering. The owner chose a document collection there over a new top-level domain.
+
+- `design-engineering/design-system-generation/`: a hub and five leaves (specimen brief, specimen sheet prompt, specimen selection, value normalization, reference reuse).
+- `examples/design-system-generation/`: one trial of two products by a fresh agent session.
+- Registered as Design Engineering pages. No domain was added and no sealed hash changed.
+
 Consumer reference: not_applicable
 Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
 

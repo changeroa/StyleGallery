@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>입고데스크 — 입고 품목 검수</title>
+  <style>
+    /* ============================================================
+       Visual Tokens — copied once from ./tokens.json (no other visual literals)
+       ============================================================ */
+    :root {
+      --color-background: #F5F6F0;
+      --color-surface: #FFFFFF;
+      --color-text: #1B1F22;
+      --color-muted: #5E676E;
+      --color-accent: #1A365B;
+      --color-border: #D4D7DE;
+      --color-error: #C43332;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-7: 28px;
+
+      --type-display-size: 32px;
+      --type-display-lh: 40px;
+      --type-display-weight: 700;
+
+      --type-title-size: 24px;
+      --type-title-lh: 32px;
+      --type-title-weight: 700;
+
+      --type-heading-size: 18px;
+      --type-heading-lh: 24px;
+      --type-heading-weight: 600;
+
+      --type-body-size: 16px;
+      --type-body-lh: 24px;
+      --type-body-weight: 400;
+
+      --type-label-size: 16px;
+      --type-label-lh: 20px;
+      --type-label-weight: 600;
+
+      --type-caption-size: 16px;
+      --type-caption-lh: 20px;
+      --type-caption-weight: 400;
+
+      --font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+
+      --radius-1: 4px;
+      --radius-2: 6px;
+      --radius-3: 12px;
+
+      --border-width: 1px;
+      --shadow: none;
+      --icon-stroke-width: 2;
+
+      /* Layout constraints (recorded separately per reference-reuse.md) */
+      --layout-viewport-w: 1440px;
+      --layout-viewport-h: 900px;
+      --layout-header-h: 60px;
+      --layout-aside-w: 360px;
+      --layout-barcode-w: 380px;
+      --layout-qty-w: 92px;
+      --layout-reason-w: 176px;
+      --layout-control-h: 36px;
+      --layout-focus-w: 2px;
+      --layout-focus-offset: 2px;
+      --layout-icon-sm: 18px;
+      --layout-icon-md: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-body-weight);
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: var(--layout-viewport-h);
+      display: flex;
+      flex-direction: column;
+      background: var(--color-background);
+    }
+
+    /* Top navigation bar */
+    .topbar {
+      height: var(--layout-header-h);
+      background: var(--color-surface);
+      border-bottom: var(--border-width) solid var(--color-border);
+      padding: 0 var(--space-7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-7);
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-title-weight);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-5);
+      height: 100%;
+    }
+
+    .top-nav-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--color-muted);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-caption-weight);
+      border-bottom: var(--layout-focus-w) solid transparent;
+      padding: 0 var(--space-1);
+    }
+
+    .top-nav-link:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .top-nav-link:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .top-nav-link[aria-current="page"] {
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .shift-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    /* Main workspace */
+    .workspace {
+      width: 100%;
+      max-width: var(--layout-viewport-w);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-7) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      flex: 1;
+    }
+
+    .shipment-banner {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      box-shadow: var(--shadow);
+    }
+
+    .shipment-banner-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      color: var(--color-muted);
+      text-decoration: none;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    .back-link:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+
+    .back-link:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-radius: var(--radius-1);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
+      color: var(--color-text);
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-1);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      border: var(--border-width) solid var(--color-accent);
+      background: var(--color-background);
+      color: var(--color-accent);
+    }
+
+    .status-tag--error {
+      border-color: var(--color-error);
+      background: var(--color-surface);
+      color: var(--color-error);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--layout-aside-w);
+      gap: var(--space-5);
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .barcode-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      width: var(--layout-barcode-w);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-2);
+      color: var(--color-muted);
+    }
+
+    .barcode-box:focus-within {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-color: var(--color-accent);
+    }
+
+    .barcode-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      padding: 0;
+    }
+
+    .barcode-input:focus {
+      outline: none;
+    }
+
+    .barcode-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .input-control, .select-control {
+      height: var(--layout-control-h);
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-2);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: var(--space-1) var(--space-3);
+    }
+
+    .input-control--qty {
+      width: var(--layout-qty-w);
+      text-align: right;
+    }
+
+    .select-control {
+      width: var(--layout-reason-w);
+      padding: var(--space-1) var(--space-2);
+    }
+
+    .input-control:focus, .select-control:focus {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-color: var(--color-accent);
+    }
+
+    .input-control[aria-invalid="true"], .select-control[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+      border-bottom: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      white-space: nowrap;
+    }
+
+    thead th:first-child, tbody td:first-child {
+      padding-left: var(--space-5);
+    }
+
+    thead th:last-child, tbody td:last-child {
+      padding-right: var(--space-5);
+    }
+
+    tbody tr {
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    tbody td {
+      padding: var(--space-3) var(--space-3);
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    .diff-cell {
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+      padding-top: var(--space-2);
+      display: inline-block;
+    }
+
+    .diff-cell--error {
+      color: var(--color-error);
+    }
+
+    .row-error-text {
+      margin: var(--space-1) 0 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-error);
+      white-space: normal;
+    }
+
+    .row-error-text[hidden] {
+      display: none;
+    }
+
+    .memo-block {
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .field-label {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-1);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:focus-visible {
+      outline: var(--layout-focus-w) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+    }
+
+    .btn--primary:hover {
+      text-decoration: underline;
+    }
+
+    .btn--secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .btn:disabled {
+      background: var(--color-background);
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    /* Right summary panel */
+    .aside-panel {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .aside-header {
+      padding-bottom: var(--space-3);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .aside-title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .kv-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-3);
+    }
+
+    .kv-row dt {
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    .kv-row dd {
+      margin: 0;
+      font-size: var(--type-body-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+    }
+
+    .kv-row dd.is-error {
+      color: var(--color-error);
+    }
+
+    .summary-notice {
+      margin: 0;
+      padding: var(--space-3);
+      border-radius: var(--radius-2);
+      border: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      color: var(--color-text);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+    }
+
+    .summary-notice--error {
+      border-color: var(--color-error);
+      background: var(--color-surface);
+      color: var(--color-error);
+    }
+
+    .summary-notice--ok {
+      border-color: var(--color-accent);
+      background: var(--color-background);
+      color: var(--color-accent);
+      font-weight: var(--type-label-weight);
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .icon-sm {
+      width: var(--layout-icon-sm);
+      height: var(--layout-icon-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-md {
+      width: var(--layout-icon-md);
+      height: var(--layout-icon-md);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="screen-1.html">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10l9-6 9 6v10H3V10z"></path>
+            <path d="M9 20v-7h6v7"></path>
+          </svg>
+          <span>입고데스크</span>
+        </a>
+        <nav class="top-nav" aria-label="주 업무 화면">
+          <a class="top-nav-link" href="screen-1.html">입고 대기</a>
+          <a class="top-nav-link" href="screen-2.html" aria-current="page">품목 검수</a>
+        </nav>
+      </div>
+      <div class="shift-meta">
+        <span>A동 물류센터 · 2026-06-12 주간조 · 검수원 김철수</span>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.5"></circle>
+          <path d="M5 20c1.4-3.6 4-5.5 7-5.5s5.6 1.9 7 5.5"></path>
+        </svg>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="shipment-banner" aria-labelledby="inspect-title">
+        <div class="shipment-banner-left">
+          <a class="back-link" href="screen-1.html">← 입고 대기 목록</a>
+          <h1 class="page-title" id="inspect-title">입고 품목 검수 · INV-20240901</h1>
+          <div class="meta-strip">
+            <span>도크 02</span>
+            <span>·</span>
+            <span>한강물류 (주)</span>
+            <span>·</span>
+            <span>서울88바1234</span>
+            <span>·</span>
+            <span>도착 13:45</span>
+          </div>
+        </div>
+        <span class="status-tag" id="header-status-tag">검수중</span>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" aria-labelledby="sku-table-heading">
+          <h2 id="sku-table-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;">품목별 검수 입력 표</h2>
+          <div class="toolbar">
+            <div class="barcode-box">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"></path>
+              </svg>
+              <label for="barcode-input" style="position:absolute;width:1px;height:1px;overflow:hidden;">바코드 또는 SKU 코드 스캔</label>
+              <input class="barcode-input" id="barcode-input" type="text" placeholder="바코드 또는 SKU 코드 스캔 (Enter)">
+            </div>
+            <button type="button" class="btn btn--secondary" id="fill-expected-btn">전체 예정 수량 반영</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">SKU 코드</th>
+                  <th scope="col">품목명</th>
+                  <th scope="col">예정 수량</th>
+                  <th scope="col">실수령 수량</th>
+                  <th scope="col">차이</th>
+                  <th scope="col">불량·차이 사유</th>
+                </tr>
+              </thead>
+              <tbody id="sku-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="memo-block">
+            <label class="field-label" for="inspect-memo">검수 메모 (선택)</label>
+            <input class="input-control" id="inspect-memo" type="text" value="냉장 차량 온도계 확인 완료 (2.4°C), 외관 파손 없음">
+          </div>
+        </section>
+
+        <aside class="panel aside-panel" aria-labelledby="summary-heading">
+          <div class="aside-header">
+            <h2 class="aside-title" id="summary-heading">검수 요약</h2>
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+              <path d="M9 9h6M9 13h6M9 17h4"></path>
+            </svg>
+          </div>
+
+          <dl class="kv-list">
+            <div class="kv-row"><dt>검수 품목</dt><dd id="sum-skus">4 / 4 SKU</dd></div>
+            <div class="kv-row"><dt>예정 총수량</dt><dd id="sum-expected">24 PLT</dd></div>
+            <div class="kv-row"><dt>실수령 총수량</dt><dd id="sum-actual">24 PLT</dd></div>
+            <div class="kv-row"><dt>차이 수량</dt><dd id="sum-diff">0 PLT</dd></div>
+            <div class="kv-row"><dt>판정 상태</dt><dd id="sum-verdict">전량 일치</dd></div>
+          </dl>
+
+          <p class="summary-notice" id="summary-notice" role="status">
+            예정 수량과 실수령 수량이 모두 일치합니다. 입고를 확정할 수 있습니다.
+          </p>
+
+          <div class="action-stack">
+            <button type="button" class="btn btn--primary btn--full" id="confirm-btn">입고 확정</button>
+            <button type="button" class="btn btn--secondary btn--full" id="draft-btn">임시 저장</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const LINES = [
+      { sku: "SKU-88401", name: "냉장 우유 1L (12입)", expected: 8, actual: 8, reason: "" },
+      { sku: "SKU-88402", name: "냉장 요거트 500ml", expected: 6, actual: 6, reason: "" },
+      { sku: "SKU-88403", name: "냉장 치즈 블록 2kg", expected: 5, actual: 5, reason: "" },
+      { sku: "SKU-88404", name: "생크림 1L (업소용)", expected: 5, actual: 5, reason: "" }
+    ];
+
+    let lines = LINES.map(l => ({ ...l }));
+    let confirmed = false;
+
+    const tbody = document.getElementById("sku-tbody");
+    const sumSkus = document.getElementById("sum-skus");
+    const sumExpected = document.getElementById("sum-expected");
+    const sumActual = document.getElementById("sum-actual");
+    const sumDiff = document.getElementById("sum-diff");
+    const sumVerdict = document.getElementById("sum-verdict");
+    const summaryNotice = document.getElementById("summary-notice");
+    const confirmBtn = document.getElementById("confirm-btn");
+    const draftBtn = document.getElementById("draft-btn");
+    const headerStatus = document.getElementById("header-status-tag");
+    const barcodeInput = document.getElementById("barcode-input");
+
+    function renderRows() {
+      tbody.innerHTML = "";
+      lines.forEach((line, idx) => {
+        const diff = line.actual - line.expected;
+        const missingReason = diff !== 0 && !line.reason;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${line.sku}</td>
+          <td>${line.name}</td>
+          <td>${line.expected} PLT</td>
+          <td>
+            <label for="qty-${idx}" style="position:absolute;width:1px;height:1px;overflow:hidden;">${line.name} 실수령 수량</label>
+            <input class="input-control input-control--qty" id="qty-${idx}" type="number" min="0" value="${line.actual}" data-idx="${idx}" aria-invalid="${line.actual < 0 ? "true" : "false"}">
+          </td>
+          <td><span class="diff-cell${diff !== 0 ? " diff-cell--error" : ""}">${diff > 0 ? "+" + diff : diff} PLT</span></td>
+          <td>
+            <label for="reason-${idx}" style="position:absolute;width:1px;height:1px;overflow:hidden;">${line.name} 차이 사유</label>
+            <select class="select-control" id="reason-${idx}" data-reason-idx="${idx}" aria-invalid="${missingReason ? "true" : "false"}" aria-describedby="err-${idx}">
+              <option value="" ${line.reason === "" ? "selected" : ""}>없음</option>
+              <option value="파손" ${line.reason === "파손" ? "selected" : ""}>파손</option>
+              <option value="수량 부족" ${line.reason === "수량 부족" ? "selected" : ""}>수량 부족</option>
+              <option value="초과 입고" ${line.reason === "초과 입고" ? "selected" : ""}>초과 입고</option>
+              <option value="오배송" ${line.reason === "오배송" ? "selected" : ""}>오배송</option>
+            </select>
+            <p class="row-error-text" id="err-${idx}" ${missingReason ? "" : "hidden"}>차이(${diff > 0 ? "+" + diff : diff} PLT) 사유를 선택하세요.</p>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const totalExp = lines.reduce((a, l) => a + l.expected, 0);
+      const totalAct = lines.reduce((a, l) => a + l.actual, 0);
+      const totalDiff = totalAct - totalExp;
+      const unresolved = lines.filter(l => (l.actual - l.expected) !== 0 && !l.reason);
+
+      sumSkus.textContent = `${lines.length} / ${lines.length} SKU`;
+      sumExpected.textContent = `${totalExp} PLT`;
+      sumActual.textContent = `${totalAct} PLT`;
+      sumDiff.textContent = `${totalDiff > 0 ? "+" + totalDiff : totalDiff} PLT`;
+      sumDiff.className = totalDiff !== 0 ? "is-error" : "";
+
+      if (confirmed) {
+        headerStatus.textContent = "입고 확정";
+        headerStatus.className = "status-tag";
+        sumVerdict.textContent = "입고 완료";
+        sumVerdict.className = "";
+        summaryNotice.className = "summary-notice summary-notice--ok";
+        summaryNotice.textContent = "INV-20240901 입고가 확정되었습니다. 재고에 즉시 반영되었습니다.";
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "입고 확정 완료";
+        return;
+      }
+
+      if (unresolved.length > 0) {
+        headerStatus.textContent = "차이 사유 필요";
+        headerStatus.className = "status-tag status-tag--error";
+        sumVerdict.textContent = `사유 미입력 ${unresolved.length}건`;
+        sumVerdict.className = "is-error";
+        summaryNotice.className = "summary-notice summary-notice--error";
+        summaryNotice.textContent = `예정 수량과 다른 품목(${unresolved.length}건)의 불량·차이 사유를 선택해야 입고를 확정할 수 있습니다.`;
+        confirmBtn.disabled = true;
+      } else if (totalDiff !== 0) {
+        headerStatus.textContent = "차이 확인됨";
+        headerStatus.className = "status-tag status-tag--error";
+        sumVerdict.textContent = "차이 입고 가능";
+        sumVerdict.className = "is-error";
+        summaryNotice.className = "summary-notice";
+        summaryNotice.textContent = "차이 사유가 모두 기록되었습니다. 차이 내역 포함으로 입고를 확정할 수 있습니다.";
+        confirmBtn.disabled = false;
+      } else {
+        headerStatus.textContent = "검수중";
+        headerStatus.className = "status-tag";
+        sumVerdict.textContent = "전량 일치";
+        sumVerdict.className = "";
+        summaryNotice.className = "summary-notice";
+        summaryNotice.textContent = "예정 수량과 실수령 수량이 모두 일치합니다. 입고를 확정할 수 있습니다.";
+        confirmBtn.disabled = false;
+      }
+    }
+
+    tbody.addEventListener("input", (e) => {
+      const inp = e.target.closest("input[data-idx]");
+      if (!inp) return;
+      const idx = Number(inp.dataset.idx);
+      const val = Math.max(0, parseInt(inp.value || "0", 10));
+      lines[idx].actual = isNaN(val) ? 0 : val;
+      if (lines[idx].actual === lines[idx].expected) lines[idx].reason = "";
+      confirmed = false;
+      renderRows();
+    });
+
+    tbody.addEventListener("change", (e) => {
+      const sel = e.target.closest("select[data-reason-idx]");
+      if (!sel) return;
+      const idx = Number(sel.dataset.reasonIdx);
+      lines[idx].reason = sel.value;
+      confirmed = false;
+      renderRows();
+    });
+
+    document.getElementById("fill-expected-btn").addEventListener("click", () => {
+      lines.forEach(l => { l.actual = l.expected; l.reason = ""; });
+      confirmed = false;
+      renderRows();
+    });
+
+    barcodeInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const code = barcodeInput.value.trim().toUpperCase();
+      const idx = lines.findIndex(l => l.sku === code);
+      if (idx >= 0) {
+        lines[idx].actual += 1;
+        confirmed = false;
+        renderRows();
+        barcodeInput.value = "";
+      }
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      if (confirmBtn.disabled) return;
+      confirmed = true;
+      updateSummary();
+    });
+
+    draftBtn.addEventListener("click", () => {
+      summaryNotice.className = "summary-notice summary-notice--ok";
+      summaryNotice.textContent = "현재 검수 수량과 메모를 임시 저장했습니다.";
+    });
+
+    renderRows();
+  </script>
+</body>
+</html>
