@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { collectDomainBoundaryFailures } from "./domain-document-boundaries.mjs";
 import { createDomainValidationChecks } from "./domain-validation-checks.mjs";
+import { DOMAIN_IDS } from "./agent-native/v2/domains.mjs";
 import { structuralMarkdown } from "./markdown-structure.mjs";
 
 const repository = "https://github.com/emilkowalski/skills";
@@ -43,10 +44,9 @@ const requiredCrossDomainStrings = [
   },
 ];
 
-export const canonicalDomains = [
-  { slug: "layout", label: "Layout", leaves: [] },
-  {
-    slug: "motion",
+const domainDetails = {
+  "layout": { label: "Layout", leaves: [] },
+  "motion": {
     label: "Motion",
     leaves: [
       { path: "motion/accessible-motion.md", provenance: "local" },
@@ -64,8 +64,7 @@ export const canonicalDomains = [
       { path: "motion/techniques/kinetic-type.md", provenance: "local" },
     ],
   },
-  {
-    slug: "design-engineering",
+  "design-engineering": {
     label: "Design Engineering",
     leaves: [
       { path: "design-engineering/evidence-patterns/autocomplete.md", provenance: "local" },
@@ -111,8 +110,7 @@ export const canonicalDomains = [
     ],
     referenceDocuments: [...referenceDocuments, "design-engineering/state-management/index.md", "design-engineering/state-management/recipes/index.md", "design-engineering/evidence-patterns/index.md"],
   },
-  {
-    slug: "platform-guides",
+  "platform-guides": {
     label: "Platform Guides",
     leaves: [
       { path: "platform-guides/adaptive-navigation.md", provenance: "local" },
@@ -126,8 +124,7 @@ export const canonicalDomains = [
       { path: "platform-guides/compatibility-matrix.md", provenance: "local" },
     ],
   },
-  {
-    slug: "design-terminology",
+  "design-terminology": {
     label: "Design Terminology",
     leaves: [
       { path: "design-terminology/token-semantics.md", provenance: "local" },
@@ -141,8 +138,7 @@ export const canonicalDomains = [
       { path: "design-terminology/comparison-workflow.md", provenance: "local" },
     ],
   },
-  {
-    slug: "expression",
+  "expression": {
     label: "Expression",
     leaves: [
       { path: "expression/direction-brief.md", provenance: "local" },
@@ -167,8 +163,7 @@ export const canonicalDomains = [
       { path: "expression/anti-patterns.md", provenance: "external", sourcePath: "skills/taste-skill/references/tells.md" },
     ],
   },
-  {
-    slug: "ui-verification",
+  "ui-verification": {
     label: "UI Verification",
     leaves: [
       { path: "ui-verification/state-design.md", provenance: "local" },
@@ -184,7 +179,9 @@ export const canonicalDomains = [
       { path: "ui-verification/sources.md", provenance: "local" },
     ],
   },
-];
+};
+// Ids and their order come from domains.mjs; this file only holds what each domain must contain.
+export const canonicalDomains = DOMAIN_IDS.map((slug) => ({ slug, label: slug, leaves: [], ...domainDetails[slug] }));
 export const domainRegistry = canonicalDomains;
 
 let domains = canonicalDomains;
@@ -280,6 +277,24 @@ function boundaryRegistry(registry) {
   }));
 }
 
+const schemaEnums = [
+  ["consumer-reference/agent-native/v2/schema/admission-policy.schema.json", (schema) => schema.properties.allowed_materials.items.properties.domain.enum],
+  ["consumer-reference/agent-native/v2/schema/material-record.schema.json", (schema) => schema.properties.domain.enum],
+];
+const scriptRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+// JSON schemas cannot import the id list, and every id needs validator details: compare both.
+function checkDomainSource() {
+  for (const id of new Set([...DOMAIN_IDS, ...Object.keys(domainDetails)])) {
+    if (!DOMAIN_IDS.includes(id) || !Object.hasOwn(domainDetails, id)) failures.push(`validate-domains.mjs: domain ${id} differs from domains.mjs`);
+  }
+  const expected = JSON.stringify([...DOMAIN_IDS, "shared"].sort());
+  for (const [relative, enumOf] of schemaEnums) {
+    const actual = enumOf(JSON.parse(fs.readFileSync(path.join(scriptRoot, relative), "utf8")));
+    if (JSON.stringify([...actual].sort()) !== expected) failures.push(`${relative}: domain enum differs from domains.mjs`);
+  }
+}
+
 export function validateDomains({ root: nextRoot = process.cwd(), domains: nextDomains = canonicalDomains } = {}) {
   const previousRoot = root;
   const previousDomains = domains;
@@ -298,6 +313,7 @@ export function validateDomains({ root: nextRoot = process.cwd(), domains: nextD
     requiredLeafSections,
     sourceOverrides,
   });
+  checkDomainSource();
   checkManifest();
   read("quality/claim-records/stylegallery-multidomain-scope.md");
   requireRootRoutes();

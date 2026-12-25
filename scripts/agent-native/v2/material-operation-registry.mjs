@@ -75,6 +75,7 @@ const PUBLIC_MESSAGES = Object.freeze({
   material_record_binding_invalid: "material manifest metadata is invalid",
   material_record_invalid: "material manifest metadata is invalid",
   material_reference_invalid: "reference must be a v2 material StableRef",
+  material_reference_moved: "this document moved",
   material_reference_not_found: "v2 material StableRef is absent from the manifest",
   material_registry_canonical_invalid: "material registry metadata is invalid",
   material_registry_file_invalid: "material registry is unavailable",
@@ -91,7 +92,9 @@ const PUBLIC_MESSAGES = Object.freeze({
 function failure(code) { return { code, message: PUBLIC_MESSAGES[code] ?? PUBLIC_MESSAGES.material_operation_failed }; }
 function failed(operation, error) {
   const code = typeof error?.code === "string" && Object.hasOwn(PUBLIC_MESSAGES, error.code) ? error.code : "material_operation_failed";
-  return deepFreeze({ ok: false, operation, failures: [failure(code)] });
+  // The moved message is built from admitted records only, so it is safe to publish.
+  const moved = code === "material_reference_moved" ? { message: error.message, moved: error.moved } : {};
+  return deepFreeze({ ok: false, operation, failures: [{ ...failure(code), ...moved }] });
 }
 function succeeded(operation, result) { return deepFreeze({ ok: true, operation, result }); }
 

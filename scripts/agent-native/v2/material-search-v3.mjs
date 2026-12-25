@@ -4,6 +4,8 @@
 import { deepFreeze } from "../canonical-json.mjs";
 import { MaterialQueryError, materialCorpus, tokenizeMaterialText } from "./material-queries.mjs";
 import { EMBEDDING_MODEL, documentTextHash, loadEmbedder, loadStoredEmbeddings } from "./search-embeddings.mjs";
+import { findMovedReference, loadMovedReferences, movedMessage } from "./moved-references.mjs";
+import { readableIds } from "./readable-ids.mjs";
 
 export const SEARCH_SCHEMA_VERSION = "3.0";
 export const SEARCH_DEFAULT_LIMIT = 5;
@@ -122,40 +124,6 @@ export function parseSections(text) {
     sections[index].line_end = next ? next.line_start - 1 : lines.length;
   }
   return sections;
-}
-
-const DOMAIN_ROOTS = ["layout", "motion", "design-engineering", "platform-guides", "design-terminology", "expression", "ui-verification"];
-function slugPart(value) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
-
-function longSlug(repositoryPath, domain) {
-  let rest = repositoryPath.replace(/\.md$/, "");
-  if (rest.startsWith(`${domain}/`)) rest = rest.slice(domain.length + 1);
-  rest = rest.replace(/(^|\/)index$/, "") || "index";
-  return slugPart(rest.replaceAll("/", "-"));
-}
-
-function shortSlug(repositoryPath, domain) {
-  const parts = repositoryPath.replace(/\.md$/, "").split("/");
-  let base = parts.at(-1);
-  if (base === "index") base = parts.length > 1 ? parts.at(-2) : "index";
-  if (base === domain && DOMAIN_ROOTS.includes(domain) && parts.length === 2) base = "index";
-  return slugPart(base);
-}
-
-/** Readable IDs `sg:<domain>/<slug>`: file basename, or the path-derived slug when basenames collide. */
-export function readableIds(records) {
-  const groups = new Map();
-  for (const record of records) {
-    const key = `${record.domain}/${shortSlug(record.repository_path, record.domain)}`;
-    groups.set(key, [...(groups.get(key) ?? []), record]);
-  }
-  const ids = new Map();
-  for (const [key, members] of groups) {
-    for (const record of members) ids.set(record.repository_path, members.length === 1 ? `sg:${key}` : `sg:${record.domain}/${longSlug(record.repository_path, record.domain)}`);
-  }
-  const unique = new Set(ids.values());
-  if (unique.size !== ids.size) fail("search_id_collision", "readable search IDs are not unique");
-  return ids;
 }
 
 function counts(terms) {
@@ -430,6 +398,12 @@ function resolveDocument(index, reference) {
   const clean = reference.replace(/^\.\//, "");
   const found = index.documents.find((document) => document.record.repository_path === clean
     || document.record.stable_ref === reference || document.identity.stable_ref === reference);
+  if (!found) {
+    const moved = findMovedReference(index.movedReferences ?? [], index.documents.map(({ record }) => record), reference);
+    if (moved) {
+      try { fail("read_reference_moved", movedMessage(moved)); } catch (error) { throw Object.assign(error, { moved }); }
+    }
+  }
   if (!found) fail("read_reference_not_found", "no admitted document has this id, path, or StableRef; run stylegallery search first");
   return found;
 }
@@ -465,12 +439,12 @@ export function readIndex(index, input) {
 
 /** Load the admitted corpus with source checks and build the index. */
 export function loadSearchIndex(options) {
-  return buildSearchIndex(materialCorpus(options));
+  return { ...buildSearchIndex(materialCorpus(options)), movedReferences: loadMovedReferences(options.repositoryRoot, options.fileSystem) };
 }
 
 const PUBLIC_CODES = new Set(["material_input_invalid", "material_input_unknown", "material_query_invalid", "material_query_oversized",
   "material_query_empty", "search_limit_invalid", "material_paths_only_invalid", "search_response_format_invalid", "read_reference_required",
-  "read_reference_not_found", "read_section_invalid", "read_outline_invalid", "read_mode_conflict", "read_section_not_found", "search_id_collision",
+  "read_reference_not_found", "read_reference_moved", "read_section_invalid", "read_outline_invalid", "read_mode_conflict", "read_section_not_found", "search_id_collision",
   "search_mode_invalid"]);
 
 /** Run `search` or `read` and wrap it in the ok/failures envelope shared by CLI and MCP. */
@@ -486,6 +460,8 @@ export async function invokeSearchOperation(operation, input, options) {
     return deepFreeze({ ok: true, operation, result });
   } catch (error) {
     const known = typeof error?.code === "string" && (PUBLIC_CODES.has(error.code) || error.code.startsWith("material_"));
-    return deepFreeze({ ok: false, operation, failures: [{ code: known ? error.code : `${operation}_failed`, message: known ? error.message : `${operation} failed` }] });
+    return deepFreeze({ ok: false, operation, failures: [{ code: known ? error.code : `${operation}_failed`, message: known ? error.message : `${operation} failed`, ...(error?.moved ? { moved: error.moved } : {}) }] });
   }
 }
+
+export { readableIds };
