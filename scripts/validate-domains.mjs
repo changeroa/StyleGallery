@@ -18,22 +18,22 @@ const referenceDocuments = [
 const requiredCrossDomainStrings = [
   {
     relative: "guides/vocabulary.md",
-    required: "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, root routing, and `domain` frontmatter on governed leaves.",
+    required: "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, Design System Generation, root routing, and `domain` frontmatter on governed leaves.",
     failure: "guides/vocabulary.md: missing canonical domain vocabulary list",
   },
   {
     relative: "quality/index.md",
-    required: "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, and UI Verification claims are admissible.",
+    required: "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, and Design System Generation claims are admissible.",
     failure: "quality/index.md: missing canonical domain quality scope",
   },
   {
     relative: "README.md",
-    required: "without owning profiles, visual values, components, or an eighth domain",
+    required: "without owning profiles, visual values, components, or a ninth domain",
     failure: "README.md: missing canonical Consumer Reference boundary",
   },
   {
     relative: "quality/index.md",
-    required: "without classifying it as an eighth domain",
+    required: "without classifying it as a ninth domain",
     failure: "quality/index.md: missing canonical Consumer Reference boundary",
   },
   {
@@ -183,6 +183,17 @@ export const canonicalDomains = [
       { path: "ui-verification/sources.md", provenance: "local" },
     ],
   },
+  {
+    slug: "design-system-generation",
+    label: "Design System Generation",
+    leaves: [
+      { path: "design-system-generation/specimen-brief.md", provenance: "local" },
+      { path: "design-system-generation/specimen-prompt.md", provenance: "local" },
+      { path: "design-system-generation/specimen-selection.md", provenance: "local" },
+      { path: "design-system-generation/value-normalization.md", provenance: "local" },
+      { path: "design-system-generation/reference-reuse.md", provenance: "local" },
+    ],
+  },
 ];
 export const domainRegistry = canonicalDomains;
 
@@ -249,8 +260,8 @@ function checkManifest() {
     && content.includes(`snapshot \`${revision}\``)
     && content.includes("## Shared Non-Domain Infrastructure")
     && content.includes("[Consumer Reference](consumer-reference/index.md)")
-    && content.includes("infrastructure outside the seven-domain contract")
-    && content.includes("cannot add an eighth domain row");
+    && content.includes("infrastructure outside the eight-domain contract")
+    && content.includes("cannot add a ninth domain row");
 
   for (const domain of domains) {
     const domainRow = domainRows.find((row) => row[0] === domain.label);

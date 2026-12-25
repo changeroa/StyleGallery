@@ -1,5 +1,16 @@
 # StyleGallery Log
 
+## 2026-12-25
+
+Understood as: add Design System Generation (이미지 생성 디자인 시스템) as an eighth governed domain at `design-system-generation/`, per the owner's request for a domain that helps create design systems with image generation.
+
+- A hub and five local leaves: specimen brief, specimen sheet prompt, specimen selection, value normalization, and reference reuse. The webpage generation workflow's scene table is linked, not copied.
+- Registered in the domain manifest, root routes, guides, governance rows and ownership, CODEOWNERS, validators and their fixtures, Material v2 identity, admission, search roots and schemas, and the package inventory. Material v2 admits 225 documents. A2A and AG-UI extension source inventories were regenerated.
+- The domain-count sentence in `quality/evidence/executable-evidence.md` and its sealed hash are unchanged and still say seven; changing them needs owner approval.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds a documentation domain and selects no consumer-reference profile or record.
+
 ## 2026-12-21
 
 Understood as: add the guidance that had to be decided by judgment while one small search screen was rebuilt from image mockups. Existing pages are extended; no page, domain, or pattern is added.

@@ -22,8 +22,9 @@ const domainRoutes = [
   ["Platform Guides", "platform-guides/index.md"],
   ["Expression", "expression/index.md"],
   ["UI Verification", "ui-verification/index.md"],
+  ["Design System Generation", "design-system-generation/index.md"],
 ];
-const leafDirectories = ["patterns", "recipes", "quality", "motion", "design-engineering", "platform-guides", "expression", "ui-verification", "consumer-reference"];
+const leafDirectories = ["patterns", "recipes", "quality", "motion", "design-engineering", "platform-guides", "expression", "ui-verification", "design-system-generation", "consumer-reference"];
 const nestedIndexes = [
   "design-engineering/reference-profiles/index.md",
   "design-engineering/reference-profiles/governed-local/index.md",

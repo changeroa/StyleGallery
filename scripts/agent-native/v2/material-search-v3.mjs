@@ -124,7 +124,7 @@ export function parseSections(text) {
   return sections;
 }
 
-const DOMAIN_ROOTS = ["layout", "motion", "design-engineering", "platform-guides", "design-terminology", "expression", "ui-verification"];
+const DOMAIN_ROOTS = ["layout", "motion", "design-engineering", "platform-guides", "design-terminology", "expression", "ui-verification", "design-system-generation"];
 function slugPart(value) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
 
 function longSlug(repositoryPath, domain) {

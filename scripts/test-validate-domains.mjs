@@ -10,10 +10,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const validator = path.join(root, "scripts", "validate-domains.mjs");
 const revision = "220e8607c90b17337d210125777b7b695f26c221";
 const repository = "https://github.com/emilkowalski/skills";
-const vocabularyDomainList = "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, root routing, and `domain` frontmatter on governed leaves.";
-const qualityDomainList = "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, and UI Verification claims are admissible.";
-const readmeConsumerReferenceBoundary = "without owning profiles, visual values, components, or an eighth domain";
-const qualityConsumerReferenceBoundary = "without classifying it as an eighth domain";
+const vocabularyDomainList = "Use for: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, Design System Generation, root routing, and `domain` frontmatter on governed leaves.";
+const qualityDomainList = "`quality/` is shared StyleGallery infrastructure for deciding whether Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, and Design System Generation claims are admissible.";
+const readmeConsumerReferenceBoundary = "without owning profiles, visual values, components, or a ninth domain";
+const qualityConsumerReferenceBoundary = "without classifying it as a ninth domain";
 const executableEvidenceDomainCoverage = "Seven governed domains and their declared leaves are reachable and attributed.";
 
 function indexPage(title, links) {
@@ -118,8 +118,8 @@ const localLeaf = leafPage({
 });
 
 const baseFiles = {
-  "README.md": `# StyleGallery\n\nConsumer Reference is shared non-domain infrastructure ${readmeConsumerReferenceBoundary}.\n\n- [Layout](layout/index.md)\n- [Motion](motion/index.md)\n- [Design Engineering](design-engineering/index.md)\n- [Platform Guides](platform-guides/index.md)\n- [Design Terminology](design-terminology/index.md)\n- [Expression](expression/index.md)\n- [UI Verification](ui-verification/index.md)\n`,
-  "index.md": "# StyleGallery\n\n- [Layout](layout/index.md)\n- [Motion](motion/index.md)\n- [Design Engineering](design-engineering/index.md)\n- [Platform Guides](platform-guides/index.md)\n- [Design Terminology](design-terminology/index.md)\n- [Expression](expression/index.md)\n- [UI Verification](ui-verification/index.md)\n",
+  "README.md": `# StyleGallery\n\nConsumer Reference is shared non-domain infrastructure ${readmeConsumerReferenceBoundary}.\n\n- [Layout](layout/index.md)\n- [Motion](motion/index.md)\n- [Design Engineering](design-engineering/index.md)\n- [Platform Guides](platform-guides/index.md)\n- [Design Terminology](design-terminology/index.md)\n- [Expression](expression/index.md)\n- [UI Verification](ui-verification/index.md)\n- [Design System Generation](design-system-generation/index.md)\n`,
+  "index.md": "# StyleGallery\n\n- [Layout](layout/index.md)\n- [Motion](motion/index.md)\n- [Design Engineering](design-engineering/index.md)\n- [Platform Guides](platform-guides/index.md)\n- [Design Terminology](design-terminology/index.md)\n- [Expression](expression/index.md)\n- [UI Verification](ui-verification/index.md)\n- [Design System Generation](design-system-generation/index.md)\n",
   "DOMAINS.md": [
     "# StyleGallery Domains",
     "",
@@ -134,6 +134,7 @@ const baseFiles = {
     "| Design Terminology | [Design Terminology](design-terminology/index.md) | `experimental` |",
     "| Expression | [Expression](expression/index.md) | `experimental` |",
     "| UI Verification | [UI Verification](ui-verification/index.md) | `experimental` |",
+    "| Design System Generation | [Design System Generation](design-system-generation/index.md) | `experimental` |",
     "",
     "## Page Manifest",
     "",
@@ -146,12 +147,13 @@ const baseFiles = {
     "| Design Terminology | `design-terminology/index.md` | `design-terminology/source-kinds.md`, `design-terminology/source-vocabularies.md`, `design-terminology/concept-families.md`, `design-terminology/relation-types.md`, `design-terminology/conflict-cases.md` |",
     "| Expression | `expression/index.md` | `expression/direction-brief.md` |",
     "| UI Verification | `ui-verification/index.md` | `ui-verification/state-design.md` |",
+    "| Design System Generation | `design-system-generation/index.md` | `design-system-generation/specimen-brief.md` |",
     "",
     `Source snapshot \`${revision}\`.`,
     "",
     "## Shared Non-Domain Infrastructure",
     "",
-    "[Consumer Reference](consumer-reference/index.md) is shared infrastructure outside the seven-domain contract and cannot add an eighth domain row.",
+    "[Consumer Reference](consumer-reference/index.md) is shared infrastructure outside the eight-domain contract and cannot add a ninth domain row.",
     "",
     "## Lifecycle And Staleness",
     "",
@@ -192,6 +194,8 @@ const baseFiles = {
   "expression/direction-brief.md": leafPage({ title: "Expression Direction Brief", domain: "expression", parent: "index.md", next: "brand-studies.md", provenanceKind: "local" }),
   "ui-verification/index.md": indexPage("UI Verification", [["UI State Guidance And Next Actions", "state-design.md"]]),
   "ui-verification/state-design.md": leafPage({ title: "UI State Guidance And Next Actions", domain: "ui-verification", parent: "index.md", next: "state-design-cases.md", provenanceKind: "local" }),
+  "design-system-generation/index.md": indexPage("Design System Generation", [["Specimen Brief", "specimen-brief.md"]]),
+  "design-system-generation/specimen-brief.md": leafPage({ title: "Specimen Brief", domain: "design-system-generation", parent: "index.md", next: "specimen-prompt.md", provenanceKind: "local" }),
   "quality/claim-records/stylegallery-multidomain-scope.md": "# Scope Decision\n\nStyleGallery supersedes the layout-only repository identity.\n",
   "guides/vocabulary.md": `# Controlled Vocabulary\n\n- Canonical: \`domain\`\n  - ${vocabularyDomainList}\n`,
   "quality/index.md": `# Quality Gates\n\n${qualityDomainList}\n\nThe handoff reaches the shared contract ${qualityConsumerReferenceBoundary}.\n`,
@@ -315,6 +319,12 @@ const additionalLocalLeaves = {
     ["usability-review.md", "Krug Usability Review"],
     ["usability-user-testing.md", "Moderated Usability Testing"],
     ["sources.md", "UI Verification Sources And Scope"]
+  ],
+  "design-system-generation": [
+    ["specimen-prompt.md", "Specimen Sheet Prompt"],
+    ["specimen-selection.md", "Specimen Selection"],
+    ["value-normalization.md", "Value Normalization"],
+    ["reference-reuse.md", "Reference Reuse"]
   ]
 };
 
@@ -434,7 +444,7 @@ const cases = [
   { name: "empty_manifest", mutate: ["DOMAINS.md", baseFiles["DOMAINS.md"], "# Empty manifest\n"], expect: "DOMAINS.md: missing canonical domain contract" },
   { name: "manifest_extra_domain", mutate: ["DOMAINS.md", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |\n| Other | [Other](other/index.md) | `experimental` |"], expect: "DOMAINS.md: missing canonical domain contract" },
   { name: "consumer_reference_sixth_domain", mutate: ["DOMAINS.md", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |", "| Platform Guides | [Platform Guides](platform-guides/index.md) | `experimental` |\n| Consumer Reference | [Consumer Reference](consumer-reference/index.md) | `stable` |"], expect: "DOMAINS.md: missing canonical domain contract" },
-  { name: "consumer_reference_wrong_domain_count", mutate: ["DOMAINS.md", "seven-domain contract", "six-domain contract"], expect: "DOMAINS.md: missing canonical domain contract" },
+  { name: "consumer_reference_wrong_domain_count", mutate: ["DOMAINS.md", "eight-domain contract", "seven-domain contract"], expect: "DOMAINS.md: missing canonical domain contract" },
   { name: "domain_lifecycle_reader_gate", mutate: ["DOMAINS.md", "User studies, reader tasks, adoption counts, and attestations are neither required nor sufficient for a domain lifecycle change.", "User studies and reader tasks are required for a domain lifecycle change."], expect: "DOMAINS.md: missing lifecycle boundary User studies, reader tasks, adoption counts, and attestations are neither required nor sufficient for a domain lifecycle change." },
   { name: "consumer_promotion_claims_domain_lifecycle", mutate: ["DOMAINS.md", "does not govern domain or page lifecycle", "also governs domain and page lifecycle"], expect: "DOMAINS.md: missing promotion boundary does not govern domain or page lifecycle" },
   { name: "promotion_stable_by_count", mutate: ["DOMAINS.md", "Shared stable has no numeric adoption threshold.", "Shared stable uses a numeric adoption threshold."], expect: "DOMAINS.md: missing promotion boundary Shared stable has no numeric adoption threshold" },
@@ -456,7 +466,9 @@ const cases = [
   { name: "missing_ui_verification_leaf", omit: ["ui-verification/browser-evidence.md"], expect: "ui-verification/browser-evidence.md: missing file" },
   { name: "undeclared_ui_verification_leaf", add: ["ui-verification/rogue.md", "# Rogue\n"], expect: "ui-verification/rogue.md: undeclared governed domain document" },
   { name: "ui_verification_leaf_wrong_domain", mutate: ["ui-verification/state-design.md", "domain: ui-verification", "domain: design-engineering"], expect: "ui-verification/state-design.md: domain design-engineering does not match ui-verification" },
-  { name: "unreachable_ui_verification_domain", mutate: ["README.md", "- [UI Verification](ui-verification/index.md)\n", ""], expect: "README.md: missing [UI Verification](ui-verification/index.md)" },
+  { name: "unreachable_ui_verification_domain", mutate: ["README.md", "- [UI Verification](ui-verification/index.md)\n- [Design System Generation](design-system-generation/index.md)\n", ""], expect: "README.md: missing [UI Verification](ui-verification/index.md)" },
+  { name: "manifest_missing_design_system_generation_row", mutate: ["DOMAINS.md", "| Design System Generation | [Design System Generation](design-system-generation/index.md) | `experimental` |\n", ""], expect: "DOMAINS.md: missing canonical domain contract" },
+  { name: "missing_design_system_generation_leaf", omit: ["design-system-generation/specimen-brief.md"], expect: "design-system-generation/specimen-brief.md: missing file" },
   { name: "vocabulary_missing_ui_verification", mutate: ["guides/vocabulary.md", vocabularyDomainList, vocabularyDomainList.replace("UI Verification, ", "")], expect: "guides/vocabulary.md: missing canonical domain vocabulary list" },
   { name: "undeclared_motion_technique", add: ["motion/techniques/rogue.md", "# Rogue\n"], expect: "motion/techniques/rogue.md: undeclared governed domain document" },
   { name: "vocabulary_missing_expression", mutate: ["guides/vocabulary.md", vocabularyDomainList, vocabularyDomainList.replace("Expression, ", "")], expect: "guides/vocabulary.md: missing canonical domain vocabulary list" },
@@ -507,8 +519,8 @@ const cases = [
   { name: "canonical_while_experimental", mutate: ["motion/vocabulary.md", "Treat practitioner preferences as hypotheses.", "This is canonical universal policy."], expect: "motion/vocabulary.md: experimental document claims canonical authority" },
   { name: "vocabulary_missing_motion", mutate: ["guides/vocabulary.md", vocabularyDomainList, vocabularyDomainList.replace("Motion, ", "")], expect: "guides/vocabulary.md: missing canonical domain vocabulary list" },
   { name: "quality_missing_motion", mutate: ["quality/index.md", qualityDomainList, qualityDomainList.replace("Motion, ", "")], expect: "quality/index.md: missing canonical domain quality scope" },
-  { name: "readme_stale_consumer_reference_ordinal", mutate: ["README.md", "eighth domain", "seventh domain"], expect: "README.md: missing canonical Consumer Reference boundary" },
-  { name: "quality_stale_consumer_reference_ordinal", mutate: ["quality/index.md", "eighth domain", "seventh domain"], expect: "quality/index.md: missing canonical Consumer Reference boundary" },
+  { name: "readme_stale_consumer_reference_ordinal", mutate: ["README.md", "ninth domain", "eighth domain"], expect: "README.md: missing canonical Consumer Reference boundary" },
+  { name: "quality_stale_consumer_reference_ordinal", mutate: ["quality/index.md", "ninth domain", "eighth domain"], expect: "quality/index.md: missing canonical Consumer Reference boundary" },
   { name: "executable_evidence_stale_domain_count", mutate: ["quality/evidence/executable-evidence.md", "Seven governed domains", "Six governed domains"], expect: "quality/evidence/executable-evidence.md: missing canonical domain validator coverage" },
   { name: "success_path", expect: null },
 ];

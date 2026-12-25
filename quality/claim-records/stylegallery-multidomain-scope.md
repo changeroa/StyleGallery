@@ -8,7 +8,7 @@ description: Decision to supersede the layout-only repository identity with a go
 
 ## Decision
 
-StyleGallery supersedes the repository-wide `layout-gallery` identity with seven explicit domains: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, and UI Verification. The prior layout-only rules remain authoritative inside Layout instead of being deleted or silently weakened.
+StyleGallery supersedes the repository-wide `layout-gallery` identity with eight explicit domains: Layout, Motion, Design Engineering, Platform Guides, Design Terminology, Expression, UI Verification, and Design System Generation. The prior layout-only rules remain authoritative inside Layout instead of being deleted or silently weakened.
 
 ## Context
 

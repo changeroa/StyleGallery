@@ -12,7 +12,7 @@ description: 도메인별로 관리하는 이식 가능한 인터페이스 지�
   <img width="1774" height="887" alt="ChatGPT Image 2026년 9월 17일 오후 04_28_00" src="https://github.com/user-attachments/assets/a5ce35c0-546a-4e19-9d79-751a51c5e103" />
 </p>
 
-코딩 에이전트를 위한 인터페이스 지식 모음입니다. 레이아웃 패턴, 레시피, 모션, 디자인 엔지니어링, 플랫폼 가이드, 디자인 용어, 표현(Expression), UI 검증(UI Verification)을 도메인별로 관리하고, CLI나 MCP 서버로 검색해 읽을 수 있습니다.
+코딩 에이전트를 위한 인터페이스 지식 모음입니다. 레이아웃 패턴, 레시피, 모션, 디자인 엔지니어링, 플랫폼 가이드, 디자인 용어, 표현(Expression), UI 검증(UI Verification), 이미지 생성 디자인 시스템(Design System Generation)을 도메인별로 관리하고, CLI나 MCP 서버로 검색해 읽을 수 있습니다.
 
 [English](README.md) · [Guide](GUIDE.md) · [Catalog](CATALOG.md) · [CLI reference](docs/cli.md) · [MCP server](docs/mcp.md) · [Contributing](CONTRIBUTING.md)
 
@@ -56,6 +56,7 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 | [Design Terminology](design-terminology/index.md) | 디자인 시스템별 용어 정의, 용어군, 시스템 간 충돌 사례 비교. |
 | [Expression](expression/index.md) | 완성된 페이지의 아트 디렉션: 디렉션 브리프, 값이 있는 디렉션, 시각 기법 레시피, 브랜드 연구 정책. |
 | [UI Verification](ui-verification/index.md) | UI 검증: 상태별 안내, 클라이언트 실행 결함 리뷰, 흐름 테스트, 브라우저 증거, 전이 중 유지, 탐색형 QA, 사용성 리뷰를 하나의 판정·증거 규칙으로 묶음. |
+| [Design System Generation](design-system-generation/index.md) | 이미지 생성 디자인 시스템: 견본 이미지를 뽑아 고르고, 코드에서 쓰는 값으로 정리해, 다음 화면의 기준으로 쓰는 방법. |
 
 도메인마다 맡지 않는 것과 출처 정책은 [StyleGallery Domains](DOMAINS.md)에 있습니다.
 
@@ -75,6 +76,7 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
    - [Design Terminology](design-terminology/index.md)
    - [Expression](expression/index.md)
    - [UI Verification](ui-verification/index.md)
+   - [Design System Generation](design-system-generation/index.md)
 4. [CLI reference](docs/cli.md)와 [MCP server and agent setup](docs/mcp.md): 터미널에서 실행하거나 에이전트에 연결할 때 읽습니다.
 5. [Contributing](CONTRIBUTING.md)과 [Governance, Lifecycle, And Docs-As-Code](GOVERNANCE.md): 패턴, 문서, 생성기, 검증 스크립트를 바꾸기 전에 읽습니다.
 
