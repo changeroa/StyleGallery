@@ -6,7 +6,7 @@ description: A fresh agent session followed only the domain documents to build t
 
 # Design System Generation Trial
 
-On 2026-12-25 a new Antigravity (`agy`) session received [the trial prompt](trial-prompt.txt), the six [Design System Generation](../../design-engineering/design-system-generation/index.md) documents, and the webpage generation workflow, and nothing else from this repository. Nobody gave it method instructions while it ran. The documents it read differ from the committed ones only in page frontmatter, added template sections, and the hub's scope lines.
+On 2026-12-25 a new Antigravity (`agy`) session received [the trial prompt](trial-prompt.txt), the six [Design System Generation](../../design-engineering/design-system-generation/index.md) documents, and the webpage generation workflow, and nothing else from this repository. Nobody gave it method instructions while it ran. It read the first draft of the documents. The documents have since changed how radius, border width, and `border` contrast are derived, so this record does not show the current method.
 
 | Product | Specimen | Value file | Derivation | Screens |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ On 2026-12-25 a new Antigravity (`agy`) session received [the trial prompt](tria
 ## Limits
 
 - Each product has five generated images, not about seven. The four event-state image edits failed with the image tool's quota error, so those states exist only in the scene tables and HTML.
-- The builder checked its own tone match. An independent judgment is still open.
+- An independent review rejected product B's radius values (copied from printed labels) and the border tone of all four screens (`border` darkened to 3:1). A new trial is still to run.
 - Color and contrast, literal colors, and `px` use in the HTML were rechecked by script after the run. Usability was not tested.
 
 The session's own list of unclear points in the documents is in [notes](notes.md).
