@@ -1,0 +1,15 @@
+Edit the attached base desktop web UI screen image (/home/changeroa/iyen201-trial.gsD8lV/out/b/images/04-screen-1-base.jpg) to show the Event-axis scene: the shift lead clicked the "이상 1" status filter tab and selected Dock #03 (PO-2026-0826) to inspect the quantity discrepancy.
+
+What changes:
+- In the left queue panel toolbar, the active solid cobalt blue filter tab switches from "전체 14" to "이상 1", and a compact secondary button "필터 초기화" appears next to the search box.
+- The 8-column queue table now shows only the 1 matching discrepancy row: "도크 #03 | PO-2026-0826 | 인천 88바 5542 | 롯데글로벌 | 파렛트 8개 | 1,600 EA | red-bordered badge 수량 불일치 | red-bordered button 오류 확인" (highlighted as selected), with a quiet muted summary line beneath ("1건의 이상 입고 건 표시 중").
+- The right-hand summary panel updates to "도크 #03 · 수량 불일치 상세" with a red-bordered error badge "수량 불일치", showing 입고 번호 PO-2026-0826, 차량 번호 인천 88바 5542, 운송사 롯데글로벌, 예정 수량 1,600 EA, 실입고 수량 1,588 EA, 수량 차이 "-12 EA" in red error text (#DB2728), primary cobalt button "검수 화면 열기", and secondary cobalt-outlined button "이상 보고서 인쇄".
+
+What stays:
+- Exact visual design system: cool off-white background (#F8F9FB), pure white panels (#FFFFFF), deep slate text (#10182B), muted slate (#637388), solid cobalt accent (#204ED9), crisp 1px borders (#7B90AD), vivid red error (#DB2728), tight 4px corners, zero shadows, uniform 2px outline icons.
+- Top utility bar ("입고데스크", navigation tabs, "주간조 · 김민수"), page header ("입고 대기 목록 및 도크 현황", "+ 새 입고 등록"), all 4 KPI summary cards ("14건", "8건", "3건", "1건"), table column headers, and overall 2-column desktop layout proportions.
+
+What disappears:
+- The five non-discrepancy rows (도크 #01, 도크 #02, 도크 #04, 도크 #05, 도크 #06) disappear from the filtered queue table, and the previous "도크 #04 · 입고 요약" details are replaced by Dock #03.
+
+Keep all Korean text crisp and accurate, flat front-facing desktop UI only, no browser chrome, no shadows, no gradients.

@@ -1,0 +1,68 @@
+---
+type: Example Record
+title: "Method Documentation Gaps, Ambiguities, and Decisions (notes.md)"
+description: "Raw output of the design system generation trial."
+---
+
+# Method Documentation Gaps, Ambiguities, and Decisions (`notes.md`)
+
+This log records every point during the execution of Product A (`잎새`, mobile `390x844`) and Product B (`입고데스크`, desktop `1440x900`) where `./design-system-generation/` or `./guides/webpage-generation-workflow.md` was unclear, missing referenced material, internally tense, or forced a judgment call.
+
+---
+
+## 1. Missing Referenced Documents Outside the Provided Tree
+
+- **`guides/webpage-generation-workflow.md` links to missing files required by its own rules**:
+  - *"Take the states from the UI State Guidance (`../ui-verification/state-design.md`) table rather than inventing them."* — `ui-verification/state-design.md` does not exist in this workspace. **Decision**: Derived state categories directly from the four prose axes listed inline (`Base`, `Time axis`, `Event axis`, `Extremes`).
+  - Also references `../recipes/homepage.md`, `../recipes/dashboard.md`, `../recipes/form-flow.md`, `../recipes/list-detail.md`, `../recipes/command-surface.md`, `../recipes/primitive-to-recipe-matrix.md`, `../quality/gates/harmony-evaluation.md`, `../layout/index.md#verification-matrix`, `../consumer-reference/contract.md`, and `../DOMAINS.md`, none of which are present. **Decision**: Kept screen structure simple and semantic using only the pattern names documented inline in `guides/webpage-generation-workflow.md`.
+
+## 2. Undefined Output Filenames, Directory Structure, and Prompt Logging Format
+
+- **`design-system-generation/index.md` ("Outputs To Keep")** lists what to preserve (brief, every prompt as sent, every generated image, chosen sheet, value file, derivation table, capture of each built screen), but specifies no canonical directory layout or filenames (`brief.yaml` vs `brief.md`, `selection.md`, `scenes.md`, `prompts/` numbering). **Decision**: Adopted the directory structure requested by the user prompt (`out/<a|b>/brief.yaml`, `prompts/*.txt`, `images/*.jpg`, `selection.md`, `tokens.json`, `derivation.md`, `scenes.md`, `screen-1.html`, `screen-2.html`, `screen-1.png`, `screen-2.png`).
+- **Failed image-generation prompts**: Neither `specimen-prompt.md` nor `reference-reuse.md` states whether prompts that were sent to the generator but failed due to quota/capacity (`HTTP 429` / `HTTP 503`) should still be kept in `prompts/`. **Decision**: Kept all 7 sent prompts per product in `prompts/` and recorded the exact HTTP 429 / 503 failure on the four Event-axis edits (`05-screen-1-event.txt`, `07-screen-2-event.txt` for A and B) in `scenes.md` rather than silently omitting them.
+
+## 3. Specimen Prompting Ambiguities (`specimen-prompt.md`)
+
+- **No aspect ratio or resolution guidance**: The prompt template does not mention aspect ratio or pixel resolution for the 8-block sheet. Too small or portrait a canvas makes swatches, type ramps, and the composed screen fragment unreadable. **Decision**: Requested `16:9` landscape for all 6 candidate specimen sheets (rendered at `1344x756`).
+- **Korean interface text vs English block labels**: The prompt template embeds English swatch names (`background`, `surface`, `text`, `muted`, `accent`, `border`, `error`) and type scale names (`display`, `title`, `heading`, `body`, `label`, `caption`) while ending with `Interface text in <language>`. Generators naturally produced mixed Korean/English sheet headers and occasional Hangul typos. This is manageable because `specimen-prompt.md` explicitly warns never to copy printed labels, though clarifying that swatch/scale identifiers may remain English while UI copy is Korean would reduce ambiguity.
+
+## 4. Specimen Selection Edge Cases (`specimen-selection.md`)
+
+- **Rejection Rule 3 vs conventional active-tab icon fills**: Rule 3 rejects a candidate if *"The same element appears in two styles, such as two corner shapes on buttons or mixed filled and outlined icons."* In Product A Candidate 2 (`images/02-specimen-2.jpg`), Block 06 showed six uniform rounded outline icons, but the active bottom-nav Home icon in Block 08 was filled solid (a common iOS/mobile active-state convention). Because Candidates 1 and 3 violated Rule 1 (forbidden realistic plant illustrations), strictly rejecting Candidate 2 would have forced an extra generation round over a minor mobile-tab convention. **Decision**: Selected Candidate 2 and explicitly recorded the filled active-tab icon as a defect not to copy into code (and corrected it in both the Base screen prompt and HTML).
+- **Sheet framing chrome vs UI component styling**: In Product B Candidate 2 (`images/02-specimen-2.jpg`), the controls used sharp `2px` corners while the outer specimen section frames used larger rounded corners. `specimen-selection.md` does not state whether sheet container chrome counts as a Rule 3 style contradiction. **Decision**: Treated it as a tie-breaker weakness rather than an automatic rejection, preferring Candidate 1 (`01-specimen-1.jpg`) whose `4px` radius was consistent across controls and panels.
+
+## 5. Value Normalization Gaps & Tensions (`value-normalization.md`)
+
+- **Color rule 6 color space and visual heaviness of darkened `border`**:
+  - *"keep hue and saturation and change only the lightness of the foreground in 1% steps until it passes"* does not specify which cylindrical color space to use (sRGB HSL vs HSV/HSB vs OKLCH). **Decision**: Used standard sRGB HSL (`colorsys.rgb_to_hls` in Python) and logged exact H/S/L before/after values in `derivation.md`.
+  - Enforcing `3:1` WCAG contrast on `border` against both `background` and `surface` required darkening `border` by `-34%` L in Product A (`#D5D3C4` -> `#8A8562`) and `-26%` L in Product B (`#CDD5E0` -> `#7B90AD`). While `value-normalization.md` wisely notes to use surface color or spacing where a visible line is not wanted, inputs, tables, and hairline cards inevitably become noticeably higher-contrast than the soft borders in the original specimen images.
+- **Strict 7-color ceiling vs interactive states and status semantics**:
+  - *"Define exactly seven roles with one hex value each... Do not add an eighth color for hover, tint, or button text."* Real interactive screens need disabled buttons, selected table rows, hover feedback, focus rings, and non-error statuses (e.g., `일치` / `검수중` / `대기중` in a warehouse table). Generated Base screen images themselves repeatedly added 8th/9th pale pink/green/blue badge tints. **Decision**: Enforced the 7-color ceiling strictly in HTML/CSS (zero extra hex/rgb/rgba literals) by expressing badges and alerts via `surface`/`background` + `1px` `border`/`accent`/`error` borders, selected rows via `background` + `accent` left border, and disabled buttons via `background` + `border` + `muted` text (which also keeps disabled text WCAG-readable). However, the docs should explicitly address hover, focus, disabled, and neutral/positive status styling under the 7-color cap.
+- **Typography measurement protocol and raster quantization**:
+  - *"Set body to 16px and scale the other observed sizes by their ratio to the observed body size, rounded to the nearest even number."* The doc does not specify *how* to measure an observed type size from a generated raster image (cap height vs full glyph bounding box vs Hangul square height, or what luminance threshold separates dark ink from JPEG anti-aliasing).
+  - At `1344x756` JPEG resolution, small Hangul lines (`body`, `label`, `caption`) are only `9–11px` tall. A `1px` threshold shift alters `drawn / drawn_body` by `10–15%`. Under a uniform luminance threshold (`lum < 120`), both `label` and `caption` computed to `14px` in both Product A and Product B (`14.55px` and `13.09px` both round to nearest even `14px`). The doc does not say whether two named styles may share one rounded pixel size (differentiated by weight) or should be merged into fewer than 6 entries. **Decision**: Kept all 6 named roles with `label` (`14px`, weight `500`) and `caption` (`14px`, weight `400`) rather than fudging pixel thresholds to force `12px`.
+  - No derivation formula is given for `lineHeight` (only that it must be a multiple of `4px`) or `weight` (`400`/`500`/`600`/`700`). **Decision**: Observed visual stroke weights in Block 02 and set `lineHeight` to the nearest `4px` multiple matching comfortable Korean line leading (`~1.25x–1.5x`).
+- **Fixed `16px` body size vs dense desktop data tools**:
+  - Forcing `body` to `16px` works naturally on Product A (mobile consumer app), but pushes dense multi-column desktop warehouse tables (Product B, where the specimen used `13px` body) to larger minimum cell sizes (`14px` labels/cells). It remained readable and clean at `1440x900`, though a dense enterprise table can lose horizontal room if more columns are required.
+- **Single `font` object in `tokens.json`**:
+  - The JSON schema defines only one `"font": { "family", "license", "source" }` object. A desktop logistics tool (Product B) often wants a secondary monospace font for PO numbers, SKUs, and barcodes. **Decision**: Kept one font object (`Noto Sans CJK KR`, locally installed and confirmed via `fc-list :lang=ko`) and used `font-variant-numeric: tabular-nums` in CSS for numeric column alignment.
+- **Spacing scaling ratio ambiguity**:
+  - *"Scale readings by the ratio of the target viewport width to the drawn width, because the pixel size of a sheet is arbitrary."* It is ambiguous whether "drawn width" means Block 08's screen fragment width or the full sheet width, and how Block 07's diagrammatic spacing bars relate to that ratio (since Block 07 is not drawn to Block 08's scale). **Decision**: Measured Block 08's exact screen fragment width (`217px` for A -> scale `1.7972`; `637px` for B -> scale `2.2606`) and scaled observed Block 08/07 gaps by that ratio, rounding to nearest `4px` (up on tie).
+- **Radius rules (`0px` and "pill" vs multiples of `2px`)**:
+  - *"Keep at most three radius values, including a pill value if used. Use multiples of 2px."* Unclear whether `0` counts toward the max-3 cap (we counted `0` in Product B's `[0, 2, 4]`) and what even integer represents a pill (`9999` is odd).
+- **Icon library vs rule-authored inline SVGs**:
+  - `value-normalization.md` allows drawing icons to the rule, yet the `tokens.json` schema includes `"source"` and `"license"` fields shaped for an external icon library. **Decision**: Recorded `"Custom inline SVG icons authored to rule"` and `"MIT (product-authored)"` so the HTML screens remain 100% self-contained with zero external dependencies.
+- **Derivation table granularity**:
+  - Unclear whether composite entries (`type[i]`, `font`, `icon`) require one row per entry or one row per sub-key (`size`, `lineHeight`, `weight`, `linecap`, etc.). **Decision**: Included one clear row per token entry explicitly stating every sub-property and rule applied.
+
+## 6. Reference Reuse & Screen Production Gaps (`reference-reuse.md` & `guides/webpage-generation-workflow.md`)
+
+- **Scene set scope vs practical image budget & tool quotas**:
+  - `reference-reuse.md` says to plan each screen with the scene set table (Base, Time, Event, Extremes) and generate screen images by attaching the specimen, while `webpage-generation-workflow.md` says to edit the Base image for later scenes. Neither specifies how many scenes per screen should be generated as images vs verified in code, nor how to recover if the image tool runs out of quota mid-workflow.
+  - **What happened**: After 10 successful generations (3 specimen candidates + 2 Base screens for each product), all 4 Event-axis image edits hit `HTTP 429 RESOURCE_EXHAUSTED` / `HTTP 503 UNAVAILABLE`. **Decision**: Recorded the failures transparently in `scenes.md` and relied on the scene set tables + `tokens.json` to implement those Event states directly in interactive HTML/JS.
+- **Aspect ratio mismatch with built-in image generator**:
+  - Product A is `390x844` (`~1:2.16`) and Product B is `1440x900` (`16:10`), while the generator supports standard ratios (`9:16` and `16:9`). **Decision**: Generated references at `9:16` and `16:9` (closest supported) and captured built HTML screenshots at exact `390x844` and `1440x900` viewports.
+- **Boundary between "no other literal" and "Layout constraints"**:
+  - *"Define each value once, for example as a CSS custom property, and use no other literal. Fixed layout dimensions such as viewport width or a column measure are Layout constraints; record them separately."* It is unclear where non-token UI dimensions (header height `56px`, button min-height `44px`, icon size `16px`/`20px`, active tab `2px` underline, negative `letter-spacing`, progress track height `8px`) should live. **Decision**: Isolated all non-token dimensions into a dedicated `/* Layout constraints */` custom-property block in `:root`, documented them in `scenes.md`, and verified via script that zero raw `px`/hex/rgb literals appear anywhere in CSS rules outside `:root`.
+- **Independent tone reviewer & side-by-side capture format**:
+  - *"Capture the built screen and place it beside the chosen sheet... Someone other than the builder should make the final tone judgment when the result matters."* Unclear whether "place it beside" expects a merged composite PNG file or visual side-by-side inspection, and in a single-agent autonomous run there is no second reviewer. **Decision**: Kept clean exact-viewport PNG captures (`screen-1.png`, `screen-2.png`) as requested, visually inspected them beside the chosen specimen sheets, recorded the 5-item checklist in `scenes.md`, and flagged independent review as open.

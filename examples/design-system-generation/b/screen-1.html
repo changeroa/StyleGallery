@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>입고데스크 — 입고 대기 목록 및 도크 현황</title>
+  <style>
+    :root {
+      /* === Design System Tokens (from out/b/tokens.json) === */
+      --color-background: #F8F9FB;
+      --color-surface: #FFFFFF;
+      --color-text: #10182B;
+      --color-muted: #637388;
+      --color-accent: #204ED9;
+      --color-border: #7B90AD;
+      --color-error: #DB2728;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+
+      --font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --type-display-size: 26px;
+      --type-display-lh: 36px;
+      --type-display-weight: 700;
+      --type-title-size: 20px;
+      --type-title-lh: 28px;
+      --type-title-weight: 700;
+      --type-heading-size: 18px;
+      --type-heading-lh: 24px;
+      --type-heading-weight: 600;
+      --type-body-size: 16px;
+      --type-body-lh: 24px;
+      --type-body-weight: 400;
+      --type-label-size: 14px;
+      --type-label-lh: 20px;
+      --type-label-weight: 500;
+      --type-caption-size: 14px;
+      --type-caption-lh: 20px;
+      --type-caption-weight: 400;
+
+      --radius-1: 0px;
+      --radius-2: 2px;
+      --radius-3: 4px;
+
+      --border-width: 1px;
+      --shadow: none;
+
+      --icon-stroke-width: 2;
+
+      /* === Layout Constraints (non-token fixed dimensions) === */
+      --layout-max-w: 1440px;
+      --layout-header-h: 56px;
+      --layout-inspector-w: 340px;
+      --layout-control-h: 36px;
+      --layout-search-w: 280px;
+      --layout-icon-sm: 16px;
+      --layout-icon-md: 20px;
+      --layout-active-bar-h: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-body-weight);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: var(--layout-header-h);
+      background-color: var(--color-surface);
+      border-bottom: var(--border-width) solid var(--color-border);
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-5);
+      height: 100%;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-muted);
+      border-bottom: var(--layout-active-bar-h) solid transparent;
+    }
+
+    .nav-link--active {
+      color: var(--color-accent);
+      font-weight: var(--type-heading-weight);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-text);
+    }
+
+    .workspace {
+      max-width: var(--layout-max-w);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: var(--type-display-size);
+      line-height: var(--type-display-lh);
+      font-weight: var(--type-display-weight);
+      color: var(--color-text);
+    }
+
+    .page-caption {
+      margin: var(--space-1) 0 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+
+    .kpi-card {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      padding: var(--space-4);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .kpi-label {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-muted);
+    }
+
+    .kpi-value {
+      font-size: var(--type-display-size);
+      line-height: var(--type-display-lh);
+      font-weight: var(--type-display-weight);
+      color: var(--color-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value--error {
+      color: var(--color-error);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr var(--layout-inspector-w);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      padding: var(--space-4);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      overflow: hidden;
+    }
+
+    .tab-btn {
+      appearance: none;
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      border: none;
+      border-right: var(--border-width) solid var(--color-border);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn:last-child {
+      border-right: none;
+    }
+
+    .tab-btn--active {
+      background-color: var(--color-accent);
+      color: var(--color-surface);
+    }
+
+    .tab-count {
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .tab-btn--active .tab-count {
+      color: var(--color-surface);
+    }
+
+    .search-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-3);
+      color: var(--color-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: var(--layout-search-w);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3) 0 var(--space-6);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .search-input:focus {
+      outline: var(--border-width) solid var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .queue-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .queue-table th {
+      text-align: left;
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-muted);
+      background-color: var(--color-background);
+      border-bottom: var(--border-width) solid var(--color-border);
+      white-space: nowrap;
+    }
+
+    .queue-table th:first-child,
+    .queue-table td:first-child {
+      padding-left: var(--space-4);
+    }
+
+    .queue-table th:last-child,
+    .queue-table td:last-child {
+      padding-right: var(--space-4);
+      text-align: right;
+    }
+
+    .queue-table td {
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-text);
+      border-bottom: var(--border-width) solid var(--color-border);
+      white-space: nowrap;
+    }
+
+    .queue-table tbody tr {
+      cursor: pointer;
+    }
+
+    .queue-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .queue-table tbody tr.row--selected {
+      background-color: var(--color-background);
+    }
+
+    .queue-table tbody tr.row--selected td:first-child {
+      border-left: var(--space-1) solid var(--color-accent);
+      padding-left: var(--space-3);
+    }
+
+    .num-col {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-2);
+      border: var(--border-width) solid var(--color-border);
+      background-color: var(--color-background);
+      color: var(--color-text);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+    }
+
+    .badge--accent {
+      border-color: var(--color-accent);
+      background-color: var(--color-surface);
+      color: var(--color-accent);
+    }
+
+    .badge--error {
+      border-color: var(--color-error);
+      background-color: var(--color-surface);
+      color: var(--color-error);
+    }
+
+    .badge--muted {
+      border-color: var(--color-border);
+      background-color: var(--color-background);
+      color: var(--color-muted);
+    }
+
+    .btn {
+      appearance: none;
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-3);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      border: var(--border-width) solid var(--color-accent);
+      color: var(--color-surface);
+    }
+
+    .btn--secondary {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn--error {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-error);
+      color: var(--color-error);
+    }
+
+    .btn--disabled {
+      background-color: var(--color-background);
+      border: var(--border-width) solid var(--color-border);
+      color: var(--color-muted);
+      cursor: not-allowed;
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    .inspector {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-bottom: var(--space-3);
+      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .inspector-title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+    }
+
+    .kv-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kv-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .kv-key {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-muted);
+    }
+
+    .kv-val {
+      margin: 0;
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+      text-align: right;
+    }
+
+    .kv-val--error {
+      color: var(--color-error);
+      font-weight: var(--type-title-weight);
+    }
+
+    .inspector-actions {
+      padding-top: var(--space-3);
+      border-top: var(--border-width) solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .table-footer {
+      padding: var(--space-3) var(--space-4);
+      border-top: var(--border-width) solid var(--color-border);
+      background-color: var(--color-background);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
+      color: var(--color-muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .icon-sm {
+      width: var(--layout-icon-sm);
+      height: var(--layout-icon-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-md {
+      width: var(--layout-icon-md);
+      height: var(--layout-icon-md);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <a class="brand" href="screen-1.html">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+        </svg>
+        <span>입고데스크</span>
+      </a>
+      <nav class="top-nav" aria-label="주 업무 메뉴">
+        <a class="nav-link nav-link--active" href="screen-1.html" aria-current="page">입고 대기 목록</a>
+        <a class="nav-link" href="screen-2.html">검수 작업</a>
+        <a class="nav-link" href="#docks">도크 현황</a>
+      </nav>
+    </div>
+    <div class="top-right">
+      <span>주간조 · 김민수</span>
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4s2-1.5 2-7.5"></path>
+        <path d="M10 20a2 2 0 0 0 4 0"></path>
+      </svg>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">입고 대기 목록 및 도크 현황</h1>
+        <p class="page-caption">기준 시각: 14:20 · 제2물류센터 입고장 · 총 14건 등록</p>
+      </div>
+      <button class="btn btn--secondary" type="button">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+        새 입고 등록
+      </button>
+    </section>
+
+    <section class="kpi-grid" aria-label="당일 입고 요약 지표">
+      <div class="kpi-card">
+        <span class="kpi-label">전체 예정</span>
+        <span class="kpi-value">14건</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">도크 대기</span>
+        <span class="kpi-value">8건</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">검수 진행</span>
+        <span class="kpi-value">3건</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">수량 이상</span>
+        <span class="kpi-value kpi-value--error">1건</span>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="toolbar">
+          <div class="tab-group" role="tablist" aria-label="입고 상태 필터">
+            <button class="tab-btn tab-btn--active" type="button" data-filter="all">전체 <span class="tab-count">14</span></button>
+            <button class="tab-btn" type="button" data-filter="waiting">대기 <span class="tab-count">8</span></button>
+            <button class="tab-btn" type="button" data-filter="inspecting">검수중 <span class="tab-count">3</span></button>
+            <button class="tab-btn" type="button" data-filter="error">이상 <span class="tab-count">1</span></button>
+            <button class="tab-btn" type="button" data-filter="done">완료 <span class="tab-count">2</span></button>
+          </div>
+          <div class="search-cluster">
+            <div class="search-box">
+              <svg class="icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input class="search-input" id="search-input" type="search" placeholder="PO 번호, 차량 번호, 운송사 검색" aria-label="입고 목록 검색">
+            </div>
+            <button class="btn btn--secondary hidden" id="reset-btn" type="button">초기화</button>
+          </div>
+        </div>
+
+        <table class="queue-table">
+          <thead>
+            <tr>
+              <th>도크</th>
+              <th>입고 번호</th>
+              <th>차량 번호</th>
+              <th>운송사</th>
+              <th>품목</th>
+              <th class="num-col">예정 수량</th>
+              <th>상태</th>
+              <th>작업</th>
+            </tr>
+          </thead>
+          <tbody id="queue-body"></tbody>
+        </table>
+
+        <div class="table-footer">
+          <span id="table-count-label">도크 #01 ~ #06 표시 중 (당일 전체 14건 중 상위 6건)</span>
+          <span>정렬: 도크 번호 오름차순</span>
+        </div>
+      </div>
+
+      <aside class="panel inspector" id="inspector" aria-label="선택된 도크 요약"></aside>
+    </section>
+  </main>
+
+  <script>
+    const shipments = [
+      {
+        dock: '도크 #01', po: 'PO-2026-0824', plate: '서울 82바 1948', carrier: 'CJ대한통운',
+        cargo: '파렛트 12개', detailCargo: '파렛트 12개 (생활용품)', expected: '2,400 EA', received: '0 EA', diff: '검수 전',
+        arrived: '13:45', status: 'waiting', statusLabel: '대기중', actionLabel: '검수 시작'
+      },
+      {
+        dock: '도크 #02', po: 'PO-2026-0825', plate: '경기 70아 3211', carrier: '한진택배',
+        cargo: '박스 45개', detailCargo: '박스 45개 (소형 가전)', expected: '900 EA', received: '540 EA', diff: '진행 중',
+        arrived: '13:52', status: 'inspecting', statusLabel: '검수중', actionLabel: '검수 계속'
+      },
+      {
+        dock: '도크 #03', po: 'PO-2026-0826', plate: '인천 88바 5542', carrier: '롯데글로벌',
+        cargo: '파렛트 8개', detailCargo: '파렛트 8개 (산업 자재)', expected: '1,600 EA', received: '1,588 EA', diff: '-12 EA',
+        arrived: '13:58', status: 'error', statusLabel: '수량 불일치', actionLabel: '오류 확인'
+      },
+      {
+        dock: '도크 #04', po: 'PO-2026-0827', plate: '서울 31호 9982', carrier: '자체배송',
+        cargo: '박스 20개', detailCargo: '박스 20개 (의류/잡화)', expected: '400 EA', received: '0 EA', diff: '검수 전',
+        arrived: '14:05', status: 'waiting', statusLabel: '대기중', actionLabel: '검수 시작'
+      },
+      {
+        dock: '도크 #05', po: 'PO-2026-0828', plate: '경기 91사 4410', carrier: '로젠택배',
+        cargo: '파렛트 6개', detailCargo: '파렛트 6개 (포장 자재)', expected: '1,200 EA', received: '0 EA', diff: '검수 전',
+        arrived: '14:11', status: 'waiting', statusLabel: '대기중', actionLabel: '검수 시작'
+      },
+      {
+        dock: '도크 #06', po: 'PO-2026-0829', plate: '서울 44자 7712', carrier: '경동화물',
+        cargo: '박스 30개', detailCargo: '박스 30개 (공구류)', expected: '600 EA', received: '600 EA', diff: '0 EA',
+        arrived: '13:15', status: 'done', statusLabel: '완료', actionLabel: '검수 완료'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedPo = 'PO-2026-0827';
+
+    function badgeMarkup(s) {
+      if (s.status === 'error') {
+        return `<span class="badge badge--error"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L3 19h18L12 4z"></path><path d="M12 10v4M12 17h.01"></path></svg>${s.statusLabel}</span>`;
+      }
+      if (s.status === 'inspecting') return `<span class="badge badge--accent">${s.statusLabel}</span>`;
+      if (s.status === 'done') return `<span class="badge badge--muted">${s.statusLabel}</span>`;
+      return `<span class="badge">${s.statusLabel}</span>`;
+    }
+
+    function actionMarkup(s) {
+      if (s.status === 'waiting') return `<a class="btn btn--primary" href="screen-2.html">${s.actionLabel}</a>`;
+      if (s.status === 'inspecting') return `<a class="btn btn--secondary" href="screen-2.html">${s.actionLabel}</a>`;
+      if (s.status === 'error') return `<a class="btn btn--error" href="screen-2.html">${s.actionLabel}</a>`;
+      return `<button class="btn btn--disabled" type="button" disabled>${s.actionLabel}</button>`;
+    }
+
+    function renderInspector() {
+      const s = shipments.find(x => x.po === selectedPo) || shipments[0];
+      const el = document.getElementById('inspector');
+      const isErr = s.status === 'error';
+      el.innerHTML = `
+        <div class="inspector-head">
+          <h2 class="inspector-title">${s.dock} · ${isErr ? '수량 불일치 상세' : '입고 요약'}</h2>
+          ${badgeMarkup(s)}
+        </div>
+        <dl class="kv-list">
+          <div class="kv-row"><dt class="kv-key">입고 번호</dt><dd class="kv-val">${s.po}</dd></div>
+          <div class="kv-row"><dt class="kv-key">차량 번호</dt><dd class="kv-val">${s.plate}</dd></div>
+          <div class="kv-row"><dt class="kv-key">운송사</dt><dd class="kv-val">${s.carrier}</dd></div>
+          <div class="kv-row"><dt class="kv-key">품목</dt><dd class="kv-val">${s.detailCargo}</dd></div>
+          <div class="kv-row"><dt class="kv-key">예정 수량</dt><dd class="kv-val">${s.expected}</dd></div>
+          ${isErr ? `<div class="kv-row"><dt class="kv-key">실입고 수량</dt><dd class="kv-val">${s.received}</dd></div>
+          <div class="kv-row"><dt class="kv-key">수량 차이</dt><dd class="kv-val kv-val--error">${s.diff}</dd></div>` : `<div class="kv-row"><dt class="kv-key">도착 시각</dt><dd class="kv-val">${s.arrived}</dd></div>`}
+        </dl>
+        <div class="inspector-actions">
+          <a class="btn btn--primary btn--full" href="screen-2.html">${isErr ? '검수 화면 열기' : '검수 시작하기'}</a>
+          <button class="btn btn--secondary btn--full" type="button">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"></path>
+            </svg>
+            ${isErr ? '이상 보고서 인쇄' : '바코드 라벨 인쇄'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = shipments.filter(s => {
+        const matchStatus = activeFilter === 'all' || s.status === activeFilter;
+        const matchQuery = !q || [s.dock, s.po, s.plate, s.carrier].some(v => v.toLowerCase().includes(q));
+        return matchStatus && matchQuery;
+      });
+
+      const tbody = document.getElementById('queue-body');
+      const resetBtn = document.getElementById('reset-btn');
+      resetBtn.classList.toggle('hidden', activeFilter === 'all' && !q);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">검색 조건에 맞는 입고 건이 없습니다.</td></tr>`;
+        document.getElementById('table-count-label').textContent = '일치하는 입고 건 0건';
+        return;
+      }
+
+      if (!filtered.some(x => x.po === selectedPo)) {
+        selectedPo = filtered[0].po;
+      }
+
+      tbody.innerHTML = filtered.map(s => `
+        <tr class="${s.po === selectedPo ? 'row--selected' : ''}" data-po="${s.po}">
+          <td>${s.dock}</td>
+          <td>${s.po}</td>
+          <td>${s.plate}</td>
+          <td>${s.carrier}</td>
+          <td>${s.cargo}</td>
+          <td class="num-col">${s.expected}</td>
+          <td>${badgeMarkup(s)}</td>
+          <td>${actionMarkup(s)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('table-count-label').textContent =
+        activeFilter === 'all' && !q
+          ? '도크 #01 ~ #06 표시 중 (당일 전체 14건 중 상위 6건)'
+          : `필터 결과 ${filtered.length}건 표시 중`;
+
+      tbody.querySelectorAll('tr[data-po]').forEach(tr => {
+        tr.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          selectedPo = tr.dataset.po;
+          renderTable();
+          renderInspector();
+        });
+      });
+
+      renderInspector();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('tab-btn--active', b === btn));
+        renderTable();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      activeFilter = 'all';
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('tab-btn--active', b.dataset.filter === 'all'));
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

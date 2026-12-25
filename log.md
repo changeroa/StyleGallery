@@ -1,5 +1,16 @@
 # StyleGallery Log
 
+## 2026-12-25
+
+Understood as: keep an unregistered draft of the design system generation guidance and its trial record. The owner is regrouping the top-level categories, so the eighth-domain registration is on hold and the final location of these pages is undecided.
+
+- `design-system-generation/`: a hub and five leaves (specimen brief, specimen sheet prompt, specimen selection, value normalization, reference reuse).
+- `examples/design-system-generation/`: one trial of two products by a fresh agent session.
+- Not registered: no domain manifest row, root route, search index entry, or package file entry, and `scripts/validate-domains.mjs` does not check these pages yet. No sealed hash changed.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
+
 ## 2026-12-21
 
 Understood as: add the guidance that had to be decided by judgment while one small search screen was rebuilt from image mockups. Existing pages are extended; no page, domain, or pattern is added.

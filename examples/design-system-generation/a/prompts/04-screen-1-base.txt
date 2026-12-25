@@ -1,0 +1,19 @@
+Generate a flat, front-facing mobile UI screen mockup (9:16 portrait, representing 390x844 CSS px) for Screen 1 "오늘의 돌봄 홈" (Today's Care Home) of the Korean houseplant care app "잎새", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/a/images/02-specimen-2.jpg).
+
+What stays from the reference specimen sheet:
+- Exact color roles: warm stone off-white background (#F6F5F0), subtle warm stone card surface (#EDEAE1), deep charcoal-green primary text (#212821), muted gray-green metadata text (#646A64), deep moss green accent (#28452F) restricted ONLY to primary care buttons, progress bar fill, and active badges, warm olive-taupe 1px border (#8A8562), and terracotta-red error color (#AE463A) only for overdue/warning states.
+- Exact type hierarchy: bold Korean display/title, semibold headings, clean 16px body, medium labels.
+- Exact corner radius: softly rounded 12px cards, 8px buttons and inputs, 4px small badges/progress bar.
+- Exact border and shadow treatment: completely flat UI with crisp 1px borders and ZERO drop shadows.
+- Exact icon style: uniform 1.5px rounded-stroke outline icons everywhere (including all bottom navigation icons — keep ALL icons outlined, do NOT fill the active home icon).
+
+Screen content (all interface text in clean Korean, no typos, no realistic plant illustrations or photographs):
+1. Top header: left app wordmark "잎새", right two outline icons (search, notification bell).
+2. Date & summary block: title "6월 12일 수요일", muted subtitle "오늘 돌봐야 할 식물 2개", and a flat card showing "전체 5개 중 3개 완료" with a horizontal flat progress bar at 60% filled in deep moss green.
+3. Section heading "오늘 물줄 식물" with two plant task cards:
+   - Card 1 (overdue): outline alert icon chip, heading "스킨답서스", muted metadata "물주기 · 2일 지남 · 침실 선반", compact error-outlined badge "지연", and full-width deep moss green primary button "물주기 완료" with outline droplet icon.
+   - Card 2 (due today): outline droplet icon chip, heading "몬스테라 델리시오사", muted metadata "물주기 · 500ml · 거실 창가", and full-width deep moss green primary button "물주기 완료".
+4. Section heading "완료한 돌봄" with one quiet completed card: outline spray icon chip, heading "보스턴고사리", muted metadata "분무 · 오전 8:30 완료", right-side outline checkmark and "완료".
+5. Fixed bottom navigation bar with 4 evenly spaced outline icons and Korean labels: "홈" (active in deep moss green outline), "내 식물", "일정", "설정".
+
+Flat UI layout only, no device bezel, no phone frame, no perspective, no shadows, no gradients, no realistic plant illustrations or photographs.

@@ -1,0 +1,27 @@
+Generate a flat, front-facing desktop web UI screen mockup (16:10 landscape, representing 1440x900 CSS px) for Screen 2 "입고 검수 및 수량 대조" (Shipment Receiving & Inspection) of the Korean warehouse receiving tool "입고데스크", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/b/images/01-specimen-1.jpg).
+
+What stays from the reference specimen sheet:
+- Exact color roles: cool off-white background (#F8F9FB), crisp pure white panel surfaces (#FFFFFF), deep slate ink text (#10182B), cool slate muted text (#637388), solid cobalt blue accent (#204ED9) restricted ONLY to primary action buttons, active nav/focus border, and active status, crisp slate 1px borders (#7B90AD), and vivid red error color (#DB2728) strictly for quantity discrepancy values/badges. Do NOT add extra pastel fills or drop shadows.
+- Exact type hierarchy: crisp bold headings, tabular numbers, clear 14px labels and 16px body.
+- Exact corner radius: tight 4px corners on panels, buttons, inputs; 2px on compact badges; 0px on table dividers.
+- Exact border and shadow treatment: completely flat 1px solid borders, ZERO shadows, ZERO gradients.
+- Exact icon style: uniform 2px outline icons (barcode scanner, box, checklist, warning triangle).
+
+Screen content (all interface text in clean Korean, structured desktop 1440x900 layout):
+1. Top utility bar (56px height, white surface, 1px bottom border): left wordmark "입고데스크", nav links "입고 대기 목록", "검수 작업" (active cobalt underline), "도크 현황"; right "주간조 · 김민수".
+2. Sub-header bar: breadcrumb "입고 대기 목록 > PO-2026-0826 검수", title "입고 검수 및 수량 대조 — PO-2026-0826", metadata strip "도크 #03 · 롯데글로벌 · 차량 인천 88바 5542 · 파렛트 8개".
+3. Barcode scan toolbar (flat white bar with 1px border): label "바코드 스캔 입력", focused cobalt-bordered text input showing "8809123404410" with outline barcode icon, and secondary outlined button "수동 품목 추가".
+4. Main 2-column workspace (left ~68% item reconciliation table, right ~32% confirmation & discrepancy panel):
+   - Left panel (white surface, 1px border): heading "품목별 수량 대조 (5개 품목)" and dense 6-column table (SKU, 품목명, 적치 로케이션, 예정 수량, 실입고 수량 입력, 판정):
+     * SKU-4408 | 산업용 장갑 M | A-02-01 | 400 EA | input [400] | badge "일치"
+     * SKU-4410 | 방수 테이프 50mm | A-02-04 | 400 EA | input [388] (red error border) | red-bordered badge "부족 -12"
+     * SKU-4415 | 골판지 박스 대 | B-01-02 | 300 EA | input [300] | badge "일치"
+     * SKU-4421 | 완충 에어캡 롤 | B-01-05 | 250 EA | input [250] | badge "일치"
+     * SKU-4429 | 라벨 용지 100매 | C-03-01 | 250 EA | input [250] | badge "일치"
+   - Right panel (white surface, 1px border):
+     - Heading "검수 요약 및 확정"
+     - 3 compact summary rows: "총 예정 수량 1,600 EA", "총 실입고 수량 1,588 EA", "수량 차이 -12 EA" (difference highlighted in red error text).
+     - Form section: label "부족/파손 사유 (수량 불일치 시 필수)", dropdown/select "운송 중 파손 및 누락", label "상세 메모", crisp bordered textarea with placeholder "파손 상태 또는 운송사 확인 메모를 입력해 주세요."
+     - Action footer: full-width solid cobalt primary button "입고 확정", secondary cobalt-outlined button "임시 저장", and disabled button "입고증 인쇄".
+
+Flat UI mockup only, no browser window chrome, no monitor bezel, no perspective, no shadows, no gradients, no illustrations.

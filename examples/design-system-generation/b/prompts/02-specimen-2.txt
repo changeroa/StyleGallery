@@ -1,0 +1,16 @@
+A flat, front-facing UI design system specimen sheet for a desktop web tool for a warehouse team to process incoming shipments ("입고데스크"), used by warehouse receiving clerks and shift leads for 6-8 hours per shift on desktop web (1440x900 CSS px).
+Direction: quiet steel gray and deep forest teal, utilitarian tabular clarity with sharp 2px corners.
+Mood: structured = compact uniform spacing, clear 1px structural borders, aligned tables and panels; crisp = cool light surfaces with dark neutral high-contrast text, small tight corner radii, zero ornament so data reads first; utilitarian = solid-fill primary actions, clearly outlined inputs and secondary buttons, unmistakable error color for quantity mismatches and damage. Theme: light. Do not use: gradient fills, glass blur, 3D shadows or beveled buttons, pill-shaped cards or oversized rounded corners, decorative illustrations, photographs, mascots, marketing banners, low-contrast pastel text, borderless inputs blending into background.
+
+Show these blocks on one sheet, evenly spaced, all in the same visual style:
+1. Seven large flat color swatches labelled background, surface, text, muted, accent, border, error.
+2. A type ramp of at most six sizes: display, title, heading, body, label, caption.
+3. A primary button, a secondary button, and a disabled button.
+4. A text input in default, focused, and error states.
+5. One card with a heading, body text, and an action.
+6. Six interface icons in one line style.
+7. A small strip showing the spacing steps and the corner radius steps.
+8. A small composed fragment of the screen "입고 대기 목록 및 도크 현황" (Incoming Shipment Queue showing dock status rows, status filter, and start-inspection action).
+
+Flat color fills, no perspective, no device frame, no photographs, no decorative background.
+Interface text in Korean.
