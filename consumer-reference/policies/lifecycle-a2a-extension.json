@@ -94,8 +94,8 @@
         "scripts/test-lifecycle-disposition.mjs",
         "scripts/validate-lifecycle-disposition.mjs"
       ],
-      "scanned_file_count": 680,
-      "scanned_paths_content_id": "sha256:32a58d8543bccc7bc89b1779e8ca7a0627a8974220256d591693cf18c335c556"
+      "scanned_file_count": 698,
+      "scanned_paths_content_id": "sha256:af8df9f6393076117bfb1c0c79f0da3d3524933ead630397863526fcf2b0d45a"
     },
     "implementation": {
       "path": "scripts/agent-native/v2/extensions/a2a-projection.mjs",
