@@ -1,5 +1,15 @@
 # StyleGallery Log
 
+## 2026-12-26
+
+Understood as: add one Design Engineering page that orders design decisions from user intent and information hierarchy to visual hierarchy and production, linking existing owners instead of repeating them.
+
+- `design-engineering/design-decision-sequence.md`, linked from the Layout Brief Template and the Homepage recipe.
+- Registered as a Design Engineering page. No domain was added and no Layout pattern or CSS changed.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
+
 ## 2026-12-21
 
 Understood as: add the guidance that had to be decided by judgment while one small search screen was rebuilt from image mockups. Existing pages are extended; no page, domain, or pattern is added.

@@ -320,6 +320,10 @@ const additionalLocalLeaves = {
 
 additionalLocalLeaves["design-engineering"].push(...[
   [
+    "design-decision-sequence.md",
+    "Design Decision Sequence"
+  ],
+  [
     "state-management/decision-tree.md",
     "State Management Decision Tree"
   ],
