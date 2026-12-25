@@ -1,29 +1,25 @@
-product: >
-  물류 창고 팀이 입고 예정 화물을 검수·수량 대조·파손 기록하고 적치를 확정하는 데스크톱 웹 업무 도구
-  (Desktop web tool for a warehouse team to inspect incoming shipments, reconcile quantities, log damage, and confirm receiving).
-  [assumed: product name "입고데스크"]
-users: >
-  [assumed] 물류 센터 입고장 검수대에서 근무하는 창고 작업자와 입고 팀장.
-  교대 근무 중 하루 6~8시간 데스크톱 브라우저에서 연속 사용하며 바코드 스캔과 빠른 대조 작업을 수행한다.
-platform: desktop web, viewport 1440x900 CSS px
+# Specimen Brief — Product B (Warehouse Incoming Shipments Desktop Web Tool)
+# Fields marked "(assumed)" were decided where the user request was silent.
+
+product: "물류창고 작업팀이 도착한 입고 화물의 목록을 확인하고 품목별 검수 수량과 불량·차이 사유를 기록해 입고를 확정하는 데스크톱 웹 도구 (가칭: 입고데스크, assumed)."
+users: "(assumed) 물류센터 입고 담당자와 검수 작업자가 창고 사무실·도크 데스크톱 모니터(바코드 스캐너 병행)에서 근무 시간 동안 하루 8시간 상시 사용."
+platform: "desktop web, viewport 1440x900 CSS px"
 screens:
-  - name: 입고 대기 목록 및 도크 현황 (Incoming Shipment Queue) # assumed
-    main_task: >
-      오늘 도착 예정이거나 도크에 접안한 입고 건을 상태별·도크별로 필터링해 스캔하고,
-      지연·이상 건을 식별해 검수를 시작한다.
-  - name: 입고 검수 및 수량 대조 (Shipment Receiving & Inspection) # assumed
-    main_task: >
-      선택한 입고 건의 품목별 예정 수량과 실입고 수량을 대조하고,
-      부족·파손 사유를 입력해 검증한 뒤 입고 확정을 제출한다.
-mood: # assumed
-  - 정돈된 (structured) = 조밀하고 균일한 간격, 명확한 1px 경계선과 정렬된 표·패널 구획으로 많은 정보를 질서 있게 배치
-  - 명료한 (crisp) = 차가운 밝은 바탕 위 짙은 중성 텍스트와 높은 명암 대비, 작은 모서리 반경으로 장식 없이 데이터 우선 노출
-  - 단단한 (utilitarian) = 단색 채움 주요 버튼과 명확한 외곽선의 입력창·보조 버튼, 수량 불일치와 파손을 즉시 알리는 분명한 오류색
-theme: light # assumed
-language: Korean (한국어)
-must_keep: none # assumed
-forbidden: # assumed
-  - 그라데이션 채움, 글래스 블러, 3D 입체 그림자나 돌출 버튼 (gradient fills, glass blur, 3D shadows, or beveled buttons)
-  - 알약(pill) 형태의 둥근 카드나 과도하게 큰 모서리 반경 (pill-shaped cards or oversized rounded corners)
-  - 장식용 일러스트, 사진, 마스코트, 마케팅 배너 (decorative illustrations, photographs, mascots, or marketing banners)
-  - 저대비 파스텔 텍스트나 경계가 보이지 않는 입력창 (low-contrast pastel text or borderless inputs blending into background)
+  - name: "입고 대기 목록" # (assumed)
+    id: "screen-1"
+    main_task: "당일 도착 예정·도착 완료 입고 건을 상태와 도크별로 검색·필터링하고 우선 처리할 입고 건을 선택해 검수를 시작한다."
+  - name: "입고 품목 검수" # (assumed)
+    id: "screen-2"
+    main_task: "선택한 입고 건의 품목별 예정 수량 대비 실수령 수량과 불량·차이 사유를 입력·검증하고 입고를 확정한다."
+mood: # (assumed)
+  - "crisp = 작은 모서리 반경과 명확한 1px 구분선, 높은 텍스트 대비로 표·행·입력 필드의 경계가 또렷하게 나뉜다."
+  - "dense = 불필요한 장식 여백을 줄이고 1440x900 화면 안에 다수의 입고 행·상태·조치 요소를 한눈에 스캔할 수 있는 조밀한 간격을 쓴다."
+  - "utilitarian = 무채색 위주의 절제된 팔레트와 단일 고대비 업무용 강조색만 사용해 진행 행동과 오류만 즉시 시선을 끈다."
+theme: "light (assumed)"
+language: "Korean (한국어)"
+must_keep: "none (assumed; no existing brand color, logo, or font provided)"
+forbidden: # (assumed)
+  - "gradient fills, glossy surfaces, or glassmorphic translucent panels"
+  - "photographs, decorative hero banners, or marketing illustrations"
+  - "heavy blurred drop shadows, perspective tilt, or browser/monitor 3D frames"
+  - "oversized bubbly pill cards or multi-color rainbow status palettes"

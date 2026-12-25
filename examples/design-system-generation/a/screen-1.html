@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>잎새 — 오늘의 돌봄 홈</title>
+  <title>초록일지 — 오늘의 돌봄</title>
   <style>
+    /* ============================================================
+       Visual Tokens — copied once from ./tokens.json (no other visual literals)
+       ============================================================ */
     :root {
-      /* === Design System Tokens (from out/a/tokens.json) === */
-      --color-background: #F6F5F0;
-      --color-surface: #EDEAE1;
-      --color-text: #212821;
-      --color-muted: #646A64;
-      --color-accent: #28452F;
-      --color-border: #8A8562;
-      --color-error: #AE463A;
+      --color-background: #FAF6ED;
+      --color-surface: #FFFFFF;
+      --color-text: #27342A;
+      --color-muted: #687368;
+      --color-accent: #436950;
+      --color-border: #E3DACD;
+      --color-error: #C24932;
 
       --space-1: 4px;
       --space-2: 8px;
@@ -21,47 +23,50 @@
       --space-4: 16px;
       --space-5: 20px;
       --space-6: 24px;
-      --space-7: 32px;
 
-      --font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      --type-display-size: 32px;
-      --type-display-lh: 40px;
+      --type-display-size: 30px;
+      --type-display-lh: 36px;
       --type-display-weight: 700;
+
       --type-title-size: 24px;
       --type-title-lh: 32px;
-      --type-title-weight: 600;
+      --type-title-weight: 700;
+
       --type-heading-size: 18px;
       --type-heading-lh: 24px;
       --type-heading-weight: 600;
+
       --type-body-size: 16px;
       --type-body-lh: 24px;
       --type-body-weight: 400;
+
       --type-label-size: 14px;
       --type-label-lh: 20px;
-      --type-label-weight: 500;
+      --type-label-weight: 600;
+
       --type-caption-size: 14px;
       --type-caption-lh: 20px;
       --type-caption-weight: 400;
 
-      --radius-1: 4px;
+      --font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+
+      --radius-1: 6px;
       --radius-2: 8px;
-      --radius-3: 12px;
+      --radius-3: 18px;
 
       --border-width: 1px;
       --shadow: none;
-
       --icon-stroke-width: 1.5;
 
-      /* === Layout Constraints (non-token fixed dimensions) === */
+      /* Layout constraints (recorded separately per reference-reuse.md) */
       --layout-viewport-w: 390px;
-      --layout-viewport-min-h: 844px;
-      --layout-header-h: 56px;
-      --layout-bottom-nav-h: 68px;
+      --layout-viewport-h: 844px;
+      --layout-focus-width: 2px;
+      --layout-focus-offset: 2px;
       --layout-icon-sm: 18px;
       --layout-icon-md: 22px;
-      --layout-chip-box: 44px;
-      --layout-progress-h: 8px;
-      --layout-btn-min-h: 44px;
+      --layout-nav-h: 68px;
+      --layout-touch-min: 40px;
     }
 
     *, *::before, *::after {
@@ -71,240 +76,198 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--color-background);
+      background: var(--color-background);
       color: var(--color-text);
       font-family: var(--font-family);
       font-size: var(--type-body-size);
       line-height: var(--type-body-lh);
       font-weight: var(--type-body-weight);
+      word-break: keep-all;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       width: 100%;
       max-width: var(--layout-viewport-w);
-      min-height: var(--layout-viewport-min-h);
+      min-height: var(--layout-viewport-h);
       margin: 0 auto;
-      background-color: var(--color-background);
+      background: var(--color-background);
       display: flex;
       flex-direction: column;
-      position: relative;
-      padding-bottom: var(--layout-bottom-nav-h);
+      box-shadow: var(--shadow);
     }
 
-    .top-bar {
-      height: var(--layout-header-h);
-      padding: 0 var(--space-5);
+    .app-header {
+      padding: var(--space-6) var(--space-5) var(--space-4);
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      border-bottom: var(--border-width) solid var(--color-border);
-      background-color: var(--color-background);
-    }
-
-    .brand {
-      font-size: var(--type-title-size);
-      line-height: var(--type-title-lh);
-      font-weight: var(--type-display-weight);
-      color: var(--color-text);
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
       gap: var(--space-3);
     }
 
-    .icon-btn {
-      appearance: none;
-      background: transparent;
-      border: var(--border-width) solid transparent;
-      border-radius: var(--radius-2);
+    .page-title {
+      margin: 0;
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
       color: var(--color-text);
-      padding: var(--space-1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
     }
 
-    .icon-btn:focus-visible {
-      outline: var(--border-width) solid var(--color-accent);
-      outline-offset: var(--space-1);
+    .page-date {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      color: var(--color-muted);
+      white-space: nowrap;
     }
 
     .main-content {
-      padding: var(--space-5) var(--space-5) var(--space-6);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-5);
       flex: 1;
-    }
-
-    .date-header {
+      padding: 0 var(--space-5) var(--space-5);
       display: flex;
       flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* Segmented filter tabs */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: var(--space-1);
-    }
-
-    .date-title {
-      margin: 0;
-      font-size: var(--type-title-size);
-      line-height: var(--type-title-lh);
-      font-weight: var(--type-display-weight);
-      color: var(--color-text);
-      letter-spacing: -0.02em;
-    }
-
-    .date-subtitle {
-      margin: 0;
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      font-weight: var(--type-body-weight);
-      color: var(--color-muted);
-    }
-
-    .progress-card {
-      background-color: var(--color-surface);
+      padding: var(--space-1);
+      background: var(--color-surface);
       border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      padding: var(--space-4);
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-2);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: var(--border-width) solid transparent;
+      background: transparent;
+      color: var(--color-muted);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-2) var(--space-1);
+      border-radius: var(--radius-1);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      text-decoration: underline;
+    }
+
+    .tab-btn:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--color-background);
+      border-color: var(--color-accent);
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+    }
+
+    /* Care cards list */
+    .care-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
     }
 
-    .progress-row {
+    .care-card {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-4);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: var(--space-3);
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-2);
     }
 
-    .progress-label {
-      margin: 0;
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      font-weight: var(--type-heading-weight);
-      color: var(--color-text);
+    .plant-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
     }
 
-    .progress-pct {
+    .plant-name-link {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .plant-name-link:hover {
+      text-decoration: underline;
+    }
+
+    .plant-name-link:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+      border-radius: var(--radius-1);
+    }
+
+    .care-card.is-done .plant-name-link {
+      color: var(--color-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-1);
       font-size: var(--type-label-size);
       line-height: var(--type-label-lh);
       font-weight: var(--type-label-weight);
-      color: var(--color-accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: var(--layout-progress-h);
-      background-color: var(--color-background);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-1);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background-color: var(--color-accent);
-      border-radius: var(--radius-1);
-    }
-
-    .section {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .section-heading {
-      margin: 0;
-      font-size: var(--type-heading-size);
-      line-height: var(--type-heading-lh);
-      font-weight: var(--type-heading-weight);
-      color: var(--color-text);
-    }
-
-    .card-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .plant-card {
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      padding: var(--space-4);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-3);
-    }
-
-    .plant-card--done {
-      background-color: var(--color-background);
-      border: var(--border-width) solid var(--color-border);
-    }
-
-    .plant-card-top {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-
-    .icon-chip {
-      width: var(--layout-chip-box);
-      height: var(--layout-chip-box);
+      white-space: nowrap;
       flex-shrink: 0;
-      border-radius: var(--radius-2);
-      background-color: var(--color-background);
-      border: var(--border-width) solid var(--color-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-accent);
     }
 
-    .icon-chip--error {
-      border-color: var(--color-error);
+    .status-badge--overdue {
       color: var(--color-error);
+      border: var(--border-width) solid var(--color-error);
+      background: var(--color-surface);
     }
 
-    .icon-chip--done {
-      background-color: var(--color-surface);
+    .status-badge--today {
       color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      background: var(--color-background);
+      font-weight: var(--type-caption-weight);
     }
 
-    .plant-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
+    .status-badge--done {
+      color: var(--color-muted);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-1) 0;
     }
 
-    .plant-name-row {
+    .card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-2);
+      gap: var(--space-3);
     }
 
-    .plant-name {
-      margin: 0;
-      font-size: var(--type-heading-size);
-      line-height: var(--type-heading-lh);
-      font-weight: var(--type-heading-weight);
-      color: var(--color-text);
-      overflow-wrap: anywhere;
-    }
-
-    .plant-meta {
+    .card-meta {
       margin: 0;
       font-size: var(--type-caption-size);
       line-height: var(--type-caption-lh);
@@ -312,126 +275,135 @@
       color: var(--color-muted);
     }
 
-    .badge-error {
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-1) var(--space-2);
-      border: var(--border-width) solid var(--color-error);
-      border-radius: var(--radius-1);
-      background-color: var(--color-background);
-      color: var(--color-error);
-      font-size: var(--type-label-size);
-      line-height: var(--type-label-lh);
-      font-weight: var(--type-label-weight);
-      flex-shrink: 0;
+    .card-meta--overdue {
+      color: var(--color-text);
     }
 
-    .btn-primary {
-      width: 100%;
-      min-height: var(--layout-btn-min-h);
-      padding: var(--space-2) var(--space-4);
-      background-color: var(--color-accent);
-      color: var(--color-background);
-      border: var(--border-width) solid var(--color-accent);
-      border-radius: var(--radius-2);
-      font-family: var(--font-family);
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      font-weight: var(--type-label-weight);
+    /* Buttons (secondary outline uses muted >= 4.5:1; disabled follows reference-reuse.md) */
+    .btn {
+      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--space-2);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .btn-primary:focus-visible {
-      outline: var(--border-width) solid var(--color-text);
-      outline-offset: var(--space-1);
-    }
-
-    .done-status {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--space-1);
-      flex-shrink: 0;
-    }
-
-    .done-check {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-1);
-      font-size: var(--type-label-size);
-      line-height: var(--type-label-lh);
-      font-weight: var(--type-label-weight);
-      color: var(--color-muted);
-    }
-
-    .undo-btn {
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: 0;
+      min-height: var(--layout-touch-min);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-1);
       font-family: var(--font-family);
       font-size: var(--type-label-size);
       line-height: var(--type-label-lh);
       font-weight: var(--type-label-weight);
-      color: var(--color-accent);
-      text-decoration: underline;
       cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow);
     }
 
-    .empty-due {
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      padding: var(--space-5);
-      text-align: center;
-      color: var(--color-muted);
+    .btn:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .btn--secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    .btn--primary {
+      width: 100%;
+      background: var(--color-accent);
+      color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+      padding: var(--space-3) var(--space-4);
       font-size: var(--type-body-size);
       line-height: var(--type-body-lh);
     }
 
+    .btn--primary:hover {
+      text-decoration: underline;
+    }
+
+    .btn:disabled {
+      background: var(--color-background);
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-border);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .empty-guidance {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .empty-guidance__title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+    }
+
+    .empty-guidance__body {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .action-footer {
+      margin-top: auto;
+      padding-top: var(--space-2);
+    }
+
+    /* Bottom navigation bar */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: var(--layout-viewport-w);
-      height: var(--layout-bottom-nav-h);
-      background-color: var(--color-background);
+      background: var(--color-surface);
       border-top: var(--border-width) solid var(--color-border);
+      min-height: var(--layout-nav-h);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      align-items: center;
       padding: var(--space-2) var(--space-2);
     }
 
     .nav-item {
-      appearance: none;
-      background: transparent;
-      border: none;
-      padding: var(--space-1) 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: var(--space-1);
-      color: var(--color-muted);
-      font-family: var(--font-family);
-      font-size: var(--type-label-size);
-      line-height: var(--type-label-lh);
-      font-weight: var(--type-caption-weight);
       text-decoration: none;
-      cursor: pointer;
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-1);
+      border-top: var(--layout-focus-width) solid transparent;
     }
 
-    .nav-item--active {
+    .nav-item:hover {
+      text-decoration: underline;
+    }
+
+    .nav-item:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .nav-item[aria-current="page"] {
       color: var(--color-accent);
-      font-weight: var(--type-heading-weight);
+      font-weight: var(--type-label-weight);
+      border-top-color: var(--color-accent);
     }
 
     .icon-sm {
@@ -445,216 +417,217 @@
       height: var(--layout-icon-md);
       flex-shrink: 0;
     }
+
+    .sr-only {
+      position: absolute;
+      width: var(--border-width);
+      height: var(--border-width);
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="top-bar">
-      <h1 class="brand">잎새</h1>
-      <div class="top-actions">
-        <button class="icon-btn" type="button" aria-label="식물 검색">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="M20 20l-3.5-3.5"></path>
-          </svg>
-        </button>
-        <button class="icon-btn" type="button" aria-label="알림">
-          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4s2-1.5 2-7.5"></path>
-            <path d="M10 20a2 2 0 0 0 4 0"></path>
-          </svg>
-        </button>
-      </div>
+    <header class="app-header">
+      <h1 class="page-title">오늘의 돌봄</h1>
+      <p class="page-date">6월 12일 수요일</p>
     </header>
 
     <main class="main-content">
-      <section class="date-header" aria-label="오늘 날짜와 돌봄 요약">
-        <h2 class="date-title">6월 12일 수요일</h2>
-        <p class="date-subtitle" id="due-summary">오늘 돌봐야 할 식물 2개</p>
-      </section>
+      <div class="filter-tabs" role="tablist" aria-label="돌봄 상태 필터">
+        <button type="button" class="tab-btn" role="tab" id="tab-all" aria-selected="true" data-filter="all">전체 4</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-overdue" aria-selected="false" data-filter="overdue">미룬 돌봄 1</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-done" aria-selected="false" data-filter="done">완료 1</button>
+      </div>
 
-      <section class="progress-card" aria-label="오늘 돌봄 진행률">
-        <div class="progress-row">
-          <p class="progress-label" id="progress-label">전체 5개 중 3개 완료</p>
-          <span class="progress-pct" id="progress-pct">60%</span>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" id="progress-bar">
-          <div class="progress-fill" id="progress-fill" style="width: 60%;"></div>
-        </div>
-      </section>
+      <p class="sr-only" aria-live="polite" id="live-status"></p>
 
-      <section class="section" aria-labelledby="due-heading">
-        <h3 class="section-heading" id="due-heading">오늘 물줄 식물</h3>
-        <div class="card-list" id="due-list"></div>
-      </section>
+      <ul class="care-list" id="care-list"></ul>
 
-      <section class="section" aria-labelledby="done-heading">
-        <h3 class="section-heading" id="done-heading">완료한 돌봄</h3>
-        <div class="card-list" id="done-list"></div>
-      </section>
+      <div class="action-footer">
+        <button type="button" class="btn btn--primary" id="complete-all-btn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8.5 12.5l2.5 2.5 4.5-5"></path>
+          </svg>
+          <span id="complete-all-label">남은 돌봄 모두 완료 (3)</span>
+        </button>
+      </div>
     </main>
 
     <nav class="bottom-nav" aria-label="주요 메뉴">
-      <a class="nav-item nav-item--active" href="screen-1.html" aria-current="page">
+      <a href="screen-1.html" class="nav-item" aria-current="page">
         <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9.5V20h14V9.5"></path>
-          <path d="M9.5 20v-6h5v6"></path>
+          <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5z"></path>
+          <path d="M9.5 14l2 2 3.5-4"></path>
         </svg>
-        <span>홈</span>
+        <span>오늘</span>
       </a>
-      <a class="nav-item" href="screen-2.html">
+      <a href="screen-2.html" class="nav-item">
         <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20v-9"></path>
-          <path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path>
-          <path d="M12 14c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"></path>
-          <path d="M7 20h10"></path>
+          <path d="M12 13c-4 0-7-2.5-7-6.5 4 0 7 2.5 7 6.5z"></path>
+          <path d="M12 11c4 0 7-2.5 7-6.5-4 0-7 2.5-7 6.5z"></path>
         </svg>
         <span>내 식물</span>
       </a>
-      <button class="nav-item" type="button">
+      <a href="#schedule" class="nav-item">
         <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-          <path d="M8 3v4M16 3v4M3 10h18"></path>
+          <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+          <path d="M8 3v4M16 3v4M4 10h16"></path>
         </svg>
         <span>일정</span>
-      </button>
-      <button class="nav-item" type="button">
+      </a>
+      <a href="#profile" class="nav-item">
         <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"></path>
+          <circle cx="12" cy="8.5" r="3.5"></circle>
+          <path d="M5 20c1.2-3.5 4-5.5 7-5.5s5.8 2 7 5.5"></path>
         </svg>
-        <span>설정</span>
-      </button>
+        <span>마이</span>
+      </a>
     </nav>
   </div>
 
   <script>
-    const TOTAL_TODAY = 5;
-    const BASE_COMPLETED_OTHER = 2; // 2 earlier completed tasks below fold
-
-    const tasks = [
-      {
-        id: 'pothos',
-        name: '스킨답서스',
-        meta: '물주기 · 2일 지남 · 침실 선반',
-        doneMeta: '물주기 · 방금 완료 · 침실 선반',
-        overdue: true,
-        done: false,
-        icon: 'alert'
-      },
-      {
-        id: 'monstera',
-        name: '몬스테라 델리시오사',
-        meta: '물주기 · 500ml · 거실 창가',
-        doneMeta: '물주기 · 500ml · 방금 완료',
-        overdue: false,
-        done: false,
-        icon: 'drop'
-      },
-      {
-        id: 'fern',
-        name: '보스턴고사리',
-        meta: '분무 · 오전 8:30 완료',
-        doneMeta: '분무 · 오전 8:30 완료',
-        overdue: false,
-        done: true,
-        preCompleted: true,
-        icon: 'spray'
-      }
+    const INITIAL_ITEMS = [
+      { id: "monstera", name: "몬스테라 알보", status: "overdue", badge: "연체 2일째", meta: "물주기 · 거실 창가 · 겉흙이 바짝 마름", actionLabel: "물주기 완료", kind: "water" },
+      { id: "palm", name: "테이블야자", status: "today", badge: "오늘", meta: "물주기 · 침실 선반 · 7일 주기", actionLabel: "물주기 완료", kind: "water" },
+      { id: "pothos", name: "스킨답서스", status: "today", badge: "오늘", meta: "잎 분무 · 서재 책장 · 3일 주기", actionLabel: "분무 완료", kind: "mist" },
+      { id: "olive", name: "올리브나무", status: "done", badge: "완료 · 오전 8:20", meta: "물주기 · 베란다", actionLabel: "완료됨", kind: "water" }
     ];
 
-    function iconSvg(kind, cls) {
-      if (kind === 'alert') {
-        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg>`;
+    let items = INITIAL_ITEMS.map(x => ({ ...x }));
+    let currentFilter = "all";
+
+    const listEl = document.getElementById("care-list");
+    const liveEl = document.getElementById("live-status");
+    const completeAllBtn = document.getElementById("complete-all-btn");
+    const completeAllLabel = document.getElementById("complete-all-label");
+    const tabAll = document.getElementById("tab-all");
+    const tabOverdue = document.getElementById("tab-overdue");
+    const tabDone = document.getElementById("tab-done");
+
+    function iconSvg(kind) {
+      if (kind === "mist") {
+        return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5C9.5 8 7 10.7 7 14a5 5 0 0 0 10 0c0-3.3-2.5-6-5-9.5z"></path><path d="M18 6h1.5M19 9.5h1.5"></path></svg>`;
       }
-      if (kind === 'spray') {
-        return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h4v3h-4z"></path><path d="M8 10a4 4 0 0 1 8 0v9a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-9z"></path><path d="M14 5.5h3"></path><path d="M19 4v.01M20 7v.01M19 10v.01"></path></svg>`;
+      if (kind === "check") {
+        return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg>`;
       }
-      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3.5 12 3.5z"></path></svg>`;
+      return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.2 7.5 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2.7-6.5-5.5-10.5z"></path></svg>`;
+    }
+
+    function leafIcon() {
+      return `<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19c2-7 7-12 13-13-1 6-5 11-12 12"></path><path d="M6 19l5-5"></path></svg>`;
     }
 
     function render() {
-      const dueList = document.getElementById('due-list');
-      const doneList = document.getElementById('done-list');
-      const dueTasks = tasks.filter(t => !t.done);
-      const doneTasks = tasks.filter(t => t.done);
+      const overdueCount = items.filter(i => i.status === "overdue").length;
+      const doneCount = items.filter(i => i.status === "done").length;
+      const pendingCount = items.filter(i => i.status !== "done").length;
 
-      const completedCount = BASE_COMPLETED_OTHER + doneTasks.length;
-      const pct = Math.round((completedCount / TOTAL_TODAY) * 100);
+      tabAll.textContent = `전체 ${items.length}`;
+      tabOverdue.textContent = `미룬 돌봄 ${overdueCount}`;
+      tabDone.textContent = `완료 ${doneCount}`;
 
-      document.getElementById('due-summary').textContent =
-        dueTasks.length > 0
-          ? `오늘 돌봐야 할 식물 ${dueTasks.length}개`
-          : '오늘 예정된 돌봄을 모두 마쳤어요';
-      document.getElementById('progress-label').textContent =
-        `전체 ${TOTAL_TODAY}개 중 ${completedCount}개 완료`;
-      document.getElementById('progress-pct').textContent = `${pct}%`;
-      document.getElementById('progress-fill').style.width = `${pct}%`;
-      document.getElementById('progress-bar').setAttribute('aria-valuenow', String(completedCount));
+      [tabAll, tabOverdue, tabDone].forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.filter === currentFilter ? "true" : "false");
+      });
 
-      if (dueTasks.length === 0) {
-        dueList.innerHTML = `<div class="empty-due">오늘 물줄 식물이 모두 완료되었습니다.</div>`;
+      const visible = items.filter(i => {
+        if (currentFilter === "overdue") return i.status === "overdue";
+        if (currentFilter === "done") return i.status === "done";
+        return true;
+      });
+
+      listEl.innerHTML = "";
+      if (visible.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty-guidance";
+        li.innerHTML = currentFilter === "overdue"
+          ? `<p class="empty-guidance__title">미룬 돌봄이 없습니다</p><p class="empty-guidance__body">모든 연체 식물을 처리했습니다. 전체 탭에서 오늘 일정을 확인하세요.</p>`
+          : `<p class="empty-guidance__title">완료한 돌봄이 아직 없습니다</p><p class="empty-guidance__body">전체 탭에서 오늘 해야 할 식물을 완료해 보세요.</p>`;
+        listEl.appendChild(li);
       } else {
-        dueList.innerHTML = dueTasks.map(t => `
-          <article class="plant-card">
-            <div class="plant-card-top">
-              <div class="icon-chip ${t.overdue ? 'icon-chip--error' : ''}">
-                ${iconSvg(t.icon, 'icon-md')}
+        visible.forEach(item => {
+          const li = document.createElement("li");
+          li.className = `care-card${item.status === "done" ? " is-done" : ""}`;
+
+          const badgeClass = item.status === "overdue"
+            ? "status-badge status-badge--overdue"
+            : item.status === "done"
+              ? "status-badge status-badge--done"
+              : "status-badge status-badge--today";
+
+          const btnHtml = item.status === "done"
+            ? `<button type="button" class="btn btn--secondary" disabled>${iconSvg("check")}<span>완료됨</span></button>`
+            : `<button type="button" class="btn btn--secondary" data-complete-id="${item.id}">${iconSvg(item.kind)}<span>${item.actionLabel}</span></button>`;
+
+          li.innerHTML = `
+            <div class="card-top">
+              <div class="plant-title-group">
+                ${leafIcon()}
+                <a class="plant-name-link" href="screen-2.html">${item.name}</a>
               </div>
-              <div class="plant-info">
-                <div class="plant-name-row">
-                  <h4 class="plant-name">${t.name}</h4>
-                  ${t.overdue ? '<span class="badge-error">지연</span>' : ''}
-                </div>
-                <p class="plant-meta">${t.meta}</p>
-              </div>
+              <span class="${badgeClass}">${item.badge}</span>
             </div>
-            <button class="btn-primary" type="button" data-complete="${t.id}">
-              ${iconSvg('drop', 'icon-sm')}
-              <span>물주기 완료</span>
-            </button>
-          </article>
-        `).join('');
+            <div class="card-bottom">
+              <p class="card-meta${item.status === "overdue" ? " card-meta--overdue" : ""}">${item.meta}</p>
+              ${btnHtml}
+            </div>
+          `;
+          listEl.appendChild(li);
+        });
       }
 
-      doneList.innerHTML = doneTasks.map(t => `
-        <article class="plant-card plant-card--done">
-          <div class="plant-card-top">
-            <div class="icon-chip icon-chip--done">
-              ${iconSvg(t.icon, 'icon-md')}
-            </div>
-            <div class="plant-info">
-              <h4 class="plant-name">${t.name}</h4>
-              <p class="plant-meta">${t.doneMeta}</p>
-            </div>
-            <div class="done-status">
-              <span class="done-check">
-                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5"></path>
-                </svg>
-                완료
-              </span>
-              ${!t.preCompleted ? `<button class="undo-btn" type="button" data-undo="${t.id}">되돌리기</button>` : ''}
-            </div>
-          </div>
-        </article>
-      `).join('');
-
-      dueList.querySelectorAll('[data-complete]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = tasks.find(x => x.id === btn.dataset.complete);
-          if (item) { item.done = true; render(); }
-        });
-      });
-
-      doneList.querySelectorAll('[data-undo]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = tasks.find(x => x.id === btn.dataset.undo);
-          if (item) { item.done = false; render(); }
-        });
-      });
+      const targetRemaining = currentFilter === "overdue" ? overdueCount : pendingCount;
+      if (targetRemaining === 0) {
+        completeAllBtn.disabled = true;
+        completeAllLabel.textContent = "오늘 돌봄을 모두 마쳤습니다";
+      } else {
+        completeAllBtn.disabled = false;
+        completeAllLabel.textContent = currentFilter === "overdue"
+          ? `연체 돌봄 완료 (${targetRemaining})`
+          : `남은 돌봄 모두 완료 (${targetRemaining})`;
+      }
     }
+
+    listEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-complete-id]");
+      if (!btn) return;
+      const item = items.find(i => i.id === btn.dataset.completeId);
+      if (!item || item.status === "done") return;
+      item.status = "done";
+      item.badge = "완료 · 방금";
+      item.actionLabel = "완료됨";
+      liveEl.textContent = `${item.name} 돌봄을 완료했습니다.`;
+      render();
+    });
+
+    [tabAll, tabOverdue, tabDone].forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    completeAllBtn.addEventListener("click", () => {
+      items.forEach(item => {
+        if (currentFilter === "overdue" && item.status !== "overdue") return;
+        if (item.status !== "done") {
+          item.status = "done";
+          item.badge = "완료 · 방금";
+          item.actionLabel = "완료됨";
+        }
+      });
+      liveEl.textContent = "선택한 돌봄을 모두 완료했습니다.";
+      render();
+    });
 
     render();
   </script>

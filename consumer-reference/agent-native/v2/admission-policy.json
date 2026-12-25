@@ -75,6 +75,11 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "design-engineering/design-decision-sequence.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "design-engineering/design-system-generation/index.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
@@ -1207,5 +1212,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:c79e30d8d99f54d623a535b218036a44a0918f2c0fa794dab01dbc99dba45c21"
+  "version_id": "sg:policy/material-admission-v2@sha256:254ce8242acb9ce1358dece647f2e3c662c986798b76f9b9e7a1305c6959056c"
 }

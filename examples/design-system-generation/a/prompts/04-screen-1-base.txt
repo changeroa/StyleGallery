@@ -1,19 +1,18 @@
-Generate a flat, front-facing mobile UI screen mockup (9:16 portrait, representing 390x844 CSS px) for Screen 1 "오늘의 돌봄 홈" (Today's Care Home) of the Korean houseplant care app "잎새", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/a/images/02-specimen-2.jpg).
+Using the attached UI design system specimen sheet (/home/changeroa/trial-H2sVkQ/out/a/images/01-warm-soft.jpg) as the strict visual style reference, generate a flat, front-facing mobile app UI screen for "초록일지" — Screen 1: "오늘의 돌봄" (today's houseplant care checklist).
 
 What stays from the reference specimen sheet:
-- Exact color roles: warm stone off-white background (#F6F5F0), subtle warm stone card surface (#EDEAE1), deep charcoal-green primary text (#212821), muted gray-green metadata text (#646A64), deep moss green accent (#28452F) restricted ONLY to primary care buttons, progress bar fill, and active badges, warm olive-taupe 1px border (#8A8562), and terracotta-red error color (#AE463A) only for overdue/warning states.
-- Exact type hierarchy: bold Korean display/title, semibold headings, clean 16px body, medium labels.
-- Exact corner radius: softly rounded 12px cards, 8px buttons and inputs, 4px small badges/progress bar.
-- Exact border and shadow treatment: completely flat UI with crisp 1px borders and ZERO drop shadows.
-- Exact icon style: uniform 1.5px rounded-stroke outline icons everywhere (including all bottom navigation icons — keep ALL icons outlined, do NOT fill the active home icon).
+- Exact seven color roles only: warm cream background (#FAF6ED), pure white surface cards (#FFFFFF), deep charcoal-green text (#27342A), muted sage-gray secondary text and control outlines (#687368), forest-sage green accent (#436950) ONLY for primary actions and active selection, warm beige 1px card borders (#E3DACD), terracotta red error (#C24932) ONLY for overdue watering alerts. Do not add extra tinted badge backgrounds or gradients.
+- Same type hierarchy (bold Korean title, clear semibold plant headings, crisp body and caption hierarchy), same softly rounded corners (6px buttons, 8px cards), same crisp 1px borders, completely flat elevation with no drop shadows, same uniform thin monochrome outline icon style.
 
-Screen content (all interface text in clean Korean, no typos, no realistic plant illustrations or photographs):
-1. Top header: left app wordmark "잎새", right two outline icons (search, notification bell).
-2. Date & summary block: title "6월 12일 수요일", muted subtitle "오늘 돌봐야 할 식물 2개", and a flat card showing "전체 5개 중 3개 완료" with a horizontal flat progress bar at 60% filled in deep moss green.
-3. Section heading "오늘 물줄 식물" with two plant task cards:
-   - Card 1 (overdue): outline alert icon chip, heading "스킨답서스", muted metadata "물주기 · 2일 지남 · 침실 선반", compact error-outlined badge "지연", and full-width deep moss green primary button "물주기 완료" with outline droplet icon.
-   - Card 2 (due today): outline droplet icon chip, heading "몬스테라 델리시오사", muted metadata "물주기 · 500ml · 거실 창가", and full-width deep moss green primary button "물주기 완료".
-4. Section heading "완료한 돌봄" with one quiet completed card: outline spray icon chip, heading "보스턴고사리", muted metadata "분무 · 오전 8:30 완료", right-side outline checkmark and "완료".
-5. Fixed bottom navigation bar with 4 evenly spaced outline icons and Korean labels: "홈" (active in deep moss green outline), "내 식물", "일정", "설정".
+Viewport & layout: Mobile portrait 9:16 (representing 390x844 CSS px). Flat screen layout filling the frame, no phone bezel, no device mockup frame, no perspective, no photographs, no gradients.
 
-Flat UI layout only, no device bezel, no phone frame, no perspective, no shadows, no gradients, no realistic plant illustrations or photographs.
+Content (Korean interface text, sample data):
+- Top header: "오늘의 돌봄" on the left, "6월 12일 수요일" in muted text on the right.
+- Segmented filter tabs on a single horizontal strip: "전체 4" (selected), "미룬 돌봄 1", "완료 1".
+- Vertical list of 4 white plant care cards separated by 1px beige borders:
+  1. Overdue card: "몬스테라 알보" with an error-outlined status label "연체 2일째" in terracotta red, subtitle "물주기 · 거실 창가 · 겉흙이 바짝 마름", and an outline-bordered action button "물주기 완료".
+  2. Due today card: "테이블야자" with label "오늘", subtitle "물주기 · 침실 선반 · 7일 주기", and an outline-bordered action button "물주기 완료".
+  3. Due today card: "스킨답서스" with label "오늘", subtitle "잎 분무 · 서재 책장 · 3일 주기", and an outline-bordered action button "분무 완료".
+  4. Completed card: "올리브나무" with muted text and label "완료 · 오전 8:20", subtitle "물주기 · 베란다", disabled outline button "완료됨".
+- Full-width primary forest-sage accent button near the bottom: "남은 돌봄 모두 완료 (3)" with white text.
+- Simple flat bottom navigation bar with 4 monochrome outline icons and Korean labels: "오늘" (selected in accent green), "내 식물", "일정", "마이".

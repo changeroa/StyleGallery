@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -92,6 +93,27 @@ function copyPackage(source, destination) {
   });
 }
 
+const movedTarget = { id: "sg:layout/sticky-header", path: "patterns/viewport-shell/sticky-header.md" };
+const movedFixture = [
+  { old_path: "retired/old-sticky.md", old_id: "sg:retired/old-sticky", new_path: movedTarget.path },
+  { old_path: "retired-domain/index.md", old_id: "sg:retired-domain/index", new_path: movedTarget.path },
+];
+const hashed = (kind, value) => `sg:${kind}/path-sha256-${createHash("sha256").update(value).digest("hex")}`;
+// [address, accepted by `read` only]
+const movedAddresses = [
+  ["retired/old-sticky.md", true],
+  ["sg:retired/old-sticky", true],
+  [hashed("page", "retired/old-sticky.md"), false],
+  [hashed("material", "retired/old-sticky.md"), false],
+  ["sg:domain/retired-domain", false],
+];
+function assertMoved(report, code, address) {
+  assert.equal(report.ok, false, address);
+  assert.equal(report.failures[0].code, code, address);
+  assert.equal(report.failures[0].moved.id, movedTarget.id, address);
+  assert.equal(report.failures[0].moved.path, movedTarget.path, address);
+}
+
 const packageJson = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "package.json"), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "consumer-reference/agent-native/v2/material-registry.json"), "utf8"));
 const files = packageJson.files;
@@ -124,6 +146,8 @@ const required = new Set([
   "consumer-reference/agent-native/registry.json",
   "consumer-reference/agent-native/v2/admission-policy.json",
   "consumer-reference/agent-native/v2/material-registry.json",
+  // Old-address table, read only when a live lookup fails.
+  "consumer-reference/agent-native/v2/moved-references.json",
   // Precomputed document vectors for hybrid search; the model itself is downloaded on first use.
   "consumer-reference/agent-native/v2/search-embeddings.json",
   // `stylegallery audit status` validates ledgers against this schema at runtime.
@@ -150,6 +174,10 @@ try {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, `must-not-publish:${sentinel}\n`);
   }
+  // Fixture entries exist only in this copy; the published table stays empty.
+  const movedPath = "consumer-reference/agent-native/v2/moved-references.json";
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(repositoryRoot, movedPath), "utf8")).entries, []);
+  fs.writeFileSync(path.join(packageCopy, movedPath), JSON.stringify({ schema_version: "1.0", entries: movedFixture }));
   const packed = spawnSync("npm", ["pack", "--json", "--pack-destination", packOutput], {
     cwd: packageCopy,
     encoding: "utf8",
@@ -191,6 +219,11 @@ try {
   const installedCliReport = JSON.parse(installedCliSearch.stdout);
   assert.equal(installedCliReport.ok, true);
   assert.deepEqual(installedCliReport.result.paths.slice(0, 3), stickyPaths);
+  const run = (script, args) => JSON.parse(spawnSync(process.execPath, [path.join(installedRoot, script), ...args], { cwd: externalCwd, encoding: "utf8", timeout: 30_000 }).stdout);
+  for (const [address, readOnly] of movedAddresses) {
+    assertMoved(run(packageJson.bin.stylegallery, ["read", address]), "read_reference_moved", address);
+    if (!readOnly) assertMoved(run(packageJson.bin["stylegallery-material"], ["get", "--reference", address]), "material_reference_moved", address);
+  }
   const serverPath = path.join(installedRoot, "scripts", "sg-mcp.mjs");
   assert.ok(fs.statSync(serverPath).isFile(), "installed v1 MCP entrypoint must exist");
   const transport = new StdioClientTransport({ command: process.execPath, args: [serverPath], cwd: externalCwd, stderr: "pipe" });
@@ -231,6 +264,9 @@ try {
     assert.equal(tools.find(({ name }) => name === "compile").annotations.readOnlyHint, false);
     const compiled = toolEnvelope(await bounded(currentClient.callTool({ name: "compile", arguments: { url: "https://example.com/", out: "capture output" } }), "installed SG MCP compile"));
     assert.deepEqual(compiled, installedCompile, "installed direct CLI and MCP compile must agree");
+    for (const [reference] of movedAddresses) {
+      assertMoved(toolEnvelope(await bounded(currentClient.callTool({ name: "read", arguments: { reference } }), "moved read")), "read_reference_moved", reference);
+    }
   } finally { await bounded(currentClient.close(), "installed SG MCP shutdown"); }
   assert.equal(Buffer.concat(currentStderr).toString("utf8"), "");
 
@@ -251,6 +287,11 @@ try {
     }), "installed material MCP search"));
     assert.equal(installedMcpSearch.ok, true);
     assert.equal(installedMcpSearch.result.paths[0], "design-terminology/source-kinds.md");
+    for (const [reference] of movedAddresses.filter(([, readOnly]) => !readOnly)) {
+      assertMoved(toolEnvelope(await bounded(materialClient.callTool({ name: "material-get", arguments: { reference } }), "moved material-get")), "material_reference_moved", reference);
+      await assert.rejects(materialClient.readResource({ uri: `sg://v2/material/${encodeURIComponent(reference)}` }),
+        (error) => error.message.includes("material_reference_moved") && error.message.includes(movedTarget.id) && error.message.includes(movedTarget.path), reference);
+    }
     const domainWorkflows = [
       ["motion interaction recipes", "motion/interaction-recipes.md"],
       ["component contract", "design-engineering/component-contract.md"],

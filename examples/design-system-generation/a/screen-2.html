@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>잎새 — 식물 상세 및 상태 기록</title>
+  <title>초록일지 — 식물 상세 및 관리 기록</title>
   <style>
+    /* ============================================================
+       Visual Tokens — copied once from ./tokens.json (no other visual literals)
+       ============================================================ */
     :root {
-      /* === Design System Tokens (from out/a/tokens.json) === */
-      --color-background: #F6F5F0;
-      --color-surface: #EDEAE1;
-      --color-text: #212821;
-      --color-muted: #646A64;
-      --color-accent: #28452F;
-      --color-border: #8A8562;
-      --color-error: #AE463A;
+      --color-background: #FAF6ED;
+      --color-surface: #FFFFFF;
+      --color-text: #27342A;
+      --color-muted: #687368;
+      --color-accent: #436950;
+      --color-border: #E3DACD;
+      --color-error: #C24932;
 
       --space-1: 4px;
       --space-2: 8px;
@@ -21,46 +23,50 @@
       --space-4: 16px;
       --space-5: 20px;
       --space-6: 24px;
-      --space-7: 32px;
 
-      --font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      --type-display-size: 32px;
-      --type-display-lh: 40px;
+      --type-display-size: 30px;
+      --type-display-lh: 36px;
       --type-display-weight: 700;
+
       --type-title-size: 24px;
       --type-title-lh: 32px;
-      --type-title-weight: 600;
+      --type-title-weight: 700;
+
       --type-heading-size: 18px;
       --type-heading-lh: 24px;
       --type-heading-weight: 600;
+
       --type-body-size: 16px;
       --type-body-lh: 24px;
       --type-body-weight: 400;
+
       --type-label-size: 14px;
       --type-label-lh: 20px;
-      --type-label-weight: 500;
+      --type-label-weight: 600;
+
       --type-caption-size: 14px;
       --type-caption-lh: 20px;
       --type-caption-weight: 400;
 
-      --radius-1: 4px;
+      --font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+
+      --radius-1: 6px;
       --radius-2: 8px;
-      --radius-3: 12px;
+      --radius-3: 18px;
 
       --border-width: 1px;
       --shadow: none;
-
       --icon-stroke-width: 1.5;
 
-      /* === Layout Constraints (non-token fixed dimensions) === */
+      /* Layout constraints (recorded separately per reference-reuse.md) */
       --layout-viewport-w: 390px;
-      --layout-viewport-min-h: 844px;
-      --layout-header-h: 56px;
-      --layout-icon-sm: 16px;
-      --layout-icon-md: 20px;
-      --layout-btn-min-h: 44px;
-      --layout-input-min-h: 44px;
-      --layout-dot-size: 8px;
+      --layout-viewport-h: 844px;
+      --layout-focus-width: 2px;
+      --layout-focus-offset: 2px;
+      --layout-icon-sm: 18px;
+      --layout-icon-md: 22px;
+      --layout-nav-h: 68px;
+      --layout-touch-min: 40px;
     }
 
     *, *::before, *::after {
@@ -70,157 +76,153 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--color-background);
+      background: var(--color-background);
       color: var(--color-text);
       font-family: var(--font-family);
       font-size: var(--type-body-size);
       line-height: var(--type-body-lh);
       font-weight: var(--type-body-weight);
+      word-break: keep-all;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
       width: 100%;
       max-width: var(--layout-viewport-w);
-      min-height: var(--layout-viewport-min-h);
+      min-height: var(--layout-viewport-h);
       margin: 0 auto;
-      background-color: var(--color-background);
+      background: var(--color-background);
       display: flex;
       flex-direction: column;
+      box-shadow: var(--shadow);
     }
 
-    .top-bar {
-      height: var(--layout-header-h);
-      padding: 0 var(--space-5);
+    .detail-header {
+      padding: var(--space-4) var(--space-5) var(--space-3);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: var(--border-width) solid var(--color-border);
-      background-color: var(--color-background);
+      gap: var(--space-3);
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-2);
-      color: var(--color-text);
-      text-decoration: none;
-      font-size: var(--type-heading-size);
-      line-height: var(--type-heading-lh);
-      font-weight: var(--type-heading-weight);
-    }
-
-    .icon-btn {
-      appearance: none;
-      background: transparent;
-      border: var(--border-width) solid transparent;
-      border-radius: var(--radius-2);
-      color: var(--color-text);
-      padding: var(--space-1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .main-content {
-      padding: var(--space-4) var(--space-5) var(--space-5);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-
-    .plant-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
       gap: var(--space-1);
-    }
-
-    .status-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-1) var(--space-2);
-      border-radius: var(--radius-1);
-      background-color: var(--color-accent);
-      color: var(--color-background);
+      text-decoration: none;
+      color: var(--color-text);
       font-size: var(--type-label-size);
       line-height: var(--type-label-lh);
       font-weight: var(--type-label-weight);
-      margin-bottom: var(--space-1);
+      padding: var(--space-1) var(--space-2) var(--space-1) 0;
+      border-radius: var(--radius-1);
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .back-link:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .location-tag {
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 0 var(--space-5) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .panel-card {
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      box-shadow: var(--shadow);
+    }
+
+    .plant-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
     }
 
     .plant-title {
       margin: 0;
       font-size: var(--type-title-size);
       line-height: var(--type-title-lh);
-      font-weight: var(--type-display-weight);
+      font-weight: var(--type-title-weight);
       color: var(--color-text);
-      letter-spacing: -0.02em;
     }
 
     .plant-sub {
-      margin: 0;
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      color: var(--color-muted);
-    }
-
-    .criteria-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .criteria-cell {
-      padding: var(--space-3);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
-    .criteria-cell:nth-child(1),
-    .criteria-cell:nth-child(2) {
-      border-bottom: var(--border-width) solid var(--color-border);
-    }
-
-    .criteria-cell:nth-child(odd) {
-      border-right: var(--border-width) solid var(--color-border);
-    }
-
-    .criteria-text {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .criteria-label {
+      margin: var(--space-1) 0 0;
       font-size: var(--type-caption-size);
       line-height: var(--type-caption-lh);
       color: var(--color-muted);
     }
 
-    .criteria-value {
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      font-weight: var(--type-heading-weight);
-      color: var(--color-text);
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-1);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .criteria-icon {
+    .status-badge--overdue {
+      color: var(--color-error);
+      border: var(--border-width) solid var(--color-error);
+      background: var(--color-surface);
+    }
+
+    .status-badge--ok {
       color: var(--color-accent);
-      margin-top: var(--space-1);
+      border: var(--border-width) solid var(--color-accent);
+      background: var(--color-surface);
     }
 
-    .section {
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+      padding-top: var(--space-3);
+      border-top: var(--border-width) solid var(--color-border);
+    }
+
+    .metric-cell {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3);
+      gap: var(--space-1);
+    }
+
+    .metric-label {
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+    }
+
+    .metric-value {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
     }
 
     .section-heading {
@@ -231,48 +233,57 @@
       color: var(--color-text);
     }
 
-    .form-card {
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      padding: var(--space-4);
-      box-shadow: var(--shadow);
+    .form-stack {
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
     }
 
-    .chip-row {
+    .care-type-group {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: var(--space-2);
     }
 
-    .chip {
+    .care-type-btn {
       appearance: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-1);
-      padding: var(--space-2) var(--space-2);
-      border-radius: var(--radius-2);
-      border: var(--border-width) solid var(--color-border);
-      background-color: var(--color-background);
-      color: var(--color-text);
+      min-height: var(--layout-touch-min);
+      padding: var(--space-2);
+      background: var(--color-surface);
+      color: var(--color-muted);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-1);
       font-family: var(--font-family);
       font-size: var(--type-label-size);
       line-height: var(--type-label-lh);
-      font-weight: var(--type-label-weight);
+      font-weight: var(--type-caption-weight);
       cursor: pointer;
     }
 
-    .chip--active {
-      background-color: var(--color-accent);
+    .care-type-btn:hover {
       border-color: var(--color-accent);
-      color: var(--color-background);
+      text-decoration: underline;
     }
 
-    .field-group {
+    .care-type-btn:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .care-type-btn[aria-pressed="true"] {
+      background: var(--color-background);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      font-weight: var(--type-label-weight);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+    }
+
+    .field {
       display: flex;
       flex-direction: column;
       gap: var(--space-1);
@@ -287,16 +298,15 @@
 
     .text-input {
       width: 100%;
-      min-height: var(--layout-input-min-h);
+      min-height: var(--layout-touch-min);
       padding: var(--space-2) var(--space-3);
-      background-color: var(--color-background);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-2);
+      background: var(--color-surface);
       color: var(--color-text);
+      border: var(--border-width) solid var(--color-muted);
+      border-radius: var(--radius-1);
       font-family: var(--font-family);
       font-size: var(--type-body-size);
       line-height: var(--type-body-lh);
-      font-weight: var(--type-body-weight);
     }
 
     .text-input::placeholder {
@@ -304,126 +314,151 @@
     }
 
     .text-input:focus {
-      outline: var(--border-width) solid var(--color-accent);
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
       border-color: var(--color-accent);
     }
 
-    .text-input--error {
+    .text-input[aria-invalid="true"] {
       border-color: var(--color-error);
-      outline-color: var(--color-error);
     }
 
-    .error-msg {
-      display: none;
-      align-items: center;
-      gap: var(--space-1);
-      font-size: var(--type-label-size);
-      line-height: var(--type-label-lh);
-      font-weight: var(--type-label-weight);
+    .field-error {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
       color: var(--color-error);
-      margin-top: var(--space-1);
     }
 
-    .error-msg--visible {
-      display: flex;
-    }
-
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
+    .field-error[hidden] {
+      display: none;
     }
 
     .btn-primary {
+      appearance: none;
       width: 100%;
-      min-height: var(--layout-btn-min-h);
-      padding: var(--space-2) var(--space-4);
-      background-color: var(--color-accent);
-      color: var(--color-background);
+      min-height: var(--layout-touch-min);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-accent);
+      color: var(--color-surface);
       border: var(--border-width) solid var(--color-accent);
-      border-radius: var(--radius-2);
+      border-radius: var(--radius-1);
       font-family: var(--font-family);
       font-size: var(--type-body-size);
       line-height: var(--type-body-lh);
       font-weight: var(--type-label-weight);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
       cursor: pointer;
     }
 
-    .btn-secondary {
-      width: 100%;
-      min-height: var(--layout-btn-min-h);
-      padding: var(--space-2) var(--space-4);
-      background-color: var(--color-background);
-      color: var(--color-text);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-2);
-      font-family: var(--font-family);
-      font-size: var(--type-body-size);
-      line-height: var(--type-body-lh);
-      font-weight: var(--type-label-weight);
-      cursor: pointer;
+    .btn-primary:hover {
+      text-decoration: underline;
     }
 
-    .feedback-note {
+    .btn-primary:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .save-feedback {
       margin: 0;
-      font-size: var(--type-label-size);
-      line-height: var(--type-label-lh);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
       color: var(--color-accent);
+      font-weight: var(--type-label-weight);
+    }
+
+    .save-feedback[hidden] {
       display: none;
     }
 
-    .feedback-note--visible {
-      display: block;
-    }
-
-    .history-card {
-      background-color: var(--color-surface);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-3);
-      padding: var(--space-1) var(--space-4);
-      box-shadow: var(--shadow);
+    .history-list {
       list-style: none;
       margin: 0;
+      padding: 0;
     }
 
     .history-item {
-      padding: var(--space-3) 0;
+      padding: var(--space-2) 0;
+      border-top: var(--border-width) solid var(--color-border);
       display: flex;
-      align-items: flex-start;
+      justify-content: space-between;
+      align-items: baseline;
       gap: var(--space-3);
-      border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .history-item:first-child {
+      border-top: none;
+      padding-top: 0;
     }
 
     .history-item:last-child {
-      border-bottom: none;
+      padding-bottom: 0;
     }
 
-    .history-dot {
-      width: var(--layout-dot-size);
-      height: var(--layout-dot-size);
-      border-radius: var(--radius-1);
-      background-color: var(--color-accent);
-      margin-top: var(--space-2);
-      flex-shrink: 0;
-    }
-
-    .history-body {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1);
-    }
-
-    .history-date {
+    .history-main {
       font-size: var(--type-label-size);
       line-height: var(--type-label-lh);
-      font-weight: var(--type-heading-weight);
+      font-weight: var(--type-label-weight);
       color: var(--color-text);
     }
 
     .history-note {
+      display: block;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      color: var(--color-muted);
+    }
+
+    .history-date {
       font-size: var(--type-caption-size);
       line-height: var(--type-caption-lh);
       color: var(--color-muted);
+      white-space: nowrap;
+    }
+
+    /* Bottom navigation bar */
+    .bottom-nav {
+      background: var(--color-surface);
+      border-top: var(--border-width) solid var(--color-border);
+      min-height: var(--layout-nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: var(--space-2);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      text-decoration: none;
+      color: var(--color-muted);
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      font-weight: var(--type-caption-weight);
+      padding: var(--space-1);
+      border-top: var(--layout-focus-width) solid transparent;
+    }
+
+    .nav-item:hover {
+      text-decoration: underline;
+    }
+
+    .nav-item:focus-visible {
+      outline: var(--layout-focus-width) solid var(--color-accent);
+      outline-offset: var(--layout-focus-offset);
+    }
+
+    .nav-item[aria-current="page"] {
+      color: var(--color-accent);
+      font-weight: var(--type-label-weight);
+      border-top-color: var(--color-accent);
     }
 
     .icon-sm {
@@ -441,207 +476,199 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="top-bar">
+    <header class="detail-header">
       <a class="back-link" href="screen-1.html">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5"></path>
-          <path d="M11 6l-6 6 6 6"></path>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
         </svg>
         <span>오늘의 돌봄</span>
       </a>
-      <button class="icon-btn" type="button" aria-label="식물 정보 수정">
-        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 20h4l10.5-10.5-4-4L4 16v4z"></path>
-          <path d="M13.5 6.5l4 4"></path>
-        </svg>
-      </button>
+      <span class="location-tag">거실 남향 창가</span>
     </header>
 
     <main class="main-content">
-      <section class="plant-hero">
-        <span class="status-tag">오늘 물주기</span>
-        <h1 class="plant-title">몬스테라 델리시오사</h1>
-        <p class="plant-sub">거실 창가 · 키운 지 142일</p>
-      </section>
+      <section class="panel-card" aria-labelledby="plant-title">
+        <div class="plant-head">
+          <div>
+            <h1 class="plant-title" id="plant-title">몬스테라 알보</h1>
+            <p class="plant-sub">겉흙이 바짝 마름 · 흠뻑 물주기 필요</p>
+          </div>
+          <span class="status-badge status-badge--overdue" id="plant-status-badge">연체 2일째</span>
+        </div>
 
-      <section class="criteria-grid" aria-label="적정 돌봄 기준">
-        <div class="criteria-cell">
-          <div class="criteria-text">
-            <span class="criteria-label">물주기 주기</span>
-            <span class="criteria-value">7일마다 (500ml)</span>
+        <div class="metrics-row">
+          <div class="metric-cell">
+            <span class="metric-label">물주기 주기</span>
+            <span class="metric-value" id="metric-cycle">7일마다</span>
           </div>
-          <svg class="icon-md criteria-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3.5 12 3.5z"></path>
-          </svg>
-        </div>
-        <div class="criteria-cell">
-          <div class="criteria-text">
-            <span class="criteria-label">적정 광량</span>
-            <span class="criteria-value">밝은 간접광</span>
+          <div class="metric-cell">
+            <span class="metric-label">마지막 물주기</span>
+            <span class="metric-value" id="metric-last">2026.06.03</span>
           </div>
-          <svg class="icon-md criteria-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-          </svg>
-        </div>
-        <div class="criteria-cell">
-          <div class="criteria-text">
-            <span class="criteria-label">적정 습도</span>
-            <span class="criteria-value">50~60%</span>
+          <div class="metric-cell">
+            <span class="metric-label">햇빛 환경</span>
+            <span class="metric-value">간접광</span>
           </div>
-          <svg class="icon-md criteria-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 14a4 4 0 0 1 4-4h1a5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17.5 18H8a4 4 0 0 1-4-4z"></path>
-          </svg>
-        </div>
-        <div class="criteria-cell">
-          <div class="criteria-text">
-            <span class="criteria-label">마지막 급수</span>
-            <span class="criteria-value">6월 5일 (7일 전)</span>
-          </div>
-          <svg class="icon-md criteria-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-            <path d="M8 3v4M16 3v4M3 10h18"></path>
-          </svg>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="form-heading">
-        <h2 class="section-heading" id="form-heading">돌봄 기록 남기기</h2>
-        <form class="form-card" id="care-form" novalidate>
-          <div class="chip-row" role="radiogroup" aria-label="돌봄 종류 선택">
-            <button class="chip chip--active" type="button" data-type="물주기" aria-pressed="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3.5 12 3.5z"></path>
-              </svg>
-              물주기
-            </button>
-            <button class="chip" type="button" data-type="분무" aria-pressed="false">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 4h4v3h-4z"></path>
-                <path d="M8 10a4 4 0 0 1 8 0v9H8v-9z"></path>
-              </svg>
-              분무
-            </button>
-            <button class="chip" type="button" data-type="영양제" aria-pressed="false">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 3h6M10 3v5l-4 9a2 2 0 0 0 1.8 3h8.4A2 2 0 0 0 18 17l-4-9V3"></path>
-              </svg>
-              영양제
-            </button>
-            <button class="chip" type="button" data-type="이상 기록" aria-pressed="false">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 4L3 19h18L12 4z"></path>
-                <path d="M12 10v4M12 17h.01"></path>
-              </svg>
-              이상 기록
-            </button>
+      <section class="panel-card" aria-labelledby="log-form-heading">
+        <h2 class="section-heading" id="log-form-heading">새 관리 기록 남기기</h2>
+        <form class="form-stack" id="care-form" novalidate>
+          <div class="care-type-group" role="group" aria-label="돌봄 종류">
+            <button type="button" class="care-type-btn" aria-pressed="true" data-kind="물주기">물주기</button>
+            <button type="button" class="care-type-btn" aria-pressed="false" data-kind="잎 분무">잎 분무</button>
+            <button type="button" class="care-type-btn" aria-pressed="false" data-kind="영양제">영양제</button>
           </div>
 
-          <div class="field-group">
-            <label class="field-label" for="memo-input">상태 메모</label>
-            <input class="text-input" id="memo-input" name="memo" type="text" placeholder="흙 마름 상태나 새 잎 변화를 적어 주세요.">
-            <div class="error-msg" id="memo-error" role="alert">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path d="M12 8v5M12 16h.01"></path>
-              </svg>
-              <span>증상 메모는 2자 이상 입력해 주세요.</span>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="care-date">날짜 (YYYY.MM.DD)</label>
+              <input class="text-input" id="care-date" name="careDate" type="text" value="2026.06.12" aria-describedby="care-date-err">
+              <p class="field-error" id="care-date-err" hidden>YYYY.MM.DD 형식으로 입력해 주세요.</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="care-cycle">다음 주기 (일)</label>
+              <input class="text-input" id="care-cycle" name="careCycle" type="number" min="1" max="60" value="7" aria-describedby="care-cycle-err">
+              <p class="field-error" id="care-cycle-err" hidden>1~60 사이의 숫자를 입력해 주세요.</p>
             </div>
           </div>
 
-          <div class="btn-stack">
-            <button class="btn-primary" type="submit">기록 저장하기</button>
-            <button class="btn-secondary" type="button" id="snooze-btn">물주기 내일로 미루기</button>
+          <div class="field">
+            <label class="field-label" for="care-memo">상태 메모 (선택)</label>
+            <input class="text-input" id="care-memo" name="careMemo" type="text" placeholder="예: 새 잎이 올라옴, 겉흙 마름 확인" value="겉흙 마름 확인 후 250ml 급수">
           </div>
-          <p class="feedback-note" id="feedback-note" aria-live="polite"></p>
+
+          <button type="submit" class="btn-primary">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3.5C9.2 7.5 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2.7-6.5-5.5-10.5z"></path>
+            </svg>
+            <span>관리 기록 저장</span>
+          </button>
+          <p class="save-feedback" id="save-feedback" role="status" hidden></p>
         </form>
       </section>
 
-      <section class="section" aria-labelledby="history-heading">
-        <h2 class="section-heading" id="history-heading">최근 돌봄 이력</h2>
-        <ul class="history-card" id="history-list">
+      <section class="panel-card" aria-labelledby="history-heading">
+        <h2 class="section-heading" id="history-heading">최근 관리 기록</h2>
+        <ul class="history-list" id="history-list">
           <li class="history-item">
-            <span class="history-dot" aria-hidden="true"></span>
-            <div class="history-body">
-              <span class="history-date">6월 5일 · 물주기</span>
-              <span class="history-note">겉흙이 말라 500ml 급수</span>
+            <div>
+              <span class="history-main">물주기</span>
+              <span class="history-note">겉흙 건조 확인 후 저면관수</span>
             </div>
+            <span class="history-date">2026.06.03</span>
           </li>
           <li class="history-item">
-            <span class="history-dot" aria-hidden="true"></span>
-            <div class="history-body">
-              <span class="history-date">6월 1일 · 분무</span>
-              <span class="history-note">잎 먼지 닦고 저녁 분무</span>
+            <div>
+              <span class="history-main">잎 분무</span>
+              <span class="history-note">실내 습도 42%, 잎 먼지 닦음</span>
             </div>
-          </li>
-          <li class="history-item">
-            <span class="history-dot" aria-hidden="true"></span>
-            <div class="history-body">
-              <span class="history-date">5월 29일 · 물주기</span>
-              <span class="history-note">새 잎 하나 올라옴 확인</span>
-            </div>
+            <span class="history-date">2026.05.30</span>
           </li>
         </ul>
       </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="주요 메뉴">
+      <a href="screen-1.html" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5z"></path>
+          <path d="M9.5 14l2 2 3.5-4"></path>
+        </svg>
+        <span>오늘</span>
+      </a>
+      <a href="screen-2.html" class="nav-item" aria-current="page">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20v-9"></path>
+          <path d="M12 13c-4 0-7-2.5-7-6.5 4 0 7 2.5 7 6.5z"></path>
+          <path d="M12 11c4 0 7-2.5 7-6.5-4 0-7 2.5-7 6.5z"></path>
+        </svg>
+        <span>내 식물</span>
+      </a>
+      <a href="#schedule" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+          <path d="M8 3v4M16 3v4M4 10h16"></path>
+        </svg>
+        <span>일정</span>
+      </a>
+      <a href="#profile" class="nav-item">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.5"></circle>
+          <path d="M5 20c1.2-3.5 4-5.5 7-5.5s5.8 2 7 5.5"></path>
+        </svg>
+        <span>마이</span>
+      </a>
+    </nav>
   </div>
 
   <script>
-    let selectedType = '물주기';
-    const chips = document.querySelectorAll('.chip');
-    const memoInput = document.getElementById('memo-input');
-    const memoError = document.getElementById('memo-error');
-    const feedback = document.getElementById('feedback-note');
-    const historyList = document.getElementById('history-list');
+    let selectedKind = "물주기";
+    const kindBtns = document.querySelectorAll(".care-type-btn");
+    const form = document.getElementById("care-form");
+    const dateInput = document.getElementById("care-date");
+    const dateErr = document.getElementById("care-date-err");
+    const cycleInput = document.getElementById("care-cycle");
+    const cycleErr = document.getElementById("care-cycle-err");
+    const memoInput = document.getElementById("care-memo");
+    const historyList = document.getElementById("history-list");
+    const statusBadge = document.getElementById("plant-status-badge");
+    const metricCycle = document.getElementById("metric-cycle");
+    const metricLast = document.getElementById("metric-last");
+    const saveFeedback = document.getElementById("save-feedback");
 
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        selectedType = chip.dataset.type;
-        chips.forEach(c => {
-          const active = c === chip;
-          c.classList.toggle('chip--active', active);
-          c.setAttribute('aria-pressed', String(active));
-        });
-        memoInput.classList.remove('text-input--error');
-        memoError.classList.remove('error-msg--visible');
+    kindBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedKind = btn.dataset.kind;
+        kindBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
       });
     });
 
-    memoInput.addEventListener('input', () => {
-      if (memoInput.value.trim().length >= 2) {
-        memoInput.classList.remove('text-input--error');
-        memoError.classList.remove('error-msg--visible');
-      }
-    });
+    function isValidDate(str) {
+      const m = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(str.trim());
+      if (!m) return false;
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      if (mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(y, mo - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+    }
 
-    document.getElementById('care-form').addEventListener('submit', (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const val = memoInput.value.trim();
-      if (selectedType === '이상 기록' && val.length < 2) {
-        memoInput.classList.add('text-input--error');
-        memoError.classList.add('error-msg--visible');
-        feedback.classList.remove('feedback-note--visible');
+      const dateOk = isValidDate(dateInput.value);
+      const cycleVal = Number(cycleInput.value);
+      const cycleOk = Number.isInteger(cycleVal) && cycleVal >= 1 && cycleVal <= 60;
+
+      dateInput.setAttribute("aria-invalid", dateOk ? "false" : "true");
+      dateErr.hidden = dateOk;
+      cycleInput.setAttribute("aria-invalid", cycleOk ? "false" : "true");
+      cycleErr.hidden = cycleOk;
+
+      if (!dateOk || !cycleOk) {
+        saveFeedback.hidden = true;
         return;
       }
-      const li = document.createElement('li');
-      li.className = 'history-item';
-      li.innerHTML = `
-        <span class="history-dot" aria-hidden="true"></span>
-        <div class="history-body">
-          <span class="history-date">6월 12일 · ${selectedType}</span>
-          <span class="history-note">${val || (selectedType === '물주기' ? '500ml 급수 완료' : `${selectedType} 완료`)}</span>
-        </div>`;
-      historyList.prepend(li);
-      memoInput.value = '';
-      memoInput.classList.remove('text-input--error');
-      memoError.classList.remove('error-msg--visible');
-      feedback.textContent = `${selectedType} 기록이 저장되었습니다.`;
-      feedback.classList.add('feedback-note--visible');
-    });
 
-    document.getElementById('snooze-btn').addEventListener('click', () => {
-      feedback.textContent = '다음 물주기 일정이 내일(6월 13일)로 미뤄졌습니다.';
-      feedback.classList.add('feedback-note--visible');
+      const li = document.createElement("li");
+      li.className = "history-item";
+      const noteText = memoInput.value.trim() || "메모 없음";
+      li.innerHTML = `
+        <div>
+          <span class="history-main">${selectedKind}</span>
+          <span class="history-note">${noteText}</span>
+        </div>
+        <span class="history-date">${dateInput.value.trim()}</span>
+      `;
+      historyList.prepend(li);
+
+      metricCycle.textContent = `${cycleVal}일마다`;
+      metricLast.textContent = dateInput.value.trim();
+      statusBadge.textContent = "오늘 완료";
+      statusBadge.className = "status-badge status-badge--ok";
+      saveFeedback.textContent = `${selectedKind} 기록을 저장했습니다.`;
+      saveFeedback.hidden = false;
     });
   </script>
 </body>

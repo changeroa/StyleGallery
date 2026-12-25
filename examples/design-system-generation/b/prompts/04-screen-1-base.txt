@@ -1,31 +1,23 @@
-Generate a flat, front-facing desktop web UI screen mockup (16:10 landscape, representing 1440x900 CSS px) for Screen 1 "입고 대기 목록 및 도크 현황" (Incoming Shipment Queue) of the Korean warehouse receiving tool "입고데스크", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/b/images/01-specimen-1.jpg).
+Using the attached UI design system specimen sheet (/home/changeroa/trial-H2sVkQ/out/b/images/03-quiet-precision.jpg) as the strict visual style reference, generate a flat, front-facing desktop web UI screen for "입고데스크" — Screen 1: "입고 대기 목록" (warehouse incoming shipments queue).
 
 What stays from the reference specimen sheet:
-- Exact color roles: cool off-white background (#F8F9FB), crisp pure white panel surfaces (#FFFFFF), deep slate ink text (#10182B), cool slate muted text (#637388), solid cobalt blue accent (#204ED9) restricted ONLY to primary action buttons, active tab highlight, and focus rings, crisp cool slate 1px structural borders (#7B90AD), and vivid red error color (#DB2728) strictly for quantity discrepancies and alerts. Do NOT add extra pastel pink or yellow fills.
-- Exact type hierarchy: compact bold display/title, semibold headings, crisp 16px body/table cells, medium 14px labels and headers.
-- Exact corner radius: tight 4px corners on panels, buttons, and inputs; 2px on compact status badges; 0px on table row dividers.
-- Exact border and shadow treatment: completely flat 1px solid borders, ZERO shadows, ZERO gradients.
-- Exact icon style: uniform 2px outline icons with rounded ends (barcode, box, truck, search, warning triangle).
+- Exact seven color roles only: warm-neutral stone-white canvas (#F5F6F0), pure white surface panels (#FFFFFF), dark graphite text (#1B1F22), muted slate secondary text and control outlines (#5E676E), restrained navy-slate accent (#1A365B) ONLY for primary actions and active tab selection, crisp 1px cool-gray borders (#D4D7DE), crimson red error (#C43332) ONLY for hold/exception status outlines and warnings. Do not add extra rainbow or tinted pill fills.
+- Same crisp, dense, utilitarian type hierarchy, same tight corner radii (4px buttons, 6px inputs, 12px outer panels), same sharp 1px gridlines and table row dividers, completely flat elevation with no drop shadows, same uniform monochrome outline icon style.
 
-Screen content (all interface text in clean Korean, structured desktop 1440x900 layout):
-1. Top utility bar (56px height, white surface, 1px bottom border): left wordmark "입고데스크" with outline box icon, nav links "입고 대기 목록" (active cobalt bottom underline), "검수 작업", "도크 현황"; right shift indicator "주간조 · 김민수" and outline notification icon.
-2. Page title row: left title "입고 대기 목록 및 도크 현황" and caption "기준 시각: 14:20 · 제2물류센터 입고장"; right secondary cobalt-outlined button "새 입고 등록".
-3. 4-column KPI summary strip (4 equal flat white cards with 1px borders):
-   - "전체 예정" / "14건"
-   - "도크 대기" / "8건"
-   - "검수 진행" / "3건"
-   - "수량 이상" / "1건" (value in error red)
-4. Main 2-column workspace (left ~72% queue panel, right ~28% selected dock summary panel):
-   - Left panel (white surface, 1px border):
-     - Toolbar with status filter tabs ("전체 14" active cobalt, "대기 8", "검수중 3", "이상 1", "완료 2") and right-aligned search input ("PO 번호, 차량 번호, 운송사 검색").
-     - Dense 8-column structured data table with crisp 1px horizontal dividers: columns 도크, 입고 번호, 차량 번호, 운송사, 품목, 예정 수량, 상태, 작업.
-     - 6 clean rows:
-       * 도크 #01 | PO-2026-0824 | 서울 82바 1948 | CJ대한통운 | 파렛트 12개 | 2,400 EA | 대기중 | primary cobalt button "검수 시작"
-       * 도크 #02 | PO-2026-0825 | 경기 70아 3211 | 한진택배 | 박스 45개 | 900 EA | 검수중 | secondary outlined button "검수 계속"
-       * 도크 #03 | PO-2026-0826 | 인천 88바 5542 | 롯데글로벌 | 파렛트 8개 | 1,600 EA | red-bordered error badge "수량 불일치" | error-bordered button "오류 확인"
-       * 도크 #04 | PO-2026-0827 | 서울 31호 9982 | 자체배송 | 박스 20개 | 400 EA | 대기중 | primary cobalt button "검수 시작" (row highlighted as selected)
-       * 도크 #05 | PO-2026-0828 | 경기 91사 4410 | 로젠택배 | 파렛트 6개 | 1,200 EA | 대기중 | primary cobalt button "검수 시작"
-       * 도크 #06 | PO-2026-0829 | 서울 44자 7712 | 경동화물 | 박스 30개 | 600 EA | 완료 | disabled button "검수 완료"
-   - Right panel (white surface, 1px border): heading "도크 #04 · 입고 요약", badge "대기중", key-value detail rows (입고 번호 PO-2026-0827, 차량 번호 서울 31호 9982, 운송사 자체배송, 품목 박스 20개 의류/잡화, 예정 수량 400 EA, 도착 시각 14:05), primary cobalt button "검수 시작하기", secondary cobalt-outlined button "바코드 라벨 인쇄".
+Viewport & layout: Desktop widescreen 16:10 / 16:9 (representing 1440x900 CSS px). Flat full-viewport web interface filling the frame, no browser chrome, no monitor mockup, no perspective, no photographs, no gradients.
 
-Flat UI mockup only, no browser window chrome, no monitor bezel, no perspective, no shadows, no gradients, no illustrations.
+Content (Korean interface text, sample data):
+- Compact top workspace header bar (white surface, 1px bottom border): left brand title "입고데스크" + nav links "입고 대기" (active navy underline) and "품목 검수"; right shift info "A동 물류센터 · 2026-06-12 주간조 · 검수원 김철수".
+- Compact 4-column summary metric strip (flat white cards with 1px borders): "오늘 입고 12건", "하역 대기 5건", "검수 진행 4건", "보류/차이 3건" (crimson red text).
+- Main white workspace panel with 2-column desktop split: left wide queue table (72% width) and right selected dock summary card (28% width).
+- Left panel header: "입고 대기 목록 (12건)" on left; search input ("송장 번호 또는 차량번호 검색") with outline magnifying glass icon and dock dropdown ("도크: 전체") on right.
+- Status filter tab bar with bottom 1px divider: "전체 (12)" (active navy underline + bold), "대기 (5)", "검수중 (4)", "보류 (3)".
+- Dense 7-column data table (columns: 도크, 차량번호, 송장번호, 화물 유형, 수량, 상태, 작업) showing 6 crisp rows:
+  1. 도크 02 | 서울88바1234 | INV-20240901 | 냉장 팔레트 | 24 PLT | 대기 | primary navy button "검수 시작"
+  2. 도크 04 | 경기91사5678 | INV-20240904 | 일반 박스 | 120 CTN | 검수중 | secondary outline button "검수 계속"
+  3. 도크 01 | 인천72아9012 | INV-20240905 | 위험물 드럼 | 16 DRM | 보류 (red outline label) | secondary outline button "상세 확인"
+  4. 도크 05 | 부산77배3456 | INV-20240908 | 전자 부품 | 48 CTN | 대기 | primary navy button "검수 시작"
+  5. 도크 03 | 경기84머2190 | INV-20240909 | 의류 잡화 | 65 PLT | 보류 (red outline label) | secondary outline button "상세 확인"
+  6. 도크 06 | 충남63누4812 | INV-20240910 | 상온 식품 | 90 PLT | 검수중 | secondary outline button "검수 계속"
+- Table footer: "1 - 6 / 전체 12건" on left, simple previous/next outline buttons on right.
+- Right panel ("선택 도크 요약 · 도크 02"): shipment ID INV-20240901, supplier "한강물류 (주)", vehicle "서울88바1234", arrival "13:45 도착", expected "24 PLT / 4개 SKU", and full-width primary navy button "검수 화면 열기".

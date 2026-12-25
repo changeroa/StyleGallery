@@ -21,8 +21,8 @@ Screen structure follows the [Webpage Generation Workflow](../../guides/webpage-
 ## Reusable Method
 
 1. Plan the screen with the [scene set table](../../guides/webpage-generation-workflow.md#scene-set-for-one-interactive-screen).
-2. Generate the screen image by editing from, or attaching, the chosen specimen sheet. One base image per screen is enough; further states may be built in code from the scene table. State what stays: color roles, type hierarchy, corner radius, border and shadow treatment, and icon style. If the tool cannot take a reference image, record that and rely on the value file.
-3. Build the screen in code. Read structure and hierarchy from the screen image and take every color, size, spacing, radius, border, shadow, and icon setting from the value file. Define each value once, for example as a CSS custom property, and use no other literal. Fixed layout dimensions such as viewport width or a column measure are Layout constraints; record them separately.
+2. Generate the screen image by editing from, or attaching, the chosen specimen sheet. One base image per screen is enough; further states may be built in code from the scene table. The workflow's layout candidates and edited scenes are optional here. State what stays: color roles, type hierarchy, corner radius, border and shadow treatment, and icon style. If the tool cannot take a reference image, record that and rely on the value file.
+3. Build the screen in code. Read structure and hierarchy from the screen image and take every color, size, spacing, radius, border, shadow, and icon setting from the value file. Define each value once, for example as a CSS custom property, and use no other literal. Fixed layout dimensions such as viewport width, a column measure, or the focus outline width and offset are Layout constraints; record them separately, for example in their own CSS block.
 4. Capture the built screen and place it beside the chosen sheet. Reject a capture in which text is clipped or a control overflows.
 
 ## States Without New Colors

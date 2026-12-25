@@ -30,7 +30,7 @@ Mood: <mood lines from the brief>. Theme: <light or dark>. Do not use: <forbidde
 Show these blocks on one sheet, evenly spaced, all in the same visual style:
 1. Seven large flat color swatches labelled background, surface, text, muted, accent, border, error.
 2. A type ramp of at most six sizes: display, title, heading, body, label, caption.
-3. A primary button, a secondary button, and a disabled button.
+3. A primary button, a secondary button, and a disabled button with a background fill, a border outline, and muted text.
 4. A text input in default, focused, and error states. Draw input and secondary button outlines clearly darker than card lines.
 5. One card with a heading, body text, and an action.
 6. Six interface icons in one line style.

@@ -28,7 +28,7 @@ const v2Directory = path.join(repositoryRoot, "consumer-reference", "agent-nativ
 const temporaryRoots = new Set();
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const EXPECTED_PATH_COUNT = JSON.parse(fs.readFileSync(path.join(v2Directory, "schema", "admission-policy.schema.json"), "utf8")).properties.allowed_materials.minItems;
-const EXPECTED_PATHS_NEWLINE_SHA256 = "96f6c4d54b9375f76e78aafe33ac7c44254ea140ba263315d66a23873c35e372";
+const EXPECTED_PATHS_NEWLINE_SHA256 = "e90d1e545cb6b24cb816375b2fbe02f60990ba9c2725a43f73b03b134dd7a2f5";
 
 function run(command, args, options = {}) {
   return spawnSync(command, args, { encoding: "utf8", maxBuffer: 8 * 1024 * 1024, timeout: 30_000, ...options });

@@ -1,29 +1,26 @@
-product: >
-  실내 반려식물의 물주기·광량·상태 기록을 관리해 초보자도 식물을 건강하게 키우도록 돕는 소비자용 모바일 앱
-  (Consumer mobile app for keeping houseplants alive by tracking watering schedules, light notes, and health logs).
-  [assumed: product name "잎새"]
-users: >
-  [assumed] 집이나 원룸에서 3~15개의 화분을 키우는 20~40대 일반 소비자.
-  주로 아침과 저녁에 집 안에서 매일 또는 주 3~5회 짧게 열어 오늘 돌볼 식물을 확인하고 기록한다.
-platform: mobile app, viewport 390x844 CSS px
+# Specimen Brief — Product A (Consumer Houseplant Care Mobile App)
+# Fields marked "(assumed)" were decided where the user request was silent.
+
+product: "집에서 키우는 반려식물의 물주기·돌봄 일정과 생육 기록을 관리해 식물을 건강하게 유지하도록 돕는 소비자용 모바일 앱 (가칭: 초록일지, assumed)."
+users: "(assumed) 집에서 3~15종의 반려식물을 키우는 20~40대 일반 사용자가 아침·저녁으로 하루 1~2회 가정에서 한 손으로 사용."
+platform: "mobile app, viewport 390x844 CSS px"
 screens:
-  - name: 오늘의 돌봄 홈 (Today's Care Home) # assumed
-    main_task: >
-      오늘 물주기나 분무가 필요한 식물을 시급도 순으로 확인하고,
-      한 번의 탭으로 돌봄 완료를 체크한다.
-  - name: 식물 상세 및 상태 기록 (Plant Detail & Care Log) # assumed
-    main_task: >
-      선택한 식물(예: 몬스테라)의 최근 물주기 이력과 적정 광량·습도 기준을 확인하고,
-      새로운 돌봄 기록이나 잎 이상 증상 메모를 입력·저장한다.
-mood: # assumed
-  - 차분한 (calm) = 채도가 낮은 따뜻한 미색 배경과 넓은 여백, 강조색은 핵심 돌봄 행동과 선택 상태에만 제한적으로 사용
-  - 다정한 (gentle) = 완만하게 둥근 모서리, 끝이 둥근 선형 아이콘, 강한 검정 상자 대신 은은한 면 분리와 얇은 구분선
-  - 또렷한 (clear) = 제목·본문·보조 정보의 명확한 크기와 굵기 대비로 오늘 할 일과 주의 경고가 한눈에 읽힘
-theme: light # assumed
-language: Korean (한국어)
-must_keep: none # assumed
-forbidden: # assumed
-  - 그라데이션 배경이나 그라데이션 버튼 (gradient backgrounds or gradient buttons)
-  - 사진, 사실적인 식물 일러스트, 3D 렌더링 (photographs, realistic plant illustrations, or 3D renders)
-  - 글래스모피즘 블러, 네온 발광 효과, 두꺼운 드롭 섀도우 (glass blur, neon glow, or heavy drop shadows)
-  - 짙은 검정 배경의 다크 모드 영역 (dark-mode panels or pitch-black surfaces)
+  - name: "오늘의 돌봄" # (assumed)
+    id: "screen-1"
+    main_task: "오늘 물주기·분무·영양제 등 돌봄이 필요한 식물을 확인하고 완료 체크하며, 기한이 지난 식물을 우선 처리한다."
+  - name: "식물 상세 및 관리 기록" # (assumed)
+    id: "screen-2"
+    main_task: "선택한 식물의 기본 환경·최근 관리 이력을 확인하고 새 물주기·상태 메모를 입력해 저장한다."
+mood: # (assumed)
+  - "warm = 따뜻한 미색(오프화이트) 바탕과 차분한 식물성 초록 강조색을 사용해 차갑지 않고 생활 공간에 자연스럽게 어울린다."
+  - "gentle = 넉넉한 여백, 부드럽게 둥근 모서리, 얇고 은은한 카드 구분선으로 화면이 빡빡하거나 위압적이지 않다."
+  - "clear = 오늘 해야 할 핵심 행동 버튼과 물주기 지연 오류가 본문과 즉시 구분되고 텍스트 대비가 선명하다."
+theme: "light (assumed)"
+language: "Korean (한국어)"
+must_keep: "none (assumed; no existing brand color, logo, or font provided)"
+forbidden: # (assumed)
+  - "gradient backgrounds or gradient button fills"
+  - "glassmorphism, backdrop blur, or translucent frosted cards"
+  - "photographs, photorealistic botanical art, or textured paper backgrounds"
+  - "heavy drop shadows, perspective tilt, or 3D phone device mockups"
+  - "neon or fluorescent accent colors"

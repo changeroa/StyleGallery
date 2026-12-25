@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
 
 import { deepFreeze } from "../canonical-json.mjs";
+import { DOMAIN_IDS } from "./domains.mjs";
 
 export const MATERIAL_STABLE_REF_KINDS = Object.freeze(["domain", "page", "pattern", "material"]);
 const KIND_SET = new Set(MATERIAL_STABLE_REF_KINDS);
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PATH_ID = /^path-sha256-[a-f0-9]{64}$/;
-const DOMAIN_IDS = new Set(["layout", "motion", "design-engineering", "platform-guides", "design-terminology", "expression", "ui-verification"]);
+const DOMAIN_ID_SET = new Set(DOMAIN_IDS);
 const MATERIAL_ID = PATH_ID;
 
 export class MaterialIdentityError extends TypeError {
@@ -35,7 +36,7 @@ export function parseMaterialStableRef(input) {
   const match = /^sg:(domain|page|pattern|material)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(reference);
   if (!match || !KIND_SET.has(match[1])) fail("material_stable_ref_invalid", "reference is not a v2 material StableRef");
   const [, kind, id] = match;
-  if ((kind === "domain" && !DOMAIN_IDS.has(id))
+  if ((kind === "domain" && !DOMAIN_ID_SET.has(id))
     || ((kind === "page" || kind === "pattern" || kind === "material") && !PATH_ID.test(id))) {
     fail("material_stable_ref_invalid", "reference is outside the closed v2 material identity grammar");
   }
@@ -56,8 +57,8 @@ export function materialIdentityForRecord(record) {
   if (typeof repositoryPath !== "string") fail("material_record_identity_invalid", "record has no bound source path");
   let kind = "page";
   let id = `path-sha256-${sha256(Buffer.from(repositoryPath, "utf8"))}`;
-  const domainMatch = /^(layout|motion|design-engineering|platform-guides|design-terminology|expression|ui-verification)\/index\.md$/.exec(repositoryPath);
-  if (domainMatch) { kind = "domain"; id = domainMatch[1]; }
+  const domainMatch = /^([^/]+)\/index\.md$/.exec(repositoryPath);
+  if (domainMatch && DOMAIN_ID_SET.has(domainMatch[1])) { kind = "domain"; id = domainMatch[1]; }
   else if (/^patterns\/[^/]+\/[^/]+\.md$/.test(repositoryPath)) kind = "pattern";
   return deepFreeze({
     schema_version: "2.0",

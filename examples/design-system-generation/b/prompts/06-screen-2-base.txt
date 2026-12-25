@@ -1,27 +1,20 @@
-Generate a flat, front-facing desktop web UI screen mockup (16:10 landscape, representing 1440x900 CSS px) for Screen 2 "입고 검수 및 수량 대조" (Shipment Receiving & Inspection) of the Korean warehouse receiving tool "입고데스크", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/b/images/01-specimen-1.jpg).
+Using the attached UI design system specimen sheet (/home/changeroa/trial-H2sVkQ/out/b/images/03-quiet-precision.jpg) as the strict visual style reference, generate a flat, front-facing desktop web UI screen for "입고데스크" — Screen 2: "입고 품목 검수" (warehouse shipment item inspection and receiving confirmation).
 
 What stays from the reference specimen sheet:
-- Exact color roles: cool off-white background (#F8F9FB), crisp pure white panel surfaces (#FFFFFF), deep slate ink text (#10182B), cool slate muted text (#637388), solid cobalt blue accent (#204ED9) restricted ONLY to primary action buttons, active nav/focus border, and active status, crisp slate 1px borders (#7B90AD), and vivid red error color (#DB2728) strictly for quantity discrepancy values/badges. Do NOT add extra pastel fills or drop shadows.
-- Exact type hierarchy: crisp bold headings, tabular numbers, clear 14px labels and 16px body.
-- Exact corner radius: tight 4px corners on panels, buttons, inputs; 2px on compact badges; 0px on table dividers.
-- Exact border and shadow treatment: completely flat 1px solid borders, ZERO shadows, ZERO gradients.
-- Exact icon style: uniform 2px outline icons (barcode scanner, box, checklist, warning triangle).
+- Exact seven color roles only: warm-neutral stone-white canvas (#F5F6F0), pure white surface panels (#FFFFFF), dark graphite text (#1B1F22), muted slate secondary text and control outlines (#5E676E), restrained navy-slate accent (#1A365B) ONLY for primary actions, focused input border, and active nav selection, crisp 1px cool-gray borders (#D4D7DE), crimson red error (#C43332) ONLY for discrepancies/errors. No gradients, no extra tinted pill colors.
+- Same crisp, dense, utilitarian type hierarchy, same tight corner radii (4px buttons, 6px inputs, 12px outer panels), same sharp 1px borders, completely flat elevation with no drop shadows, same uniform monochrome outline icon style.
 
-Screen content (all interface text in clean Korean, structured desktop 1440x900 layout):
-1. Top utility bar (56px height, white surface, 1px bottom border): left wordmark "입고데스크", nav links "입고 대기 목록", "검수 작업" (active cobalt underline), "도크 현황"; right "주간조 · 김민수".
-2. Sub-header bar: breadcrumb "입고 대기 목록 > PO-2026-0826 검수", title "입고 검수 및 수량 대조 — PO-2026-0826", metadata strip "도크 #03 · 롯데글로벌 · 차량 인천 88바 5542 · 파렛트 8개".
-3. Barcode scan toolbar (flat white bar with 1px border): label "바코드 스캔 입력", focused cobalt-bordered text input showing "8809123404410" with outline barcode icon, and secondary outlined button "수동 품목 추가".
-4. Main 2-column workspace (left ~68% item reconciliation table, right ~32% confirmation & discrepancy panel):
-   - Left panel (white surface, 1px border): heading "품목별 수량 대조 (5개 품목)" and dense 6-column table (SKU, 품목명, 적치 로케이션, 예정 수량, 실입고 수량 입력, 판정):
-     * SKU-4408 | 산업용 장갑 M | A-02-01 | 400 EA | input [400] | badge "일치"
-     * SKU-4410 | 방수 테이프 50mm | A-02-04 | 400 EA | input [388] (red error border) | red-bordered badge "부족 -12"
-     * SKU-4415 | 골판지 박스 대 | B-01-02 | 300 EA | input [300] | badge "일치"
-     * SKU-4421 | 완충 에어캡 롤 | B-01-05 | 250 EA | input [250] | badge "일치"
-     * SKU-4429 | 라벨 용지 100매 | C-03-01 | 250 EA | input [250] | badge "일치"
-   - Right panel (white surface, 1px border):
-     - Heading "검수 요약 및 확정"
-     - 3 compact summary rows: "총 예정 수량 1,600 EA", "총 실입고 수량 1,588 EA", "수량 차이 -12 EA" (difference highlighted in red error text).
-     - Form section: label "부족/파손 사유 (수량 불일치 시 필수)", dropdown/select "운송 중 파손 및 누락", label "상세 메모", crisp bordered textarea with placeholder "파손 상태 또는 운송사 확인 메모를 입력해 주세요."
-     - Action footer: full-width solid cobalt primary button "입고 확정", secondary cobalt-outlined button "임시 저장", and disabled button "입고증 인쇄".
+Viewport & layout: Desktop widescreen 16:9 (representing 1440x900 CSS px). Flat full-viewport web interface filling the frame, no browser chrome, no monitor mockup, no perspective, no photographs, no gradients.
 
-Flat UI mockup only, no browser window chrome, no monitor bezel, no perspective, no shadows, no gradients, no illustrations.
+Content (Korean interface text, sample data):
+- Same compact top workspace header bar: brand "입고데스크" + nav links "입고 대기" and "품목 검수" (active navy underline); right shift info "A동 물류센터 · 2026-06-12 주간조 · 검수원 김철수".
+- Compact breadcrumb & shipment header bar: back link "← 입고 대기 목록", title "입고 품목 검수 · INV-20240901", metadata strip "도크 02 · 한강물류 (주) · 서울88바1234 · 도착 13:45 · 상태: 검수중".
+- Two-column desktop layout: left wide item inspection workspace (72% width) and right confirmation summary panel (28% width).
+- Left panel top toolbar: barcode scan text input ("바코드 또는 SKU 코드 스캔") with focused navy (#1A365B) outline and outline barcode icon, plus secondary outline button "전체 예정 수량 반영".
+- Dense 6-column SKU inspection table (columns: SKU 코드, 품목명, 예정 수량, 실수령 수량, 차이, 불량·차이 사유) with 4 rows:
+  1. SKU-88401 | 냉장 우유 1L (12입) | 8 PLT | numeric input "8" | 0 | select "없음"
+  2. SKU-88402 | 냉장 요거트 500ml | 6 PLT | numeric input "6" | 0 | select "없음"
+  3. SKU-88403 | 냉장 치즈 블록 2kg | 5 PLT | numeric input "5" | 0 | select "없음"
+  4. SKU-88404 | 생크림 1L (업소용) | 5 PLT | numeric input "5" | 0 | select "없음"
+- Bottom note field inside left panel: label "검수 메모 (선택)" and default outline text input "온도계 확인 완료 (2.4°C), 이상 없음".
+- Right confirmation summary panel ("검수 요약"): key-value rows showing "검수 품목: 4 / 4 SKU", "예정 총수량: 24 PLT", "실수령 총수량: 24 PLT", "차이 수량: 0 PLT", "검수 상태: 일치", followed by full-width primary navy button "입고 확정" and full-width secondary outline button "임시 저장".

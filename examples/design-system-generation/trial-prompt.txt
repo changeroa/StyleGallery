@@ -1,4 +1,4 @@
-You are creating design systems for two new products. The only method instructions you may follow are the documents in ./design-system-generation/ (start at design-system-generation/index.md) and the documents they link to under ./guides/. Do not look for any other instructions, repositories, or earlier work on this machine. Nobody will answer questions; decide and continue.
+You are creating design systems for two new products. The only method instructions you may follow are the documents in ./design-engineering/design-system-generation/ (start at its index.md) and the documents they link to under ./guides/ and ./ui-verification/ (only the files present in this directory). Do not look for any other instructions, repositories, or earlier work on this machine. Nobody will answer questions; decide and continue.
 
 Products:
 A. A consumer mobile app for keeping houseplants alive (viewport 390x844). Interface language: Korean.
@@ -7,3 +7,5 @@ B. A desktop web tool for a warehouse team to process incoming shipments (viewpo
 For each product produce, under ./out/<a|b>/: the brief, every image prompt exactly as sent (prompts/), every generated image (images/), the selection record, the value file tokens.json, the derivation table derivation.md, two built screens as self-contained HTML files (screen-1.html, screen-2.html), and a PNG capture of each built screen at the product viewport (screen-1.png, screen-2.png). Aim for about seven generated images per product.
 
 Environment: use your built-in image generation tool for images (no API keys, no paid APIs, do not draw specimens with code). You may run scripts locally to read pixels, compute contrast, and capture screenshots with a headless browser that is installed on this machine. Finally write ./out/notes.md listing every place where the documents were unclear, missing, or forced you to guess.
+
+Record in ./out/notes.md that you read document version 4c7b2f1.

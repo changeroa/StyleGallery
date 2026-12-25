@@ -1,5 +1,12 @@
 # StyleGallery Log
 
+## 2026-12-26
+
+Understood as: add one Design Engineering page that orders design decisions from user intent and information hierarchy to visual hierarchy and production, linking existing owners instead of repeating them.
+
+- `design-engineering/design-decision-sequence.md`, linked from the Layout Brief Template and the Homepage recipe.
+- Registered as a Design Engineering page. No domain was added and no Layout pattern or CSS changed.
+
 ## 2026-12-25
 
 Understood as: add guidance for making a first product design system with image generation inside Design Engineering. The owner chose a document collection there over a new top-level domain.

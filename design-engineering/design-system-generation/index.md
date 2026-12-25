@@ -35,7 +35,7 @@ Follow the five steps in order. Do not skip a step because the image already loo
 
 ## Outputs To Keep
 
-Keep the brief, every prompt as sent, every generated image, the chosen sheet, the value file, the derivation table, and a capture of each built screen. Without them nobody can tell where a value came from. Keep a prompt whose generation failed and write the error next to it.
+Keep the brief, every prompt as sent, every generated image, the chosen sheet, the value file, the derivation table, and a capture of each built screen. Without them nobody can tell where a value came from. Keep a prompt whose generation failed unchanged and write the error in `prompts/NN-name.error.txt`.
 
 Use these names unless the product already has its own layout:
 

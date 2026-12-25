@@ -1,61 +1,65 @@
 ---
 type: Example Record
-title: "Value Normalization Derivation Table — Product B (입고데스크)"
+title: "Product B Derivation Table"
 description: "Raw output of the design system generation trial."
 ---
 
-# Value Normalization Derivation Table — Product B (입고데스크)
+# Value Normalization & Derivation Table — Product B (입고데스크)
 
-- **Source specimen**: `images/01-specimen-1.jpg` (`1344x756` px)
-- **Target viewport width**: `1440` CSS px
-- **Drawn screen fragment width** (Block 08 panel outer border `x=679..1316`): `637` px
-- **Viewport-to-drawn spacing scale ratio**: `1440 / 637 = 2.2606`
-- **Sampling method**: Raw 8-bit RGB median inside flat swatch interiors (verified against component fills) via ImageMagick PPM extraction and Python script. Printed hex labels were ignored.
+Source specimen: `images/03-quiet-precision.jpg` (`1344×756` JPEG).
+Target viewport: `1440×900 CSS px`.
+Pixel sampling method: ImageMagick (`magick ... -depth 8 ppm:-`) + Python script measuring region medians, pixel edges, and WCAG 2.2 relative luminance contrast ratios.
 
 ## Derivation Table
 
 | Token | Read from image | Rule applied | Final value |
 | --- | --- | --- | --- |
-| `color.background` | `#F8F9FB` (median RGB 248,249,251 of swatch rect `60,195..130,255`; matches sheet background `#F7F9FA`) | Pixel median rule; swatch and component use agree | `#F8F9FB` |
-| `color.surface` | `#FFFFFF` (median RGB 255,255,255 of swatch rect `180,195..250,255`; matches Block 05 card & Block 08 panel fill `#FFFFFF`) | Pixel median rule; swatch and component use agree | `#FFFFFF` |
-| `color.text` | `#10182B` (median RGB 16,24,43 of swatch rect `300,195..370,255`) | Pixel median rule; WCAG 2.2 contrast vs `background` = 16.79:1, vs `surface` = 17.68:1 (both >= 4.5:1, pass) | `#10182B` |
-| `color.muted` | `#65768B` (median RGB 101,118,139 of swatch rect `425,195..495,255`; raw contrast vs `background` = 4.41:1 fail, vs `surface` = 4.65:1 pass) | Color rule 6: hold HSL H=213.2°, S=15.8%, darken L by -1% in 1% steps (47.1% -> 46.1%) until >= 4.5:1 on both `background` (4.59:1) and `surface` (4.84:1) | `#637388` |
-| `color.accent` | `#204ED9` (median RGB 32,78,217 of swatch rect `545,195..615,255`; matches Block 03 primary button `#204FD9`) | Pixel median rule; contrast vs `background` = 6.32:1, vs `surface` = 6.66:1 (>= 4.5:1, pass). Text on `accent` fill uses highest-contrast role `surface` (`#FFFFFF`, 6.66:1 >= 4.5:1) | `#204ED9` |
-| `color.border` | `#CDD5E0` (median RGB 205,213,224 of swatch rect `665,195..735,255`; raw contrast vs `background` = 1.40:1, vs `surface` = 1.48:1 fail) | Color rule 6: hold HSL H=214.7°, S=23.5%, darken L by -26% in 1% steps (84.1% -> 58.1%) until >= 3.0:1 on both `background` (3.10:1) and `surface` (3.26:1) | `#7B90AD` |
-| `color.error` | `#DB2728` (median RGB 219,39,40 of swatch rect `785,195..855,255`) | Pixel median rule; contrast vs `background` = 4.60:1, vs `surface` = 4.85:1 (>= 4.5:1, pass). Text on `error` fill uses highest-contrast role `surface` (`#FFFFFF`, 4.85:1 >= 4.5:1) | `#DB2728` |
-| `space[0]` | `2px` drawn tight badge/icon padding in Block 08 table cells | Scale by `2.2606` (`4.52px`), round to nearest multiple of 4px (up on tie); 2px strip value dropped because spacing must be multiples of 4px | `4` |
-| `space[1]` | `4px` drawn inline gap between filter chips and table action controls in Block 08 | Scale by `2.2606` (`9.04px`), round to nearest multiple of 4px | `8` |
-| `space[2]` | `6px` drawn vertical table row padding (row height `22px` minus `10px` text = `12px` / 2 = `6px` per side in Block 08 `y=625..647..669`) | Scale by `2.2606` (`13.56px`), round to nearest multiple of 4px | `12` |
-| `space[3]` | `7px` drawn form field vertical spacing and compact panel gutter in Blocks 04 and 05 | Scale by `2.2606` (`15.82px`), round to nearest multiple of 4px | `16` |
-| `space[4]` | `11px` drawn panel outer horizontal inset / section gap in Block 08 (`x=679..702` total outer + inner offset = `23px` split between page margin and panel padding) | Scale by `2.2606` (`24.87px`), round to nearest multiple of 4px | `24` |
-| `space[5]` | `14px` drawn major desktop layout gutter / top bar separation | Scale by `2.2606` (`31.65px`), round to nearest multiple of 4px; 6 steps total (<= 7) | `32` |
-| `type.display` | `18px` drawn Korean glyph height in Block 02 (`y=177..194` at lum<120), bold stroke | Ratio to body `18/11 = 1.636` -> `16 * 1.636 = 26.18px`, nearest even = `26px`; weight `700`; lineHeight multiple of 4px = `36` | `size: 26, lineHeight: 36, weight: 700` |
-| `type.title` | `14px` drawn Korean glyph height in Block 02 (`y=206..219` at lum<120), bold stroke | Ratio to body `14/11 = 1.273` -> `16 * 1.273 = 20.36px`, nearest even = `20px`; weight `700`; lineHeight multiple of 4px = `28` | `size: 20, lineHeight: 28, weight: 700` |
-| `type.heading` | `12px` drawn Korean glyph height in Block 02 (`y=231..242` at lum<120), semibold stroke | Ratio to body `12/11 = 1.091` -> `16 * 1.091 = 17.45px`, nearest even = `18px`; weight `600`; lineHeight multiple of 4px = `24` | `size: 18, lineHeight: 24, weight: 600` |
-| `type.body` | `11px` drawn Korean glyph height in Block 02 (`y=254..264` at lum<120), regular stroke | Type rule 1: set body to `16px`; weight `400`; lineHeight multiple of 4px (1.5x) = `24` | `size: 16, lineHeight: 24, weight: 400` |
-| `type.label` | `10px` drawn Korean glyph height in Block 02 (`y=276..285` at lum<120), medium stroke | Ratio to body `10/11 = 0.909` -> `16 * 0.909 = 14.55px`, nearest even = `14px` (>= 12px); weight `500`; lineHeight multiple of 4px = `20` | `size: 14, lineHeight: 20, weight: 500` |
-| `type.caption` | `9px` drawn Korean glyph height in Block 02 (`y=298..306` at lum<120), regular stroke | Ratio to body `9/11 = 0.818` -> `16 * 0.818 = 13.09px`, nearest even = `14px` (>= 12px); differentiated from `label` by weight `400`; lineHeight multiple of 4px = `20` | `size: 14, lineHeight: 20, weight: 400` |
-| `font` | Not copied from image (Type rule 3 forbids naming a font from the image) | Type rule 3: choose usable font with recorded license & source confirming Korean coverage (`fc-list :lang=ko` confirms `Noto Sans CJK KR`) | `'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif` (SIL OFL 1.1, Google Noto Fonts) |
-| `radius[0]` | Square table grid cells and structural dividers in Block 07 (`0px`) and Block 08 table | Multiple of 2px; keep at most 3 radii | `0` |
-| `radius[1]` | Small status badges and compact inline tags in Block 07 (`2px`) and Block 08 | Multiple of 2px; keep at most 3 radii | `2` |
-| `radius[2]` | Tight standard control/card corner across buttons, inputs, and panels in Blocks 03, 04, 05, 07 (`4px`) | Multiple of 2px; keep at most 3 radii (`6px` step dropped per max-3 rule) | `4` |
-| `borderWidth` | Uniform `1px` solid borders on all panels, inputs, secondary buttons, and table rows | Border rule 2: record one border width (`1px` or `2px`) | `1` |
-| `shadow` | Completely flat surfaces with zero shadows across `01-specimen-1.jpg` | Elevation rule 3: choose `none` when sheet shows no clear shadow | `"none"` |
-| `icon` | Block 06 shows six uniform outline icons (barcode scanner, box, truck, checklist, search, warning triangle) with consistent medium stroke and rounded stroke ends | Icon rule 4: single outline style, `strokeWidth: 2`, `linecap: "round"`, `linejoin: "round"`, custom inline SVG authored to rule (MIT, product-authored) | `outline, 2px, round/round` |
+| `sheetScale` | Block 8 outer frame left border `x=697`, right border `x=1293` → drawn width `597px` | Target viewport width `1440 / 597` | `2.4121` |
+| `crossBlockRatio` | Block 8 primary button height `18px` (`y=566..583`) vs Block 3 primary button height `32px` (`y=178..209`) | Block 8 height / Block 3 height (`18 / 32`) | `0.5625` |
+| `color.background` | Swatch median `(62..102, 185..225)` = `#F5F6F0`; sheet canvas median = `#F5F5F0` | Swatch and component agree; keep flat median | `#F5F6F0` |
+| `color.surface` | Swatch median `(132..175, 185..225)` = `#FFFFFF`; Block 5 card surface = `#FFFFFF` | Swatch and component agree; keep flat median | `#FFFFFF` |
+| `color.text` | Swatch median `(205..242, 185..225)` = `#1B1F22` | WCAG 2.2 contrast: `15.27:1` on `background`, `16.59:1` on `surface` (both ≥ `4.5:1`); pass unchanged | `#1B1F22` |
+| `color.muted` | Swatch median `(272..310, 185..225)` = `#5E676E` | WCAG 2.2 contrast: `5.31:1` on `background`, `5.77:1` on `surface` (both ≥ `4.5:1`, and ≥ `3:1` for control outlines); pass unchanged | `#5E676E` |
+| `color.accent` | Swatch median `(62..120, 295..335)` = `#1A365B`; Block 8 primary button = `#193356` | Swatch and component agree; `11.22:1` on `background`, `12.19:1` on `surface`; text on `accent` uses `surface` (`#FFFFFF`) at `12.19:1` (all ≥ `4.5:1`); pass unchanged | `#1A365B` |
+| `color.border` | Swatch median `(155..215, 295..335)` = `#D4D7DE` | Separator role has no contrast minimum (`1.33:1` on `background`, `1.44:1` on `surface`); kept unchanged. Control outlines use `muted`, `accent`, or `error` (all ≥ `5.00:1` > `3:1`) | `#D4D7DE` |
+| `color.error` | Swatch median `(250..310, 295..335)` = `#C43332` | WCAG 2.2 contrast: `5.00:1` on `background`, `5.43:1` on `surface`; text on `error` uses `surface` (`#FFFFFF`) at `5.43:1` (all ≥ `4.5:1`); pass unchanged | `#C43332` |
+| `space[0]` | Block 8 active tab underline offset `2px` (`y=532..534`) | `2 × 2.4121 = 4.82px` → nearest 4px (up on tie) | `4` |
+| `space[1]` | Block 8 inner tab text-to-count gap `3px` (`x=727..731`) | `3 × 2.4121 = 7.24px` → nearest 4px | `8` |
+| `space[2]` | Block 8 compact tab-to-tab gap `5px` (`x=781..787`) | `5 × 2.4121 = 12.06px` → nearest 4px | `12` |
+| `space[3]` | Block 8 row button vertical margin `6px` (`y=560..566`) and search icon-to-text gap `7px` (`x=1014..1022`) | `6 × 2.4121 = 14.47px` and `7 × 2.4121 = 16.88px` → nearest 4px | `16` |
+| `space[4]` | Block 8 search-to-dock-select gap `8px` (`x=1196..1204`) and button horizontal padding `8px` (`x=1229..1237`) | `8 × 2.4121 = 19.30px` → nearest 4px | `20` |
+| `space[5]` | Block 8 table row text top padding `10px` (`y=560..570`) | `10 × 2.4121 = 24.12px` → nearest 4px | `24` |
+| `space[6]` | Block 8 outer frame horizontal & header padding `12px` (`x=697..710`, `y=468..480`) | `12 × 2.4121 = 28.94px` → nearest 4px | `28` |
+| `type.display` | Block 2 pure Hangul glyph height `22px` (`y=182..203`, lum < 150) | `16 × (22 / 11) = 32.00px` → `32px`; bold weight `700`; lineHeight multiple of 4px (`40`) | `32px / 40px / 700` |
+| `type.title` | Block 2 pure Hangul glyph height `17px` (`y=224..240`, lum < 150) | `16 × (17 / 11) = 24.73px` → nearest even `24px`; bold weight `700`; lineHeight multiple of 4px (`32`) | `24px / 32px / 700` |
+| `type.heading` | Block 2 pure Hangul glyph height `13px` (`y=260..272`, lum < 150) | `16 × (13 / 11) = 18.91px` → nearest even `18px`; semibold weight `600`; lineHeight multiple of 4px (`24`) | `18px / 24px / 600` |
+| `type.body` | Block 2 pure Hangul glyph height `11px` (`y=296..306`, lum < 150) | Body fixed to `16px`; regular weight `400`; lineHeight multiple of 4px (`24`) | `16px / 24px / 400` |
+| `type.label` | Block 2 pure Hangul glyph height `11px` (`y=330..340`, lum < 150) | `16 × (11 / 11) = 16.00px` → `16px`; shares size with `body` and differs by weight (`600`) and tighter lineHeight (`20`) | `16px / 20px / 600` |
+| `type.caption` | Block 2 pure Hangul glyph height `11px` (`y=364..374`, lum < 150) | `16 × (11 / 11) = 16.00px` → `16px`; shares size with `body`/`label` due to low-res glyph quantization; paired with `muted` color and tighter lineHeight (`20`) | `16px / 20px / 400` |
+| `font` | `not observed` (font never named from image) | Selected locally installed Korean sans-serif covering full Hangul & Latin with recorded OFL-1.1 license | `"Noto Sans CJK KR", "Noto Sans KR", sans-serif` (OFL-1.1) |
+| `radius[0]` | Block 8 primary button corner horizontal distance `2px` (`x=1231..1229`) | `2 × 2.4121 = 4.82px` → nearest 2px | `4` |
+| `radius[1]` | Block 8 search input corner `2.5px` (`x=997..995`, `y=475..478`) | `2.5 × 2.4121 = 6.03px` → nearest 2px | `6` |
+| `radius[2]` | Block 8 outer container corner `5px` (`y=467..472`, `x=702..697`) | `5 × 2.4121 = 12.06px` → nearest 2px | `12` |
+| `borderWidth` | Block 8 table row dividers (`y=559, 589, 619`) and input borders: 1 anti-aliased image pixel | Anti-aliased line of one image pixel or less records `1px` | `1` |
+| `shadow` | Block 8 table panel and Block 5 card show flat fills with no shadow | Choose `none` when sheet shows no clear shadow | `"none"` |
+| `icon.style` | Block 6 icons (`검색`, `화물`, `바코드`, `차량`, `경고`, `대기 시간`) and Block 8 search icon: monochrome outline | Single uniform line style | `"outline"` |
+| `icon.strokeWidth` | Block 6 stroke median `2.0px` × `crossBlockRatio` `0.5625` × `sheetScale` `2.4121` = `2.71px`; Block 8 search icon vertical sides `1px` × `2.4121` = `2.41px` | Nearest integer stroke width from Block 8 direct measurement (`2.41px → 2px`) | `2` |
+| `icon.linecap` / `linejoin` | Block 6 icons show crisp uniform strokes with softly rounded caps and joins | Visual stroke-end classification | `"round"` / `"round"` |
+| `icon.source` / `license` | `not observed` (never trace or crop icons from sheet) | Draw clean geometric inline SVGs directly to token rule | Custom inline SVG / `CC0-1.0` |
 
-## WCAG 2.2 Contrast Verification Summary
+## Contrast & Pass/Fail Verification
 
-| Foreground | Background | Ratio | Minimum | Result |
-| --- | --- | --- | --- | --- |
-| `text` (`#10182B`) | `background` (`#F8F9FB`) | 16.79:1 | 4.5:1 | PASS |
-| `text` (`#10182B`) | `surface` (`#FFFFFF`) | 17.68:1 | 4.5:1 | PASS |
-| `muted` (`#637388`) | `background` (`#F8F9FB`) | 4.59:1 | 4.5:1 | PASS |
-| `muted` (`#637388`) | `surface` (`#FFFFFF`) | 4.84:1 | 4.5:1 | PASS |
-| `accent` (`#204ED9`) | `background` (`#F8F9FB`) | 6.32:1 | 4.5:1 | PASS |
-| `accent` (`#204ED9`) | `surface` (`#FFFFFF`) | 6.66:1 | 4.5:1 | PASS |
-| `error` (`#DB2728`) | `background` (`#F8F9FB`) | 4.60:1 | 4.5:1 | PASS |
-| `error` (`#DB2728`) | `surface` (`#FFFFFF`) | 4.85:1 | 4.5:1 | PASS |
-| `surface` (`#FFFFFF`) | `accent` (`#204ED9`) | 6.66:1 | 4.5:1 | PASS |
-| `surface` (`#FFFFFF`) | `error` (`#DB2728`) | 4.85:1 | 4.5:1 | PASS |
-| `border` (`#7B90AD`) | `background` (`#F8F9FB`) | 3.10:1 | 3.0:1 | PASS |
-| `border` (`#7B90AD`) | `surface` (`#FFFFFF`) | 3.26:1 | 3.0:1 | PASS |
+| Check | Result | Evidence |
+| --- | --- | --- |
+| `text` (`#1B1F22`) on `background` (`#F5F6F0`) / `surface` (`#FFFFFF`) ≥ 4.5:1 | **pass** | `15.27:1` / `16.59:1` |
+| `muted` (`#5E676E`) on `background` / `surface` ≥ 4.5:1 | **pass** | `5.31:1` / `5.77:1` |
+| `accent` (`#1A365B`) on `background` / `surface` ≥ 4.5:1 | **pass** | `11.22:1` / `12.19:1` |
+| `error` (`#C43332`) on `background` / `surface` ≥ 4.5:1 | **pass** | `5.00:1` / `5.43:1` |
+| Chosen text (`surface` `#FFFFFF`) on `accent` (`#1A365B`) ≥ 4.5:1 | **pass** | `12.19:1` |
+| Chosen text (`surface` `#FFFFFF`) on `error` (`#C43332`) ≥ 4.5:1 | **pass** | `5.43:1` |
+| Control boundaries (`muted`, `accent`, `text`, `error`) vs adjacent fills ≥ 3:1 | **pass** | Minimum is `5.00:1` (`error` vs `background`) |
+| Spacing in multiples of 4px, ≤ 7 steps | **pass** | `[4, 8, 12, 16, 20, 24, 28]` (7 steps) |
+| Type ≤ 6 sizes, ≥ 12px, line heights multiples of 4px | **pass** | 6 levels (`32, 24, 18, 16, 16, 16`), min `16px`, all line heights multiples of 4px |
+| Radius ≤ 3 values, multiples of 2px | **pass** | `[4, 6, 12]` (3 values) |
+| Font license & Korean coverage recorded | **pass** | `Noto Sans CJK KR`, `OFL-1.1`, verified installed locally |
+| Every token in `tokens.json` has a derivation row | **pass** | Complete above |
