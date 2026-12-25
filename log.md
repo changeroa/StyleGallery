@@ -6,6 +6,7 @@ Understood as: add Design System Generation (이미지 생성 디자인 시스�
 
 - A hub and five local leaves: specimen brief, specimen sheet prompt, specimen selection, value normalization, and reference reuse. The webpage generation workflow's scene table is linked, not copied.
 - Registered in the domain manifest, root routes, guides, governance rows and ownership, CODEOWNERS, validators and their fixtures, Material v2 identity, admission, search roots and schemas, and the package inventory. Material v2 admits 225 documents. A2A and AG-UI extension source inventories were regenerated.
+- A trial by a fresh agent session that read only the domain documents built two design systems and four screens; the record is in [the trial example](examples/design-system-generation/README.md).
 - The domain-count sentence in `quality/evidence/executable-evidence.md` and its sealed hash are unchanged and still say seven; changing them needs owner approval.
 
 Consumer reference: not_applicable

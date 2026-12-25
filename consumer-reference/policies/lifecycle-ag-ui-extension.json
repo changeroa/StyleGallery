@@ -94,8 +94,8 @@
         "scripts/test-lifecycle-disposition.mjs",
         "scripts/validate-lifecycle-disposition.mjs"
       ],
-      "scanned_file_count": 686,
-      "scanned_paths_content_id": "sha256:91c966eadf725458e4c438219eafe041bb25c0fcf057c281d2aa8cc144b38956"
+      "scanned_file_count": 698,
+      "scanned_paths_content_id": "sha256:af8df9f6393076117bfb1c0c79f0da3d3524933ead630397863526fcf2b0d45a"
     },
     "implementation": {
       "path": "scripts/agent-native/v2/extensions/agui-projection.mjs",
@@ -183,17 +183,17 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 350
+          "end": 351
         },
-        "file_sha256": "9f4eaa10db65d9b0e63268b2c06f1152694e180ab8e1ed4c790a5ed565a06d15",
-        "content_id": "sha256:9f4eaa10db65d9b0e63268b2c06f1152694e180ab8e1ed4c790a5ed565a06d15",
+        "file_sha256": "93208e4859182f8acd09639269b6bf8c07f8f4ff826997dd1962e5ca2b572d8c",
+        "content_id": "sha256:93208e4859182f8acd09639269b6bf8c07f8f4ff826997dd1962e5ca2b572d8c",
         "reference_lines": [
           8,
-          138,
-          154,
-          206,
-          219,
-          306
+          139,
+          155,
+          207,
+          220,
+          307
         ],
         "reference_kinds": [
           "documentation_reference"

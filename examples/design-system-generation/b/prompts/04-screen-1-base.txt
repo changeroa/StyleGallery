@@ -1,0 +1,31 @@
+Generate a flat, front-facing desktop web UI screen mockup (16:10 landscape, representing 1440x900 CSS px) for Screen 1 "입고 대기 목록 및 도크 현황" (Incoming Shipment Queue) of the Korean warehouse receiving tool "입고데스크", strictly following the attached reference design system specimen sheet (/home/changeroa/iyen201-trial.gsD8lV/out/b/images/01-specimen-1.jpg).
+
+What stays from the reference specimen sheet:
+- Exact color roles: cool off-white background (#F8F9FB), crisp pure white panel surfaces (#FFFFFF), deep slate ink text (#10182B), cool slate muted text (#637388), solid cobalt blue accent (#204ED9) restricted ONLY to primary action buttons, active tab highlight, and focus rings, crisp cool slate 1px structural borders (#7B90AD), and vivid red error color (#DB2728) strictly for quantity discrepancies and alerts. Do NOT add extra pastel pink or yellow fills.
+- Exact type hierarchy: compact bold display/title, semibold headings, crisp 16px body/table cells, medium 14px labels and headers.
+- Exact corner radius: tight 4px corners on panels, buttons, and inputs; 2px on compact status badges; 0px on table row dividers.
+- Exact border and shadow treatment: completely flat 1px solid borders, ZERO shadows, ZERO gradients.
+- Exact icon style: uniform 2px outline icons with rounded ends (barcode, box, truck, search, warning triangle).
+
+Screen content (all interface text in clean Korean, structured desktop 1440x900 layout):
+1. Top utility bar (56px height, white surface, 1px bottom border): left wordmark "입고데스크" with outline box icon, nav links "입고 대기 목록" (active cobalt bottom underline), "검수 작업", "도크 현황"; right shift indicator "주간조 · 김민수" and outline notification icon.
+2. Page title row: left title "입고 대기 목록 및 도크 현황" and caption "기준 시각: 14:20 · 제2물류센터 입고장"; right secondary cobalt-outlined button "새 입고 등록".
+3. 4-column KPI summary strip (4 equal flat white cards with 1px borders):
+   - "전체 예정" / "14건"
+   - "도크 대기" / "8건"
+   - "검수 진행" / "3건"
+   - "수량 이상" / "1건" (value in error red)
+4. Main 2-column workspace (left ~72% queue panel, right ~28% selected dock summary panel):
+   - Left panel (white surface, 1px border):
+     - Toolbar with status filter tabs ("전체 14" active cobalt, "대기 8", "검수중 3", "이상 1", "완료 2") and right-aligned search input ("PO 번호, 차량 번호, 운송사 검색").
+     - Dense 8-column structured data table with crisp 1px horizontal dividers: columns 도크, 입고 번호, 차량 번호, 운송사, 품목, 예정 수량, 상태, 작업.
+     - 6 clean rows:
+       * 도크 #01 | PO-2026-0824 | 서울 82바 1948 | CJ대한통운 | 파렛트 12개 | 2,400 EA | 대기중 | primary cobalt button "검수 시작"
+       * 도크 #02 | PO-2026-0825 | 경기 70아 3211 | 한진택배 | 박스 45개 | 900 EA | 검수중 | secondary outlined button "검수 계속"
+       * 도크 #03 | PO-2026-0826 | 인천 88바 5542 | 롯데글로벌 | 파렛트 8개 | 1,600 EA | red-bordered error badge "수량 불일치" | error-bordered button "오류 확인"
+       * 도크 #04 | PO-2026-0827 | 서울 31호 9982 | 자체배송 | 박스 20개 | 400 EA | 대기중 | primary cobalt button "검수 시작" (row highlighted as selected)
+       * 도크 #05 | PO-2026-0828 | 경기 91사 4410 | 로젠택배 | 파렛트 6개 | 1,200 EA | 대기중 | primary cobalt button "검수 시작"
+       * 도크 #06 | PO-2026-0829 | 서울 44자 7712 | 경동화물 | 박스 30개 | 600 EA | 완료 | disabled button "검수 완료"
+   - Right panel (white surface, 1px border): heading "도크 #04 · 입고 요약", badge "대기중", key-value detail rows (입고 번호 PO-2026-0827, 차량 번호 서울 31호 9982, 운송사 자체배송, 품목 박스 20개 의류/잡화, 예정 수량 400 EA, 도착 시각 14:05), primary cobalt button "검수 시작하기", secondary cobalt-outlined button "바코드 라벨 인쇄".
+
+Flat UI mockup only, no browser window chrome, no monitor bezel, no perspective, no shadows, no gradients, no illustrations.

@@ -1,0 +1,16 @@
+A flat, front-facing UI design system specimen sheet for a consumer mobile app for keeping houseplants alive ("잎새"), used by everyday home plant owners checking watering schedules daily on a mobile app (390x844 CSS px).
+Direction: warm clay terracotta accent on soft oat cream surfaces with friendly rounded cards and airy rhythm.
+Mood: calm = low-saturation warm off-white background with generous spacing and accent restricted to primary care actions and active selection; gentle = softly rounded corners, rounded stroke icons, subtle surface separation without harsh black boxes; clear = distinct size and weight contrast between title, body, and metadata so due tasks and warnings read at a glance. Theme: light. Do not use: gradient backgrounds or gradient buttons, photographs, realistic plant illustrations, 3D renders, glass blur, neon glow, heavy drop shadows, dark-mode panels.
+
+Show these blocks on one sheet, evenly spaced, all in the same visual style:
+1. Seven large flat color swatches labelled background, surface, text, muted, accent, border, error.
+2. A type ramp of at most six sizes: display, title, heading, body, label, caption.
+3. A primary button, a secondary button, and a disabled button.
+4. A text input in default, focused, and error states.
+5. One card with a heading, body text, and an action.
+6. Six interface icons in one line style.
+7. A small strip showing the spacing steps and the corner radius steps.
+8. A small composed fragment of the screen "오늘의 돌봄 홈" (Today's Care Home showing due watering tasks with a completion button).
+
+Flat color fills, no perspective, no device frame, no photographs, no decorative background.
+Interface text in Korean.

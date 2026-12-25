@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>입고데스크 — 입고 검수 및 수량 대조</title>
+  <style>
+    :root {
+      /* === Design System Tokens (from out/b/tokens.json) === */
+      --color-background: #F8F9FB;
+      --color-surface: #FFFFFF;
+      --color-text: #10182B;
+      --color-muted: #637388;
+      --color-accent: #204ED9;
+      --color-border: #7B90AD;
+      --color-error: #DB2728;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+
+      --font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      --type-display-size: 26px;
+      --type-display-lh: 36px;
+      --type-display-weight: 700;
+      --type-title-size: 20px;
+      --type-title-lh: 28px;
+      --type-title-weight: 700;
+      --type-heading-size: 18px;
+      --type-heading-lh: 24px;
+      --type-heading-weight: 600;
+      --type-body-size: 16px;
+      --type-body-lh: 24px;
+      --type-body-weight: 400;
+      --type-label-size: 14px;
+      --type-label-lh: 20px;
+      --type-label-weight: 500;
+      --type-caption-size: 14px;
+      --type-caption-lh: 20px;
+      --type-caption-weight: 400;
+
+      --radius-1: 0px;
+      --radius-2: 2px;
+      --radius-3: 4px;
+
+      --border-width: 1px;
+      --shadow: none;
+
+      --icon-stroke-width: 2;
+
+      /* === Layout Constraints (non-token fixed dimensions) === */
+      --layout-max-w: 1440px;
+      --layout-header-h: 56px;
+      --layout-side-w: 380px;
+      --layout-control-h: 36px;
+      --layout-scan-w: 320px;
+      --layout-qty-w: 104px;
+      --layout-textarea-h: 88px;
+      --layout-icon-sm: 16px;
+      --layout-icon-md: 20px;
+      --layout-active-bar-h: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-body-weight);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      height: var(--layout-header-h);
+      background-color: var(--color-surface);
+      border-bottom: var(--border-width) solid var(--color-border);
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--type-title-size);
+      line-height: var(--type-title-lh);
+      font-weight: var(--type-title-weight);
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-5);
+      height: 100%;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-muted);
+      border-bottom: var(--layout-active-bar-h) solid transparent;
+    }
+
+    .nav-link--active {
+      color: var(--color-accent);
+      font-weight: var(--type-heading-weight);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-text);
+    }
+
+    .workspace {
+      max-width: var(--layout-max-w);
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .sub-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: var(--type-display-size);
+      line-height: var(--type-display-lh);
+      font-weight: var(--type-display-weight);
+      color: var(--color-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-1);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-pill {
+      padding: var(--space-1) var(--space-2);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-2);
+      color: var(--color-text);
+      font-weight: var(--type-label-weight);
+    }
+
+    .panel {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      box-shadow: var(--shadow);
+    }
+
+    .scan-bar {
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .scan-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .scan-label {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+      white-space: nowrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: var(--space-3);
+      color: var(--color-accent);
+      pointer-events: none;
+    }
+
+    .scan-input {
+      width: var(--layout-scan-w);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3) 0 var(--space-6);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+      outline: var(--border-width) solid var(--color-accent);
+      border-radius: var(--radius-3);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr var(--layout-side-w);
+      gap: var(--space-5);
+      align-items: start;
+    }
+
+    .panel-header {
+      padding: var(--space-4);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: var(--type-heading-size);
+      line-height: var(--type-heading-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+    }
+
+    .recon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recon-table th {
+      text-align: left;
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-muted);
+      background-color: var(--color-background);
+      border-bottom: var(--border-width) solid var(--color-border);
+      white-space: nowrap;
+    }
+
+    .recon-table th:first-child,
+    .recon-table td:first-child {
+      padding-left: var(--space-4);
+    }
+
+    .recon-table th:last-child,
+    .recon-table td:last-child {
+      padding-right: var(--space-4);
+    }
+
+    .recon-table td {
+      padding: var(--space-3) var(--space-3);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-text);
+      border-bottom: var(--border-width) solid var(--color-border);
+      vertical-align: middle;
+    }
+
+    .recon-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      text-align: right;
+    }
+
+    .qty-input {
+      width: var(--layout-qty-w);
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .qty-input:focus {
+      outline: var(--border-width) solid var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .qty-input--error {
+      border-color: var(--color-error);
+      color: var(--color-error);
+      font-weight: var(--type-heading-weight);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-2);
+      border: var(--border-width) solid var(--color-border);
+      background-color: var(--color-background);
+      color: var(--color-text);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      white-space: nowrap;
+    }
+
+    .badge--error {
+      border-color: var(--color-error);
+      background-color: var(--color-surface);
+      color: var(--color-error);
+    }
+
+    .side-body {
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .alert-box {
+      display: none;
+      align-items: flex-start;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-error);
+      border-radius: var(--radius-3);
+      color: var(--color-error);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+    }
+
+    .alert-box--visible {
+      display: flex;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding-bottom: var(--space-3);
+      border-bottom: var(--border-width) solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .summary-key {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      color: var(--color-muted);
+    }
+
+    .summary-val {
+      margin: 0;
+      font-size: var(--type-body-size);
+      line-height: var(--type-body-lh);
+      font-weight: var(--type-heading-weight);
+      color: var(--color-text);
+    }
+
+    .summary-val--error {
+      color: var(--color-error);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .field-label {
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-text);
+    }
+
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      padding: var(--space-2) var(--space-3);
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-3);
+      color: var(--color-text);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+    }
+
+    .select-input {
+      height: var(--layout-control-h);
+    }
+
+    .textarea-input {
+      min-height: var(--layout-textarea-h);
+      resize: vertical;
+    }
+
+    .textarea-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .textarea-input:focus,
+    .select-input:focus {
+      outline: var(--border-width) solid var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .textarea-input--error {
+      border-color: var(--color-error);
+    }
+
+    .inline-error {
+      display: none;
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      color: var(--color-error);
+    }
+
+    .inline-error--visible {
+      display: block;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+
+    .btn {
+      appearance: none;
+      height: var(--layout-control-h);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-3);
+      font-family: var(--font-family);
+      font-size: var(--type-label-size);
+      line-height: var(--type-label-lh);
+      font-weight: var(--type-label-weight);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      border: var(--border-width) solid var(--color-accent);
+      color: var(--color-surface);
+    }
+
+    .btn--secondary {
+      background-color: var(--color-surface);
+      border: var(--border-width) solid var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn--disabled {
+      background-color: var(--color-background);
+      border: var(--border-width) solid var(--color-border);
+      color: var(--color-muted);
+      cursor: not-allowed;
+    }
+
+    .draft-caption {
+      margin: 0;
+      font-size: var(--type-caption-size);
+      line-height: var(--type-caption-lh);
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-sm {
+      width: var(--layout-icon-sm);
+      height: var(--layout-icon-sm);
+      flex-shrink: 0;
+    }
+
+    .icon-md {
+      width: var(--layout-icon-md);
+      height: var(--layout-icon-md);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-left">
+      <a class="brand" href="screen-1.html">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+          <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path>
+        </svg>
+        <span>입고데스크</span>
+      </a>
+      <nav class="top-nav" aria-label="주 업무 메뉴">
+        <a class="nav-link" href="screen-1.html">입고 대기 목록</a>
+        <a class="nav-link nav-link--active" href="screen-2.html" aria-current="page">검수 작업</a>
+        <a class="nav-link" href="screen-1.html">도크 현황</a>
+      </nav>
+    </div>
+    <div class="top-right">
+      <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20a8 8 0 0 1 16 0"></path>
+      </svg>
+      <span>주간조 · 김민수</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="sub-header">
+      <div class="breadcrumb">
+        <a href="screen-1.html">입고 대기 목록</a>
+        <span>/</span>
+        <span>PO-2026-0826 검수</span>
+      </div>
+      <h1 class="page-title">입고 검수 및 수량 대조 — PO-2026-0826</h1>
+      <div class="meta-strip">
+        <span class="meta-pill">도크 #03</span>
+        <span>롯데글로벌</span>
+        <span>·</span>
+        <span>차량 인천 88바 5542</span>
+        <span>·</span>
+        <span>파렛트 8개</span>
+      </div>
+    </section>
+
+    <section class="panel scan-bar" aria-label="바코드 스캔 입력">
+      <div class="scan-left">
+        <label class="scan-label" for="barcode-input">바코드 스캔 입력</label>
+        <div class="input-wrap">
+          <svg class="icon-sm input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"></path>
+          </svg>
+          <input class="scan-input" id="barcode-input" type="text" value="8809123404410">
+        </div>
+        <button class="btn btn--secondary" type="button">수동 품목 추가</button>
+      </div>
+      <span class="draft-caption">스캔 모드: 수량 +1 자동 누적</span>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">품목별 수량 대조 (5개 품목)</h2>
+          <span class="draft-caption">수량 수정 시 차이가 즉시 재계산됩니다</span>
+        </div>
+        <table class="recon-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>품목명</th>
+              <th>적치 로케이션</th>
+              <th class="num-col">예정 수량</th>
+              <th class="num-col">실입고 수량 입력</th>
+              <th>판정</th>
+            </tr>
+          </thead>
+          <tbody id="recon-body"></tbody>
+        </table>
+      </div>
+
+      <aside class="panel" aria-label="검수 요약 및 확정">
+        <div class="panel-header">
+          <h2 class="panel-title">검수 요약 및 확정</h2>
+        </div>
+        <div class="side-body">
+          <div class="alert-box" id="submit-alert" role="alert">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4L3 19h18L12 4z"></path>
+              <path d="M12 10v4M12 17h.01"></path>
+            </svg>
+            <span id="submit-alert-text">수량 불일치(-12 EA) 상세 메모를 입력해야 입고 확정이 가능합니다.</span>
+          </div>
+
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt class="summary-key">총 예정 수량</dt>
+              <dd class="summary-val" id="total-expected">1,600 EA</dd>
+            </div>
+            <div class="summary-row">
+              <dt class="summary-key">총 실입고 수량</dt>
+              <dd class="summary-val" id="total-received">1,588 EA</dd>
+            </div>
+            <div class="summary-row">
+              <dt class="summary-key">수량 차이</dt>
+              <dd class="summary-val summary-val--error" id="total-diff">-12 EA</dd>
+            </div>
+          </dl>
+
+          <div class="field">
+            <label class="field-label" for="reason-select">부족/파손 사유 (수량 불일치 시 필수)</label>
+            <select class="select-input" id="reason-select">
+              <option value="운송 중 파손 및 누락">운송 중 파손 및 누락</option>
+              <option value="출고처 오발송 / 미출고">출고처 오발송 / 미출고</option>
+              <option value="포장 훼손 검수 보류">포장 훼손 검수 보류</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="detail-memo">상세 메모</label>
+            <textarea class="textarea-input" id="detail-memo" placeholder="파손 상태 또는 운송사 확인 메모를 입력해 주세요."></textarea>
+            <span class="inline-error" id="memo-error">필수 항목: 부족·파손 사유를 10자 이상 입력해 주세요.</span>
+          </div>
+
+          <div class="action-stack">
+            <button class="btn btn--primary" id="confirm-btn" type="button">입고 확정</button>
+            <div class="action-row">
+              <button class="btn btn--secondary" id="draft-btn" type="button">임시 저장</button>
+              <button class="btn btn--disabled" id="print-btn" type="button" disabled>입고증 인쇄</button>
+            </div>
+          </div>
+
+          <p class="draft-caption" id="draft-status">최근 자동 저장: 14:18 · 미확정 상태</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const items = [
+      { sku: 'SKU-4408', name: '산업용 장갑 M', loc: 'A-02-01', expected: 400, received: 400 },
+      { sku: 'SKU-4410', name: '방수 테이프 50mm', loc: 'A-02-04', expected: 400, received: 388 },
+      { sku: 'SKU-4415', name: '골판지 박스 대', loc: 'B-01-02', expected: 300, received: 300 },
+      { sku: 'SKU-4421', name: '완충 에어캡 롤', loc: 'B-01-05', expected: 250, received: 250 },
+      { sku: 'SKU-4429', name: '라벨 용지 100매', loc: 'C-03-01', expected: 250, received: 250 }
+    ];
+
+    function fmt(n) {
+      return n.toLocaleString('ko-KR') + ' EA';
+    }
+
+    function updateTotals() {
+      const exp = items.reduce((a, b) => a + b.expected, 0);
+      const rec = items.reduce((a, b) => a + b.received, 0);
+      const diff = rec - exp;
+      document.getElementById('total-expected').textContent = fmt(exp);
+      document.getElementById('total-received').textContent = fmt(rec);
+      const diffEl = document.getElementById('total-diff');
+      diffEl.textContent = (diff > 0 ? '+' : '') + fmt(diff);
+      diffEl.classList.toggle('summary-val--error', diff !== 0);
+      return diff;
+    }
+
+    function renderRows() {
+      const tbody = document.getElementById('recon-body');
+      tbody.innerHTML = items.map((item, idx) => {
+        const diff = item.received - item.expected;
+        const mismatch = diff !== 0;
+        const badge = mismatch
+          ? `<span class="badge badge--error">${diff < 0 ? '부족' : '초과'} ${diff > 0 ? '+' + diff : diff}</span>`
+          : `<span class="badge">일치</span>`;
+        return `
+          <tr>
+            <td>${item.sku}</td>
+            <td>${item.name}</td>
+            <td>${item.loc}</td>
+            <td class="num-col">${fmt(item.expected)}</td>
+            <td class="num-col">
+              <input class="qty-input ${mismatch ? 'qty-input--error' : ''}" type="number" min="0" value="${item.received}" data-idx="${idx}" aria-label="${item.name} 실입고 수량">
+            </td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('.qty-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const i = Number(inp.dataset.idx);
+          items[i].received = Math.max(0, parseInt(inp.value, 10) || 0);
+          renderRows();
+          updateTotals();
+        });
+      });
+
+      updateTotals();
+    }
+
+    const memo = document.getElementById('detail-memo');
+    const memoErr = document.getElementById('memo-error');
+    const alertBox = document.getElementById('submit-alert');
+    const alertText = document.getElementById('submit-alert-text');
+    const draftStatus = document.getElementById('draft-status');
+    const printBtn = document.getElementById('print-btn');
+
+    document.getElementById('confirm-btn').addEventListener('click', () => {
+      const diff = updateTotals();
+      if (diff !== 0 && memo.value.trim().length < 10) {
+        alertText.textContent = `수량 불일치(${diff > 0 ? '+' : ''}${diff} EA) 상세 메모를 입력해야 입고 확정이 가능합니다.`;
+        alertBox.classList.add('alert-box--visible');
+        memo.classList.add('textarea-input--error');
+        memoErr.classList.add('inline-error--visible');
+        return;
+      }
+      alertBox.classList.remove('alert-box--visible');
+      memo.classList.remove('textarea-input--error');
+      memoErr.classList.remove('inline-error--visible');
+      draftStatus.textContent = '입고 확정 완료 · 14:25 · 입고증 인쇄 가능';
+      printBtn.disabled = false;
+      printBtn.classList.remove('btn--disabled');
+      printBtn.classList.add('btn--secondary');
+    });
+
+    document.getElementById('draft-btn').addEventListener('click', () => {
+      draftStatus.textContent = '임시 저장됨 · 14:25';
+    });
+
+    renderRows();
+  </script>
+</body>
+</html>
