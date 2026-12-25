@@ -114,7 +114,7 @@ These are not a second run of sequential steps. Pick only the ones the work need
 - **Basis:** the information table, the meaning of each action, and words the users recognize.
 - **Leaves behind:** a content specification and a term list.
 - **If wrong:** unexplained jargon, two names for one action, or a promise read as an actual result.
-- **Source:** research. [GOV.UK content guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/) asks that published content meet a valid user need tied to a task and be written in language users would recognize and use.
+- **Source:** research. [GOV.UK content guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/identify-user-needs/) asks that every piece of published content meet a valid user need, and that user needs be based on tasks and written in language users would recognize and use. Applying this to labels, buttons, and result messages is this page's synthesis.
 
 ### Evidence And Representation
 
@@ -149,7 +149,7 @@ A use of this page succeeds when a reviewer can find, for each step taken, the i
 
 ## Source, License, And Attribution
 
-Locally authored. Steps 1 to 5 and the review questions record a design call between the repository owner and a collaborator, held in December 2026. The wayfinding, content, and representation entries are research synthesis; their links support only the statements beside them.
+Locally authored. Steps 1 to 5 and the review questions record a design call between the repository owner and a collaborator, held in December 2026. The inputs and results named for each step and the table of four levers are this page's elaboration of that call. The wayfinding, content, and representation entries are research synthesis; their links support only the statements beside them.
 
 ## IA Navigation
 
