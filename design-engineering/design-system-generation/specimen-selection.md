@@ -4,7 +4,7 @@ title: Specimen Selection
 description: Reject unusable specimen sheets first, then choose the one that best fits the brief and can be turned into values.
 aliases: ["choose a specimen", "specimen selection criteria", "견본 고르는 기준", "디자인 시스템 시안 고르기"]
 questions: ["Which generated design system candidate should I keep?", "생성한 디자인 시스템 견본 중 무엇을 골라야 하나?"]
-domain: design-system-generation
+domain: design-engineering
 lifecycle: experimental
 provenance_kind: local
 reviewed_on: 2026-12-25
@@ -38,7 +38,7 @@ Record the chosen file, one sentence per rejected candidate, and the defects in 
 
 ## Opinionated Guidance
 
-The rejection rules and the comparison order are this domain's proposals. A recorded product decision overrides them.
+The rejection rules and the comparison order are this collection's proposals. A recorded product decision overrides them.
 
 ## Platform-Specific Guidance
 
@@ -54,11 +54,11 @@ Record each check from this page as pass, fail, unverified, or not applicable, a
 
 ## Source, License, And Attribution
 
-Locally authored for StyleGallery as a synthesis; the method is a proposal and no external text is copied. Documentation is licensed under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt).
+Locally authored for StyleGallery as a synthesis; the method is a proposal and no external text is copied. Documentation is licensed under [CC BY 4.0](../../docs/LICENSE-CC-BY-4.0.txt).
 
 ## Domain Contract
 
-See [StyleGallery Domains](../DOMAINS.md) for lifecycle, provenance, page membership, and staleness rules.
+See [StyleGallery Domains](../../DOMAINS.md) for lifecycle, provenance, page membership, and staleness rules.
 
 ## IA Navigation
 

@@ -4,7 +4,7 @@ title: Specimen Sheet Prompt
 description: Prompt an image generator for one specimen sheet that shows color, type, controls, cards, and icons in a single tone.
 aliases: ["specimen sheet prompt", "design system image prompt", "견본 이미지 프롬프트", "디자인 시스템 견본 프롬프트"]
 questions: ["What prompt produces a usable design system specimen sheet?", "디자인 시스템 견본 이미지를 뽑는 프롬프트는 어떻게 쓰나?"]
-domain: design-system-generation
+domain: design-engineering
 lifecycle: experimental
 provenance_kind: local
 reviewed_on: 2026-12-25
@@ -31,12 +31,13 @@ Show these blocks on one sheet, evenly spaced, all in the same visual style:
 1. Seven large flat color swatches labelled background, surface, text, muted, accent, border, error.
 2. A type ramp of at most six sizes: display, title, heading, body, label, caption.
 3. A primary button, a secondary button, and a disabled button.
-4. A text input in default, focused, and error states.
+4. A text input in default, focused, and error states. Draw input and secondary button outlines clearly darker than card lines.
 5. One card with a heading, body text, and an action.
 6. Six interface icons in one line style.
 7. A small strip showing the spacing steps and the corner radius steps.
 8. A small composed fragment of the screen "<first screen from the brief>".
 
+Landscape 16:9. Block names may stay in English.
 Flat color fills, no perspective, no device frame, no photographs, no decorative background.
 Interface text in <language>.
 ```
@@ -65,11 +66,11 @@ Record each check from this page as pass, fail, unverified, or not applicable, a
 
 ## Source, License, And Attribution
 
-Locally authored for StyleGallery as a synthesis; the method is a proposal and no external text is copied. Documentation is licensed under [CC BY 4.0](../docs/LICENSE-CC-BY-4.0.txt).
+Locally authored for StyleGallery as a synthesis; the method is a proposal and no external text is copied. Documentation is licensed under [CC BY 4.0](../../docs/LICENSE-CC-BY-4.0.txt).
 
 ## Domain Contract
 
-See [StyleGallery Domains](../DOMAINS.md) for lifecycle, provenance, page membership, and staleness rules.
+See [StyleGallery Domains](../../DOMAINS.md) for lifecycle, provenance, page membership, and staleness rules.
 
 ## IA Navigation
 
