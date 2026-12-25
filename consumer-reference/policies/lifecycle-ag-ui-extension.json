@@ -95,7 +95,7 @@
         "scripts/validate-lifecycle-disposition.mjs"
       ],
       "scanned_file_count": 698,
-      "scanned_paths_content_id": "sha256:af8df9f6393076117bfb1c0c79f0da3d3524933ead630397863526fcf2b0d45a"
+      "scanned_paths_content_id": "sha256:f0ccbf413a7a83a76e3a4a1e5e84699a436eb1c79c1c394a3da33fa5c6cb62f9"
     },
     "implementation": {
       "path": "scripts/agent-native/v2/extensions/agui-projection.mjs",
@@ -185,8 +185,8 @@
           "start": 1,
           "end": 350
         },
-        "file_sha256": "e562102a5baf55fe3067ef45189aff3ce757a67d20830e06baf048f7a90c99b4",
-        "content_id": "sha256:e562102a5baf55fe3067ef45189aff3ce757a67d20830e06baf048f7a90c99b4",
+        "file_sha256": "bfd291549547ccf014ba15fa6157f8e76efd05ee1fd36aee775f70f4fe5e9ffa",
+        "content_id": "sha256:bfd291549547ccf014ba15fa6157f8e76efd05ee1fd36aee775f70f4fe5e9ffa",
         "reference_lines": [
           138,
           154,
@@ -203,13 +203,13 @@
         "role": "repository_reference",
         "lines": {
           "start": 1,
-          "end": 411
+          "end": 417
         },
-        "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
-        "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
+        "file_sha256": "27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
+        "content_id": "sha256:27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
         "reference_lines": [
-          260,
-          276
+          266,
+          282
         ],
         "reference_kinds": [
           "forwarder_path",
@@ -479,10 +479,10 @@
       "role": "installed_package_exposure",
       "lines": {
         "start": 1,
-        "end": 411
+        "end": 417
       },
-      "file_sha256": "1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa",
-      "content_id": "sha256:1a7c2ad6c48bf53bac5b26d800df3835322da5b4c3424dab862c56dc7d00d4aa"
+      "file_sha256": "27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac",
+      "content_id": "sha256:27260529b6765242e592636629e1e0ca9cf3bf2140e94eaf9dfdaf1a4183c0ac"
     },
     "forwarding": {
       "path": "scripts/agent-native/agui-projection.mjs",
