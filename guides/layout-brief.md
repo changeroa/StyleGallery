@@ -63,6 +63,7 @@ Content-to-layout match:
 
 Harmony evaluation:
 
+- Was information hierarchy settled before visual hierarchy? See [Design Decision Sequence](../design-engineering/design-decision-sequence.md).
 - Does the section order match the visitor's decision path?
 - Does the visual weight match content priority before decoration is considered?
 - Do repeated regions share a rhythm without hiding unique content jobs?
