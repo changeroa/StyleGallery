@@ -147,8 +147,8 @@
           "start": 1,
           "end": 440
         },
-        "file_sha256": "865dab1aacb7ef389c8ca15fcf6e216f138963bf843a5b9bb8e60e63f7608a33",
-        "content_id": "sha256:865dab1aacb7ef389c8ca15fcf6e216f138963bf843a5b9bb8e60e63f7608a33",
+        "file_sha256": "0b3412bc896fc708c56938bb2a40879732a43a32947276878cdb9869878e1758",
+        "content_id": "sha256:0b3412bc896fc708c56938bb2a40879732a43a32947276878cdb9869878e1758",
         "reference_lines": [
           274,
           291
@@ -434,8 +434,8 @@
         "start": 1,
         "end": 440
       },
-      "file_sha256": "865dab1aacb7ef389c8ca15fcf6e216f138963bf843a5b9bb8e60e63f7608a33",
-      "content_id": "sha256:865dab1aacb7ef389c8ca15fcf6e216f138963bf843a5b9bb8e60e63f7608a33"
+      "file_sha256": "0b3412bc896fc708c56938bb2a40879732a43a32947276878cdb9869878e1758",
+      "content_id": "sha256:0b3412bc896fc708c56938bb2a40879732a43a32947276878cdb9869878e1758"
     },
     "forwarding": {
       "path": "scripts/agent-native/a2a-projection.mjs",
