@@ -4,7 +4,7 @@ The Visual Design domain owns art direction for finished product pages: type pai
 
 ## Scope Boundary
 
-In scope: art-direction briefs, named directions with concrete starting values, visual technique recipes with copy-ready code, and the policy for unofficial brand studies.
+In scope: art-direction briefs, visual grouping and composition, data and evidence display, named directions with concrete starting values, visual technique recipes with copy-ready code, and the policy for unofficial brand studies.
 
 Out of scope: layout mechanics and scroll ownership (Layout), timing, interruption, and motion review (Motion), component state contracts (Design Engineering), shared token schemas (consumer reference), and any decorative value inside reusable Layout pattern CSS.
 
@@ -13,6 +13,9 @@ Out of scope: layout mechanics and scroll ownership (Layout), timing, interrupti
 | Task | Route |
 | --- | --- |
 | Decide what a page should feel like before building it. | [Expression Direction Brief](direction-brief.md) |
+| Decide what looks like one group, what comes forward, and why. | [Gestalt Visual Perception](visual-perception.md) |
+| Turn a decided priority into size, position, space, and grid. | [Composition](composition.md) |
+| Choose a table, chart, or sentence and show a figure honestly. | [Data And Evidence Display](evidence-patterns/data-display.md) |
 | Start from a complete dark editorial system. | [Nocturne Editorial Direction](directions/nocturne-editorial.md) |
 | Start from a complete light, warm, print-like system. | [Warm Print Direction](directions/warm-print.md) |
 | Add glowing, drifting color behind content. | [Gradient Atmosphere](techniques/gradient-atmosphere.md) |

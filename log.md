@@ -2,6 +2,16 @@
 
 ## 2026-12-26
 
+Understood as: write the four missing pages for visual perception, composition, data and evidence display, and trust and consent in the four-branch folders, keeping book claims apart from our own judgment.
+
+- `visual-design/visual-perception.md`, `visual-design/composition.md`, `visual-design/evidence-patterns/data-display.md`, and `product-design/trust-and-consent.md`.
+- Registered as Visual Design and Product Design pages. No domain was added, no legal content was written, and no Layout pattern or CSS changed.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
+
+## 2026-12-26
+
 Understood as: add one Design Engineering page that orders design decisions from user intent and information hierarchy to visual hierarchy and production, linking existing owners instead of repeating them.
 
 - `design-engineering/design-decision-sequence.md`, linked from the Layout Brief Template and the Homepage recipe.

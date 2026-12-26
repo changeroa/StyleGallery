@@ -226,6 +226,7 @@
     "product-design/evidence-patterns/tabs-and-segmented-controls.md",
     "product-design/index.md",
     "product-design/motion/decision-tree.md",
+    "product-design/trust-and-consent.md",
     "quality/audit/README.md",
     "quality/audit/ideal-state.md",
     "quality/audit/ledger.schema.json",
@@ -330,6 +331,7 @@
     "showcase/README.md",
     "skills/stylegallery-search/SKILL.md",
     "visual-design/brand-studies.md",
+    "visual-design/composition.md",
     "visual-design/direction-brief.md",
     "visual-design/directions/developer-tool.md",
     "visual-design/directions/fintech-clarity.md",
@@ -337,6 +339,7 @@
     "visual-design/directions/korean-service.md",
     "visual-design/directions/nocturne-editorial.md",
     "visual-design/directions/warm-print.md",
+    "visual-design/evidence-patterns/data-display.md",
     "visual-design/evidence-patterns/data-tables.md",
     "visual-design/index.md",
     "visual-design/measured-benchmarks.md",
@@ -348,7 +351,8 @@
     "visual-design/techniques/grain-and-texture.md",
     "visual-design/techniques/image-weight.md",
     "visual-design/techniques/surface-detail.md",
-    "visual-design/techniques/webgl-hero.md"
+    "visual-design/techniques/webgl-hero.md",
+    "visual-design/visual-perception.md"
   ],
   "bin": {
     "sg-material": "scripts/legacy-sg-material.mjs",
