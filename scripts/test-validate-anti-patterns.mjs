@@ -11,7 +11,7 @@ import { validateAntiPatterns } from "./validate-anti-patterns.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const validator = path.join(root, "scripts", "validate-anti-patterns.mjs");
-const committed = JSON.parse(fs.readFileSync(path.join(root, "expression", "anti-patterns.json"), "utf8"));
+const committed = JSON.parse(fs.readFileSync(path.join(root, "design-verification", "anti-patterns.json"), "utf8"));
 const clone = () => structuredClone(committed);
 const entry = (catalog, id) => {
   const found = catalog.entries.find((candidate) => candidate.id === id);
@@ -52,8 +52,8 @@ const cases = [
   { name: "review entry gating as error", mutate: (c) => { entry(c, "slop.generic-copy").severity = "error"; }, expected: "review_severity_invalid" },
   { name: "review entry without question", mutate: (c) => { delete entry(c, "slop.generic-copy").review_question; }, expected: "review_question_missing" },
   { name: "review entry with machine rule", mutate: (c) => { entry(c, "slop.generic-copy").detection = structuredClone(entry(c, "slop.emoji-icons").detection); }, expected: "review_rule_present" },
-  { name: "missing cited source", mutate: (c) => { entry(c, "slop.emoji-icons").sources.push("expression/does-not-exist.md"); }, expected: "entry_source_missing" },
-  { name: "no benchmark citation", mutate: (c) => { entry(c, "slop.gradient-text-everywhere").sources = ["expression/techniques/display-type-calibration.md"]; }, expected: "entry_benchmark_uncited" },
+  { name: "missing cited source", mutate: (c) => { entry(c, "slop.emoji-icons").sources.push("design-verification/does-not-exist.md"); }, expected: "entry_source_missing" },
+  { name: "no benchmark citation", mutate: (c) => { entry(c, "slop.gradient-text-everywhere").sources = ["visual-design/techniques/display-type-calibration.md"]; }, expected: "entry_benchmark_uncited" },
   { name: "required entry removed", mutate: (c) => { c.entries = c.entries.filter(({ id }) => id !== "slop.dishonest-cta"); }, expected: "required_entry_missing" },
   { name: "entry absent from companion page", mutate: (c) => c.entries.push({ ...structuredClone(entry(c, "slop.generic-copy")), id: "slop.unlisted-entry" }), expected: "companion_id_missing" },
   { name: "empty entries", mutate: (c) => { c.entries = []; }, expected: "entries_missing" },
@@ -80,7 +80,7 @@ for (const { name, mutate, expected } of cases) {
 }
 
 // Companion drift: a page listing an id the catalog does not define fails.
-const drift = validateAntiPatterns({ catalog: clone(), companion: `${fs.readFileSync(path.join(root, "expression", "anti-patterns.md"), "utf8")}\n\`slop.ghost-entry\`\n` });
+const drift = validateAntiPatterns({ catalog: clone(), companion: `${fs.readFileSync(path.join(root, "design-verification", "anti-patterns.md"), "utf8")}\n\`slop.ghost-entry\`\n` });
 assert.ok(drift.failures.some(({ code }) => code === "companion_id_unknown"), "companion page with an unknown id must fail");
 results.push({ name: "companion lists unknown id", ok: drift.ok, codes: drift.failures.map(({ code }) => code) });
 

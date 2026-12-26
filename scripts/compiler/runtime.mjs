@@ -40,7 +40,7 @@ export function compilerDiscovery(config = {}) {
   return {
     ...upstream, installation,
     operations: compilerToolDefinitions(),
-    contracts: ["design-engineering/component-contract.md", "motion/observed-choreography.md"],
+    contracts: ["design-engineering/component-contract.md", "design-engineering/motion/observed-choreography.md"],
     ...handoff,
   };
 }

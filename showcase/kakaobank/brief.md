@@ -22,8 +22,8 @@ Reference: the captured kakaobank.com home. Mood: calm, grey-on-white cards afte
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for painted panels.
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for scroll-derived parallax.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for painted panels.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for scroll-derived parallax.
 
 ## Layout Floor
 

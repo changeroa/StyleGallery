@@ -73,7 +73,7 @@ Stable keys do not prove stable identity if the server recycles identifiers acro
 - Filter it out without deleting it; apply the declared retained-detail policy.
 - Delete the final item; verify empty detail and focus recovery in the UI.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

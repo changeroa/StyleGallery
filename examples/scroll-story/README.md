@@ -6,7 +6,7 @@ description: Runnable product stories with continuous scroll progress, bounded m
 
 # Scroll Story Lab
 
-Build a product story where scrolling enlarges a phone and changes its screen, or rotates a product through illustrated frames. Begin at [Motion's scroll-driven story](../../motion/interaction-recipes.md#scroll-driven-story), inspect this lab, then substitute your own content and assets.
+Build a product story where scrolling enlarges a phone and changes its screen, or rotates a product through illustrated frames. Begin at [Motion's scroll-driven story](../../design-engineering/motion/interaction-recipes.md#scroll-driven-story), inspect this lab, then substitute your own content and assets.
 
 ## Run And Explore
 

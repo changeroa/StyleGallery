@@ -95,7 +95,7 @@ Client request IDs are not server idempotency keys or optimistic concurrency rev
 - Fail then retry; inputs survive and the new operation has its own identity.
 - Deliver the old completion during a new save; it must not clear the new request.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

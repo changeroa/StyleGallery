@@ -23,7 +23,7 @@
       blur: [{ opacity: 0, filter: "blur(12px)", transform: "translateY(12px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }],
       clip: [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }],
     }[kind] ?? [{ opacity: 0 }, { opacity: 1 }];
-    // Measured reveals on live homepages run 400-600ms (expression/measured-benchmarks.md).
+    // Measured reveals on live homepages run 400-600ms (visual-design/measured-benchmarks.md).
     element.animate(frames, { delay, duration: 600, easing: ease, fill: "backwards" });
   }
 

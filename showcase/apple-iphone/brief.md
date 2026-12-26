@@ -21,7 +21,7 @@ Reference: the captured apple.com/iphone page (2026-09-21, 1440x900, 15,735px). 
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for the fold angle.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for the fold angle.
 - Filled blue pill plus text link with chevron as the paired CTA.
 - Shadowed white cards on a grey rail with round plus buttons.
 

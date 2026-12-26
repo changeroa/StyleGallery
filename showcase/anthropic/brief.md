@@ -21,7 +21,7 @@ Reference: the captured anthropic.com home (2026-09-21, 1440x900, 3,539px). Mood
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for the painted sky.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for the painted sky.
 - Split button with a divider and chevron cell in the header.
 
 ## Layout Floor

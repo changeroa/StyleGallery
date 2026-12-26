@@ -52,7 +52,7 @@ These acceptance sequences are proposed integration checks, not captured product
 
 ## Verification Contract
 
-Adapt every acceptance row to the consumer and record actual results with the [verification matrix](../verification.md). Include the ordinary successful task and at least one interrupted task. The initial handoff is `consumer_reference: not_applicable` because this fictional recipe selects no consumer profile or conformance record.
+Adapt every acceptance row to the consumer and record actual results with the [verification matrix](../../../design-verification/state-management/verification.md). Include the ordinary successful task and at least one interrupted task. The initial handoff is `consumer_reference: not_applicable` because this fictional recipe selects no consumer profile or conformance record.
 
 ## Source, License, And Attribution
 
@@ -61,4 +61,4 @@ Locally authored synthesis and examples. No upstream implementation is copied. T
 ## IA Navigation
 
 Parent: [State Management](index.md).
-Next: [Continue the state management route](../verification.md).
+Next: [Continue the state management route](../../../design-verification/state-management/verification.md).

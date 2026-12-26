@@ -94,8 +94,8 @@ test("generated registry is canonical, exact, source-bound, complete, and v1-iso
   assert.deepEqual(generated.materials.map(({ stable_ref }) => stable_ref), [...generated.materials.map(({ stable_ref }) => stable_ref)].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b))));
   for (const record of generated.materials) assertIndependentEntry(repositoryRoot, record);
   const required = [
-    "layout/index.md", "motion/index.md", "motion/practice-reference.md", "motion/review-workflow.md", "motion/vocabulary.md",
-    "design-engineering/index.md", "design-engineering/consumer-migration-readiness.md", "design-engineering/interface-craft.md",
+    "layout/index.md", "design-engineering/motion/index.md", "design-engineering/motion/practice-reference.md", "design-verification/motion/review-workflow.md", "design-engineering/motion/vocabulary.md",
+    "design-engineering/index.md", "design-verification/consumer-migration-readiness.md", "design-engineering/interface-craft.md",
     "platform-guides/index.md", "platform-guides/apple-interaction.md", "patterns/index.md", "patterns/centering/center.md",
   ];
   assert.equal(required.every((entry) => generated.materials.some(({ repository_path }) => repository_path === entry)), true);
@@ -167,7 +167,7 @@ test("atomic writer cleans partial temp files and rejects post-write source and 
   const sourceRaceFs = new Proxy(fs, { get(target, property) {
     if (property === "renameSync") return (from, to) => {
       fs.renameSync(from, to);
-      if (!sourceMutated) { fs.appendFileSync(path.join(sourceRoot, "motion/index.md"), "drift\n"); sourceMutated = true; }
+      if (!sourceMutated) { fs.appendFileSync(path.join(sourceRoot, "design-engineering/motion/index.md"), "drift\n"); sourceMutated = true; }
     };
     return target[property];
   } });
@@ -178,7 +178,7 @@ test("atomic writer cleans partial temp files and rejects post-write source and 
   const indexRaceFs = new Proxy(fs, { get(target, property) {
     if (property === "renameSync") return (from, to) => {
       fs.renameSync(from, to);
-      if (!indexMutated) { git(indexRoot, ["rm", "--cached", "--quiet", "motion/index.md"]); indexMutated = true; }
+      if (!indexMutated) { git(indexRoot, ["rm", "--cached", "--quiet", "design-engineering/motion/index.md"]); indexMutated = true; }
     };
     return target[property];
   } });
@@ -229,12 +229,12 @@ test("manifest-bound reads reject paths and recheck source bytes", () => {
 test("one source mutation changes only its record and manifest identity", () => {
   const root = createCompleteRepository();
   const before = generateMaterialRegistry({ repositoryRoot: root });
-  fs.appendFileSync(path.join(root, "motion/index.md"), "\nmutation\n");
+  fs.appendFileSync(path.join(root, "design-engineering/motion/index.md"), "\nmutation\n");
   const after = generateMaterialRegistry({ repositoryRoot: root });
   const changed = before.materials.filter((record, index) => canonicalize(record) !== canonicalize(after.materials[index]));
-  assert.deepEqual(changed.map(({ repository_path }) => repository_path), ["motion/index.md"]);
+  assert.deepEqual(changed.map(({ repository_path }) => repository_path), ["design-engineering/motion/index.md"]);
   assert.notEqual(before.version_id, after.version_id);
-  assert.equal(after.materials.find(({ repository_path }) => repository_path === "motion/index.md").byte_length, before.materials.find(({ repository_path }) => repository_path === "motion/index.md").byte_length + 10);
+  assert.equal(after.materials.find(({ repository_path }) => repository_path === "design-engineering/motion/index.md").byte_length, before.materials.find(({ repository_path }) => repository_path === "design-engineering/motion/index.md").byte_length + 10);
   assert.equal(validate(root, before).failures[0].code, "material_source_hash_mismatch");
   assert.equal(validate(root, after).ok, true);
 });
@@ -291,7 +291,9 @@ test("excluded, untracked, symlink, and path escape vectors remain rejected befo
 
 test("moved reference table points at admitted documents and never at a live address", () => {
   const { materials } = loadMaterialRegistry({ repositoryRoot });
-  assert.deepEqual(loadMovedReferences(repositoryRoot), [], "no document has moved yet");
+  const moved = loadMovedReferences(repositoryRoot);
+  assert.equal(moved.length, 63);
+  assert.deepEqual(movedReferenceFailures(moved, materials), []);
 
   const entry = { old_path: "retired/old-sticky.md", old_id: "sg:retired/old-sticky", new_path: "patterns/viewport-shell/sticky-header.md" };
   assert.deepEqual(movedReferenceFailures([entry], materials), []);

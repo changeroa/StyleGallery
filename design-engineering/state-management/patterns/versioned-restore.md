@@ -83,7 +83,7 @@ Persistence does not guarantee availability, confidentiality, or synchronization
 - Edit before an asynchronous restore finishes; preserve the edit.
 - Simulate unavailable storage and quota failure; keep the screen usable.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

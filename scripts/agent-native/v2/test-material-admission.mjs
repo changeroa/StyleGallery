@@ -28,7 +28,7 @@ const v2Directory = path.join(repositoryRoot, "consumer-reference", "agent-nativ
 const temporaryRoots = new Set();
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const EXPECTED_PATH_COUNT = JSON.parse(fs.readFileSync(path.join(v2Directory, "schema", "admission-policy.schema.json"), "utf8")).properties.allowed_materials.minItems;
-const EXPECTED_PATHS_NEWLINE_SHA256 = "e90d1e545cb6b24cb816375b2fbe02f60990ba9c2725a43f73b03b134dd7a2f5";
+const EXPECTED_PATHS_NEWLINE_SHA256 = "43e165061de50f4f418eac431f5b71acaaeec504a094575a2983c0f39603cda8";
 
 function run(command, args, options = {}) {
   return spawnSync(command, args, { encoding: "utf8", maxBuffer: 8 * 1024 * 1024, timeout: 30_000, ...options });
@@ -85,7 +85,7 @@ function createRepository() {
   const files = {
     "AGENTS.md": "# Agents\n", "CATALOG.md": "# Catalog\n", "DOMAINS.md": "# Domains\n", "GOVERNANCE.md": "# Governance\n",
     "GUIDE.md": "# Guide\n", "README.md": "# Readme\n", "index.md": "# Index\n", "log.md": "# Log\n",
-    "layout/index.md": "# Layout\n", "motion/index.md": "# Motion\n", "design-engineering/index.md": "# Design Engineering\n",
+    "layout/index.md": "# Layout\n", "design-engineering/motion/index.md": "# Motion\n", "design-engineering/index.md": "# Design Engineering\n",
     "platform-guides/index.md": "# Platform Guides\n",
     "patterns/index.md": "<!-- generated -->\n# Patterns\n", "patterns/centering/center.md": "# Pattern\n",
     "recipes/article-page.md": "# Article\n", "recipes/dashboard.md": "# Dashboard\n", "recipes/list-detail.md": "# List detail\n",
@@ -160,13 +160,13 @@ test("manifest is closed, policy-bound, and bytewise ordered", () => {
 test("StableRef derives from normalized path and VersionID changes only with exact source bytes", () => {
   const first = materialStableRefForPath("layout/index.md");
   assert.equal(first, materialStableRefForPath("layout/index.md"));
-  assert.notEqual(first, materialStableRefForPath("motion/index.md"));
+  assert.notEqual(first, materialStableRefForPath("design-engineering/motion/index.md"));
   const hashA = sha256(Buffer.from("a"));
   const hashB = sha256(Buffer.from("b"));
   assert.equal(materialVersionIdForSource(first, hashA), `${first}@sha256:${hashA}`);
   assert.notEqual(materialVersionIdForSource(first, hashA), materialVersionIdForSource(first, hashB));
   const root = createRepository();
-  const record = sourceRecord(root, "layout/index.md", { stable_ref: materialStableRefForPath("motion/index.md") });
+  const record = sourceRecord(root, "layout/index.md", { stable_ref: materialStableRefForPath("design-engineering/motion/index.md") });
   record.version_id = materialVersionIdForSource(record.stable_ref, record.source_sha256);
   assert.deepEqual(codes(validate(root, [record])), ["material_stable_ref_path_mismatch"]);
 });

@@ -200,8 +200,8 @@ test("source and manifest changes invalidate keys; stale source fails before con
     assert.equal(sourceChanged.ok, true);
     assert.notEqual(sourceChanged.result.cache_key, before.result.cache_key);
     const priorHead = sourceChanged.result.heads.manifest_version_id;
-    fs.appendFileSync(path.join(root, "motion/index.md"), "\nunrelatedheadtoken\n");
-    rebind(root, ["motion/index.md"]);
+    fs.appendFileSync(path.join(root, "design-engineering/motion/index.md"), "\nunrelatedheadtoken\n");
+    rebind(root, ["design-engineering/motion/index.md"]);
     const headChanged = local.invoke("material-context", { query: "layout", budget_tokens: 8192 });
     assert.equal(headChanged.ok, true);
     assert.notEqual(headChanged.result.heads.manifest_version_id, priorHead);

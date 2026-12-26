@@ -4,7 +4,7 @@ okf_version: "0.1"
 
 # StyleGallery
 
-StyleGallery is an OKF-style knowledge bundle organized into governed interface-knowledge domains. Existing Layout paths remain canonical while Motion, Design Engineering, Platform Guides, Design Terminology, Expression, and UI Verification own separate product and reference boundaries. Finished expressive pages live in the Showcase work area.
+StyleGallery is an OKF-style knowledge bundle organized into governed interface-knowledge domains. Existing Layout paths remain canonical while Product Design, Visual Design, Design Engineering, Platform Guides, Design Terminology, and Design Verification own separate product and reference boundaries. Finished expressive pages live in the Showcase work area.
 
 Primary role: OKF bundle map.
 
@@ -12,16 +12,16 @@ Primary role: OKF bundle map.
 
 - [StyleGallery domain manifest](DOMAINS.md) - Domain ownership, scope, lifecycle, page membership, and provenance policy.
 - [Layout](layout/index.md) - Existing spatial patterns, recipes, planning guides, and layout quality routes.
-- [Motion](motion/index.md) - Motion terminology, review workflow, and evidence-bounded practice reference.
+- [Product Design](product-design/index.md) - Information hierarchy, content, navigation, and flow and interaction decisions.
 - [Design Engineering](design-engineering/index.md) - Product-layer interface-craft decisions and verification questions.
 - [Platform Guides](platform-guides/index.md) - Bounded comparative references for named platforms.
 - [Design Terminology](design-terminology/index.md) - Source-kind and concept-family classification, typed term relations, and cross-system conflict cases for named vocabulary sources.
-- [Expression](expression/index.md) - Art-direction briefs, named directions with starting values, visual technique recipes, and brand-study policy.
-- [UI Verification](ui-verification/index.md) - UI 검증: verdict and evidence rules for state guidance, client runtime review, flow tests, browser evidence, transition stability, exploratory QA, and usability review.
+- [Visual Design](visual-design/index.md) - Art-direction briefs, named directions with starting values, visual technique recipes, and brand-study policy.
+- [Design Verification](design-verification/index.md) - UI 검증: verdict and evidence rules for state guidance, client runtime review, flow tests, browser evidence, transition stability, exploratory QA, and usability review.
 - [Showcase](showcase/README.md) - Free-form expressive works checked by outcome instead of Layout authoring rules.
 - [Consumer reference](consumer-reference/index.md) - Shared non-domain receiver contract for declared repository-local JSON records or reasoned non-applicability.
 - [Agent-Native StyleGallery](consumer-reference/agent-native/README.md) - Machine-facing identity, retrieval, operation, CLI, read-only MCP, task projection, and governed-learning contracts.
-- [Consumer migration readiness](design-engineering/consumer-migration-readiness.md) - Experimental Design Engineering method for consumer-owned conformance, runtime proof, and source-bound page evidence.
+- [Consumer migration readiness](design-verification/consumer-migration-readiness.md) - Experimental Design Engineering method for consumer-owned conformance, runtime proof, and source-bound page evidence.
 - [Repository guide](README.md) - StyleGallery purpose, quick start, entry points by purpose, and the numbered documentation reading order.
 - [Korean repository guide](README.ko.md) - Korean version of the repository guide with the same structure.
 - [Contributing](CONTRIBUTING.md) - Link, CSS, class-naming, and token policies, the pattern contract, the verification matrix, and local checks.
@@ -46,7 +46,7 @@ Primary role: OKF bundle map.
 
 ## Applied Workflows
 
-- [Motion Decision Tree](motion/decision-tree.md) - Choose a behavior from the user task.
+- [Motion Decision Tree](product-design/motion/decision-tree.md) - Choose a behavior from the user task.
 - [Design Engineering Decision Tree](design-engineering/decision-tree.md) - Route the uncertain product decision.
 - [Platform Adaptation Workflow](platform-guides/adaptation-workflow.md) - Record native facts, target decisions, and fallbacks.
 - [Design Term Comparison Workflow](design-terminology/comparison-workflow.md) - Resolve a source-specific question and produce a scoped handoff.

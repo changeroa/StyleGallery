@@ -51,7 +51,7 @@ Keep typing responsive; a request for an older query cannot replace a newer resu
 | Resize with detail selected | Preserve selection and query; keep focus on a logical available target |
 | Remove the selected item remotely | Explain its unavailability or choose the documented next target |
 
-Evidence still needed: out-of-order response trace, selection identity, tight/wide rendered states, and input coverage. Motion is optional; use [Reorder and Filter](../motion/interaction-recipes.md#reorder-and-filter) only when it communicates stable identity.
+Evidence still needed: out-of-order response trace, selection identity, tight/wide rendered states, and input coverage. Motion is optional; use [Reorder and Filter](motion/interaction-recipes.md#reorder-and-filter) only when it communicates stable identity.
 
 ## Destructive Action In A List
 
@@ -66,7 +66,7 @@ Name the affected item and scope. During pending deletion, prevent unintended du
 | Succeed while filters change | Remove by stable identity, not old row position |
 | Remove the final item | Present an empty state and a logical focus destination |
 
-Evidence still needed: actual operation result, focus trace, dialog semantics, and recovery behavior. Use [Modal Transition](../motion/interaction-recipes.md#modal-transition) only for optional presentation.
+Evidence still needed: actual operation result, focus trace, dialog semantics, and recovery behavior. Use [Modal Transition](motion/interaction-recipes.md#modal-transition) only for optional presentation.
 
 ## Implementation Handoff
 
@@ -93,7 +93,7 @@ Start with an observation sheet for a product homepage: section job, reading ord
 | Runtime budget | Download bytes, decoded-memory estimate, cache and concurrency limits | Slow requests, repeated reversal, idle work |
 | Static equivalent | Every essential message in semantic HTML, explicit reading mode | No script, reduced motion, keyboard access |
 
-Use the [Motion scene contract](../motion/interaction-recipes.md#scene-composition-contract) and compare the [Flow and headphones examples](../examples/scroll-story/README.md). Their shared controller demonstrates content substitution; both are related local examples and establish no independent adopter evidence. Their different typography, colors, and assets remain product choices.
+Use the [Motion scene contract](motion/interaction-recipes.md#scene-composition-contract) and compare the [Flow and headphones examples](../examples/scroll-story/README.md). Their shared controller demonstrates content substitution; both are related local examples and establish no independent adopter evidence. Their different typography, colors, and assets remain product choices.
 
 Complete one representative scene before producing an entire video or image sequence. Review its composition and transition framing, then export at the target dimensions. A polished poster does not validate the intervening frames. This section is locally authored practice guidance, not adapted external visual expression.
 
@@ -117,7 +117,7 @@ Confirmation is not always safer than undo. Optimistic updates are not always ap
 
 ## Verification Contract
 
-Execute all adapted acceptance rows plus long text, empty content, relevant constraints and preferences, and every claimed input method. For a migration use the larger [Migration Readiness](consumer-migration-readiness.md) contract. Review these examples when an observed failure lacks an owner or recovery action.
+Execute all adapted acceptance rows plus long text, empty content, relevant constraints and preferences, and every claimed input method. For a migration use the larger [Migration Readiness](../design-verification/consumer-migration-readiness.md) contract. Review these examples when an observed failure lacks an owner or recovery action.
 
 ## Source, License, And Attribution
 

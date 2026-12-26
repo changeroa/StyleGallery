@@ -21,7 +21,7 @@ Reference: the captured banksalad.com home. Mood: friendly and clean, mint and w
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for the app band.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for the app band.
 - Shared kit marquee and ambient pausing.
 
 ## Layout Floor

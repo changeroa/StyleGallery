@@ -54,7 +54,7 @@ export function measureSlop({ profile = "landing" } = {}) {
   const elements = [...document.querySelectorAll("html, body, body *")].filter(visible);
   const media = [], text = [], headings = [], gradients = [], anchors = [], soft = [], emoji = [], triplets = [];
   const weights = new Map(), textSizes = [], durations = [];
-  // Taste-skill adaptations (method rewritten; see expression/anti-patterns.md): small tracked
+  // Taste-skill adaptations (method rewritten; see design-verification/anti-patterns.md): small tracked
   // capitals, pill kickers, gradient-clipped text, heading boxes, and sections without titles.
   const frameSources = [], smallCaps = [], pills = [], gradientText = [], headingBoxes = [], untitled = [];
   let masked = 0, hairlines = 0, transitioning = 0;

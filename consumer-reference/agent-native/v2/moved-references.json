@@ -1,4 +1,320 @@
 {
   "schema_version": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "old_path": "design-engineering/consumer-migration-readiness.md",
+      "old_id": "sg:design-engineering/consumer-migration-readiness",
+      "new_path": "design-verification/consumer-migration-readiness.md"
+    },
+    {
+      "old_path": "design-engineering/design-decision-sequence.md",
+      "old_id": "sg:design-engineering/design-decision-sequence",
+      "new_path": "product-design/design-decision-sequence.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/autocomplete.md",
+      "old_id": "sg:design-engineering/autocomplete",
+      "new_path": "product-design/evidence-patterns/autocomplete.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/bottom-navigation.md",
+      "old_id": "sg:design-engineering/bottom-navigation",
+      "new_path": "product-design/evidence-patterns/bottom-navigation.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/breadcrumbs.md",
+      "old_id": "sg:design-engineering/breadcrumbs",
+      "new_path": "product-design/evidence-patterns/breadcrumbs.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/dark-mode-contrast.md",
+      "old_id": "sg:design-engineering/dark-mode-contrast",
+      "new_path": "design-verification/evidence-patterns/dark-mode-contrast.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/data-tables.md",
+      "old_id": "sg:design-engineering/data-tables",
+      "new_path": "visual-design/evidence-patterns/data-tables.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/empty-states.md",
+      "old_id": "sg:design-engineering/empty-states",
+      "new_path": "product-design/evidence-patterns/empty-states.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/error-recovery.md",
+      "old_id": "sg:design-engineering/error-recovery",
+      "new_path": "product-design/evidence-patterns/error-recovery.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/faceted-filters.md",
+      "old_id": "sg:design-engineering/faceted-filters",
+      "new_path": "product-design/evidence-patterns/faceted-filters.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/form-labels.md",
+      "old_id": "sg:design-engineering/form-labels",
+      "new_path": "product-design/evidence-patterns/form-labels.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/index.md",
+      "old_id": "sg:design-engineering/evidence-patterns",
+      "new_path": "product-design/evidence-patterns/index.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/inline-validation.md",
+      "old_id": "sg:design-engineering/inline-validation",
+      "new_path": "product-design/evidence-patterns/inline-validation.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/input-masks.md",
+      "old_id": "sg:design-engineering/input-masks",
+      "new_path": "product-design/evidence-patterns/input-masks.md"
+    },
+    {
+      "old_path": "design-engineering/evidence-patterns/tabs-and-segmented-controls.md",
+      "old_id": "sg:design-engineering/tabs-and-segmented-controls",
+      "new_path": "product-design/evidence-patterns/tabs-and-segmented-controls.md"
+    },
+    {
+      "old_path": "design-engineering/state-management/verification.md",
+      "old_id": "sg:design-engineering/verification",
+      "new_path": "design-verification/state-management/verification.md"
+    },
+    {
+      "old_path": "expression/anti-patterns.md",
+      "old_id": "sg:expression/anti-patterns",
+      "new_path": "design-verification/anti-patterns.md"
+    },
+    {
+      "old_path": "expression/brand-studies.md",
+      "old_id": "sg:expression/brand-studies",
+      "new_path": "visual-design/brand-studies.md"
+    },
+    {
+      "old_path": "expression/direction-brief.md",
+      "old_id": "sg:expression/direction-brief",
+      "new_path": "visual-design/direction-brief.md"
+    },
+    {
+      "old_path": "expression/directions/developer-tool.md",
+      "old_id": "expression/directions/developer-tool.md",
+      "new_path": "visual-design/directions/developer-tool.md"
+    },
+    {
+      "old_path": "expression/directions/fintech-clarity.md",
+      "old_id": "expression/directions/fintech-clarity.md",
+      "new_path": "visual-design/directions/fintech-clarity.md"
+    },
+    {
+      "old_path": "expression/directions/hardware-catalogue.md",
+      "old_id": "expression/directions/hardware-catalogue.md",
+      "new_path": "visual-design/directions/hardware-catalogue.md"
+    },
+    {
+      "old_path": "expression/directions/korean-service.md",
+      "old_id": "expression/directions/korean-service.md",
+      "new_path": "visual-design/directions/korean-service.md"
+    },
+    {
+      "old_path": "expression/directions/nocturne-editorial.md",
+      "old_id": "sg:expression/nocturne-editorial",
+      "new_path": "visual-design/directions/nocturne-editorial.md"
+    },
+    {
+      "old_path": "expression/directions/warm-print.md",
+      "old_id": "sg:expression/warm-print",
+      "new_path": "visual-design/directions/warm-print.md"
+    },
+    {
+      "old_path": "expression/index.md",
+      "old_id": "sg:expression/index",
+      "new_path": "visual-design/index.md"
+    },
+    {
+      "old_path": "expression/measured-benchmarks.md",
+      "old_id": "expression/measured-benchmarks.md",
+      "new_path": "visual-design/measured-benchmarks.md"
+    },
+    {
+      "old_path": "expression/study-atlas.md",
+      "old_id": "expression/study-atlas.md",
+      "new_path": "visual-design/study-atlas.md"
+    },
+    {
+      "old_path": "expression/techniques/canvas-3d.md",
+      "old_id": "expression/techniques/canvas-3d.md",
+      "new_path": "visual-design/techniques/canvas-3d.md"
+    },
+    {
+      "old_path": "expression/techniques/display-type-calibration.md",
+      "old_id": "expression/techniques/display-type-calibration.md",
+      "new_path": "visual-design/techniques/display-type-calibration.md"
+    },
+    {
+      "old_path": "expression/techniques/drawn-products.md",
+      "old_id": "expression/techniques/drawn-products.md",
+      "new_path": "visual-design/techniques/drawn-products.md"
+    },
+    {
+      "old_path": "expression/techniques/gradient-atmosphere.md",
+      "old_id": "sg:expression/gradient-atmosphere",
+      "new_path": "visual-design/techniques/gradient-atmosphere.md"
+    },
+    {
+      "old_path": "expression/techniques/grain-and-texture.md",
+      "old_id": "sg:expression/grain-and-texture",
+      "new_path": "visual-design/techniques/grain-and-texture.md"
+    },
+    {
+      "old_path": "expression/techniques/image-weight.md",
+      "old_id": "expression/techniques/image-weight.md",
+      "new_path": "visual-design/techniques/image-weight.md"
+    },
+    {
+      "old_path": "expression/techniques/live-product-demos.md",
+      "old_id": "expression/techniques/live-product-demos.md",
+      "new_path": "design-engineering/techniques/live-product-demos.md"
+    },
+    {
+      "old_path": "expression/techniques/surface-detail.md",
+      "old_id": "expression/techniques/surface-detail.md",
+      "new_path": "visual-design/techniques/surface-detail.md"
+    },
+    {
+      "old_path": "expression/techniques/webgl-hero.md",
+      "old_id": "sg:expression/webgl-hero",
+      "new_path": "visual-design/techniques/webgl-hero.md"
+    },
+    {
+      "old_path": "motion/accessible-motion.md",
+      "old_id": "sg:motion/accessible-motion",
+      "new_path": "design-engineering/motion/accessible-motion.md"
+    },
+    {
+      "old_path": "motion/decision-tree.md",
+      "old_id": "sg:motion/decision-tree",
+      "new_path": "product-design/motion/decision-tree.md"
+    },
+    {
+      "old_path": "motion/index.md",
+      "old_id": "sg:motion/index",
+      "new_path": "design-engineering/motion/index.md"
+    },
+    {
+      "old_path": "motion/interaction-recipes.md",
+      "old_id": "sg:motion/interaction-recipes",
+      "new_path": "design-engineering/motion/interaction-recipes.md"
+    },
+    {
+      "old_path": "motion/interruption-and-retargeting.md",
+      "old_id": "sg:motion/interruption-and-retargeting",
+      "new_path": "design-engineering/motion/interruption-and-retargeting.md"
+    },
+    {
+      "old_path": "motion/motion-brief.md",
+      "old_id": "sg:motion/motion-brief",
+      "new_path": "design-engineering/motion/motion-brief.md"
+    },
+    {
+      "old_path": "motion/observed-choreography.md",
+      "old_id": "sg:motion/observed-choreography",
+      "new_path": "design-engineering/motion/observed-choreography.md"
+    },
+    {
+      "old_path": "motion/practice-reference.md",
+      "old_id": "sg:motion/practice-reference",
+      "new_path": "design-engineering/motion/practice-reference.md"
+    },
+    {
+      "old_path": "motion/rendering-and-performance.md",
+      "old_id": "sg:motion/rendering-and-performance",
+      "new_path": "design-engineering/motion/rendering-and-performance.md"
+    },
+    {
+      "old_path": "motion/review-workflow.md",
+      "old_id": "sg:motion/review-workflow",
+      "new_path": "design-verification/motion/review-workflow.md"
+    },
+    {
+      "old_path": "motion/techniques/kinetic-type.md",
+      "old_id": "sg:motion/kinetic-type",
+      "new_path": "design-engineering/motion/techniques/kinetic-type.md"
+    },
+    {
+      "old_path": "motion/techniques/scroll-choreography.md",
+      "old_id": "sg:motion/scroll-choreography",
+      "new_path": "design-engineering/motion/techniques/scroll-choreography.md"
+    },
+    {
+      "old_path": "motion/usability-anti-patterns.md",
+      "old_id": "sg:motion/usability-anti-patterns",
+      "new_path": "design-verification/motion/usability-anti-patterns.md"
+    },
+    {
+      "old_path": "motion/vocabulary.md",
+      "old_id": "sg:motion/vocabulary",
+      "new_path": "design-engineering/motion/vocabulary.md"
+    },
+    {
+      "old_path": "ui-verification/behavior-flow-tests.md",
+      "old_id": "sg:ui-verification/behavior-flow-tests",
+      "new_path": "design-verification/behavior-flow-tests.md"
+    },
+    {
+      "old_path": "ui-verification/browser-evidence.md",
+      "old_id": "sg:ui-verification/browser-evidence",
+      "new_path": "design-verification/browser-evidence.md"
+    },
+    {
+      "old_path": "ui-verification/client-runtime-review.md",
+      "old_id": "sg:ui-verification/client-runtime-review",
+      "new_path": "design-verification/client-runtime-review.md"
+    },
+    {
+      "old_path": "ui-verification/exploratory-qa.md",
+      "old_id": "sg:ui-verification/exploratory-qa",
+      "new_path": "design-verification/exploratory-qa.md"
+    },
+    {
+      "old_path": "ui-verification/index.md",
+      "old_id": "sg:ui-verification/index",
+      "new_path": "design-verification/index.md"
+    },
+    {
+      "old_path": "ui-verification/sources.md",
+      "old_id": "sg:ui-verification/sources",
+      "new_path": "design-verification/sources.md"
+    },
+    {
+      "old_path": "ui-verification/state-design-cases.md",
+      "old_id": "sg:ui-verification/state-design-cases",
+      "new_path": "design-verification/state-design-cases.md"
+    },
+    {
+      "old_path": "ui-verification/state-design.md",
+      "old_id": "sg:ui-verification/state-design",
+      "new_path": "design-verification/state-design.md"
+    },
+    {
+      "old_path": "ui-verification/transition-stability-tests.md",
+      "old_id": "sg:ui-verification/transition-stability-tests",
+      "new_path": "design-verification/transition-stability-tests.md"
+    },
+    {
+      "old_path": "ui-verification/transition-stability.md",
+      "old_id": "sg:ui-verification/transition-stability",
+      "new_path": "design-verification/transition-stability.md"
+    },
+    {
+      "old_path": "ui-verification/usability-review.md",
+      "old_id": "sg:ui-verification/usability-review",
+      "new_path": "design-verification/usability-review.md"
+    },
+    {
+      "old_path": "ui-verification/usability-user-testing.md",
+      "old_id": "sg:ui-verification/usability-user-testing",
+      "new_path": "design-verification/usability-user-testing.md"
+    }
+  ]
 }

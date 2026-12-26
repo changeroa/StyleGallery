@@ -58,8 +58,8 @@
         "id": "q16",
         "query": "which layout pattern should I pick",
         "top3": [
-          "expression/techniques/webgl-hero.md",
-          "expression/direction-brief.md",
+          "visual-design/techniques/webgl-hero.md",
+          "visual-design/direction-brief.md",
           "CATALOG.md"
         ],
         "must_pass": false
@@ -79,7 +79,7 @@
         "query": "pin the top bar",
         "top3": [
           "guides/webpage-generation-workflow.md",
-          "motion/techniques/scroll-choreography.md",
+          "design-engineering/motion/techniques/scroll-choreography.md",
           "log.md"
         ],
         "must_pass": false
@@ -110,7 +110,7 @@
         "top3": [
           "CATALOG.md",
           "guides/layout-brief.md",
-          "motion/index.md"
+          "design-engineering/motion/index.md"
         ],
         "must_pass": false
       },
@@ -218,7 +218,7 @@
         "id": "h02",
         "query": "grid that adapts column count to available width",
         "top3": [
-          "motion/review-workflow.md",
+          "design-verification/motion/review-workflow.md",
           "quality/evidence/search-metadata-polyhierarchy.md",
           "patterns/grid-repetition/grid-wrapper.md"
         ],
@@ -323,7 +323,7 @@
         "query": "put something exactly in the middle of the screen",
         "top3": [
           "GUIDE.md",
-          "expression/index.md",
+          "visual-design/index.md",
           "patterns/split-sidebar/split-screen.md"
         ],
         "must_pass": false
@@ -334,7 +334,7 @@
         "top3": [
           "patterns/in-line-grouping/index.md",
           "patterns/in-line-grouping/wrap-row.md",
-          "motion/interaction-recipes.md"
+          "design-engineering/motion/interaction-recipes.md"
         ],
         "must_pass": false
       },
@@ -342,9 +342,9 @@
         "id": "m08",
         "query": "people who get dizzy from animation",
         "top3": [
-          "expression/techniques/gradient-atmosphere.md",
-          "motion/motion-brief.md",
-          "motion/interruption-and-retargeting.md"
+          "visual-design/techniques/gradient-atmosphere.md",
+          "design-engineering/motion/motion-brief.md",
+          "design-engineering/motion/interruption-and-retargeting.md"
         ],
         "must_pass": false
       },
@@ -354,7 +354,7 @@
         "top3": [
           "showcase/README.md",
           "recipes/primitive-to-recipe-matrix.md",
-          "motion/vocabulary.md"
+          "design-engineering/motion/vocabulary.md"
         ],
         "must_pass": false
       },
@@ -364,7 +364,7 @@
         "top3": [
           "patterns/containment/content-limiter.md",
           "patterns/viewport-shell/sticky-footer.md",
-          "design-engineering/evidence-patterns/dark-mode-contrast.md"
+          "design-verification/evidence-patterns/dark-mode-contrast.md"
         ],
         "must_pass": false
       },
@@ -372,7 +372,7 @@
         "id": "m17",
         "query": "suggest matches while someone types in a box",
         "top3": [
-          "design-engineering/evidence-patterns/faceted-filters.md",
+          "product-design/evidence-patterns/faceted-filters.md",
           "patterns/containment/box.md",
           "guides/layout-brief.md"
         ],
@@ -437,7 +437,7 @@
         "id": "h03",
         "query": "two pane email client layout",
         "top3": [
-          "design-engineering/evidence-patterns/inline-validation.md",
+          "product-design/evidence-patterns/inline-validation.md",
           "patterns/split-sidebar/split-screen.md",
           "patterns/split-sidebar/index.md"
         ],
@@ -447,9 +447,9 @@
         "id": "m01",
         "query": "sidebar layout that collapses on mobile",
         "top3": [
-          "design-engineering/evidence-patterns/breadcrumbs.md",
+          "product-design/evidence-patterns/breadcrumbs.md",
           "recipes/homepage.md",
-          "design-engineering/evidence-patterns/faceted-filters.md"
+          "product-design/evidence-patterns/faceted-filters.md"
         ],
         "must_pass": false
       },
@@ -457,9 +457,9 @@
         "id": "m02",
         "query": "animate elements as the user scrolls down the story",
         "top3": [
-          "motion/rendering-and-performance.md",
-          "motion/techniques/kinetic-type.md",
-          "motion/review-workflow.md"
+          "design-engineering/motion/rendering-and-performance.md",
+          "design-engineering/motion/techniques/kinetic-type.md",
+          "design-verification/motion/review-workflow.md"
         ],
         "must_pass": false
       },
@@ -467,7 +467,7 @@
         "id": "m04",
         "query": "put something exactly in the middle of the screen",
         "top3": [
-          "motion/techniques/scroll-choreography.md",
+          "design-engineering/motion/techniques/scroll-choreography.md",
           "quality/claims.md",
           "layout/index.md"
         ],
@@ -477,9 +477,9 @@
         "id": "m06",
         "query": "show where I am in the site hierarchy",
         "top3": [
-          "motion/observed-choreography.md",
+          "design-engineering/motion/observed-choreography.md",
           "quality/gates/visual-evidence.md",
-          "expression/brand-studies.md"
+          "visual-design/brand-studies.md"
         ],
         "must_pass": false
       },
@@ -489,7 +489,7 @@
         "top3": [
           "design-engineering/worked-examples.md",
           "platform-guides/compatibility-matrix.md",
-          "motion/interaction-recipes.md"
+          "design-engineering/motion/interaction-recipes.md"
         ],
         "must_pass": false
       },
@@ -497,9 +497,9 @@
         "id": "m08",
         "query": "people who get dizzy from animation",
         "top3": [
-          "expression/brand-studies.md",
-          "motion/motion-brief.md",
-          "expression/techniques/gradient-atmosphere.md"
+          "visual-design/brand-studies.md",
+          "design-engineering/motion/motion-brief.md",
+          "visual-design/techniques/gradient-atmosphere.md"
         ],
         "must_pass": false
       },
@@ -508,7 +508,7 @@
         "query": "what to show when a list has nothing in it",
         "top3": [
           "showcase/README.md",
-          "motion/vocabulary.md",
+          "design-engineering/motion/vocabulary.md",
           "design-engineering/loading-and-feedback.md"
         ],
         "must_pass": false
@@ -517,8 +517,8 @@
         "id": "m13",
         "query": "keep picture proportions when resizing thumbnails",
         "top3": [
-          "expression/directions/warm-print.md",
-          "expression/brand-studies.md",
+          "visual-design/directions/warm-print.md",
+          "visual-design/brand-studies.md",
           "platform-guides/compatibility-matrix.md"
         ],
         "must_pass": false
@@ -527,8 +527,8 @@
         "id": "m17",
         "query": "suggest matches while someone types in a box",
         "top3": [
-          "expression/techniques/grain-and-texture.md",
-          "design-engineering/evidence-patterns/tabs-and-segmented-controls.md",
+          "visual-design/techniques/grain-and-texture.md",
+          "product-design/evidence-patterns/tabs-and-segmented-controls.md",
           "design-terminology/index.md"
         ],
         "must_pass": false
@@ -537,7 +537,7 @@
         "id": "m18",
         "query": "make paragraphs not stretch too wide on big monitors",
         "top3": [
-          "expression/direction-brief.md",
+          "visual-design/direction-brief.md",
           "patterns/in-line-grouping/deconstructed-pancake.md",
           "AGENTS.md"
         ],

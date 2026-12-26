@@ -12,7 +12,7 @@ Out of scope: a second universal principle set, unsupported claims of beauty or 
 
 | Task | Route |
 | --- | --- |
-| Decide information hierarchy before visual hierarchy. | [Design Decision Sequence](design-decision-sequence.md) |
+| Decide information hierarchy before visual hierarchy. | [Design Decision Sequence](../product-design/design-decision-sequence.md) |
 | Route the uncertain product decision. | [Design Engineering Decision Tree](decision-tree.md) |
 | Specify semantics, state, requests, and focus. | [Component Contract](component-contract.md) |
 | Apply settings, search, and destructive-action contracts. | [Design Engineering Worked Examples](worked-examples.md) |
@@ -37,7 +37,7 @@ Choose [State Management](state-management/index.md) for UI state ownership, tra
 
 - [State decision tree](state-management/decision-tree.md)
 - [State brief](state-management/state-brief.md)
-- [State verification matrix](state-management/verification.md)
+- [State verification matrix](../design-verification/state-management/verification.md)
 - [State recipes and composition matrix](state-management/recipes/index.md)
 
 ### Ownership And Derivation
@@ -74,8 +74,23 @@ Choose [State Management](state-management/index.md) for UI state ownership, tra
 ## Documents
 
 - [Interface Craft Decisions](interface-craft.md) connects product purpose, implementation detail, and verification without treating taste as proof.
-- [Consumer Migration Readiness](consumer-migration-readiness.md) turns migration intent into a consumer-owned thirteen-dimension conformance record and executable evidence chain.
+- [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md) turns migration intent into a consumer-owned thirteen-dimension conformance record and executable evidence chain.
 - [Reference Profiles](reference-profiles/index.md) provides two explicitly selected, related adversarial examples and a documentation-only external adaptation route.
+
+## Motion Implementation
+
+- [Motion](motion/index.md)
+- [Accessible Motion And Equivalent Feedback](motion/accessible-motion.md)
+- [Interruption And Retargeting](motion/interruption-and-retargeting.md)
+- [Motion Rendering And Performance](motion/rendering-and-performance.md)
+- [Motion Vocabulary](motion/vocabulary.md)
+- [Motion Practice Reference](motion/practice-reference.md)
+- [Motion Brief](motion/motion-brief.md)
+- [Motion Interaction Recipes](motion/interaction-recipes.md)
+- [Observed Choreography Transcription](motion/observed-choreography.md)
+- [Scroll Choreography Technique](motion/techniques/scroll-choreography.md)
+- [Kinetic Type Technique](motion/techniques/kinetic-type.md)
+- [Live Product Demos](techniques/live-product-demos.md)
 
 ## Relationship To Shared Quality
 
@@ -83,20 +98,20 @@ This domain proposes product-layer questions. [Quality Gates](../quality/index.m
 
 ## Evidence Patterns
 
-Use [Evidence-Based Interface Patterns](evidence-patterns/index.md) to distinguish standards, measured observations, and local product recommendations.
+Use [Evidence-Based Interface Patterns](../product-design/evidence-patterns/index.md) to distinguish standards, measured observations, and local product recommendations.
 
-- [Inline Validation Timing](evidence-patterns/inline-validation.md)
-- [Error Messages And Recovery Summaries](evidence-patterns/error-recovery.md)
-- [Persistent Form Labels](evidence-patterns/form-labels.md)
-- [Localized Input Masks](evidence-patterns/input-masks.md)
-- [Faceted Filter Selection](evidence-patterns/faceted-filters.md)
-- [Empty States And No Results](evidence-patterns/empty-states.md)
-- [Data Table Interaction](evidence-patterns/data-tables.md)
-- [Tabs And Segmented Controls](evidence-patterns/tabs-and-segmented-controls.md)
-- [Autocomplete Acceptance](evidence-patterns/autocomplete.md)
-- [Breadcrumb Hierarchy](evidence-patterns/breadcrumbs.md)
-- [Bottom Navigation Destinations](evidence-patterns/bottom-navigation.md)
-- [Dark Mode Contrast](evidence-patterns/dark-mode-contrast.md)
+- [Inline Validation Timing](../product-design/evidence-patterns/inline-validation.md)
+- [Error Messages And Recovery Summaries](../product-design/evidence-patterns/error-recovery.md)
+- [Persistent Form Labels](../product-design/evidence-patterns/form-labels.md)
+- [Localized Input Masks](../product-design/evidence-patterns/input-masks.md)
+- [Faceted Filter Selection](../product-design/evidence-patterns/faceted-filters.md)
+- [Empty States And No Results](../product-design/evidence-patterns/empty-states.md)
+- [Data Table Interaction](../visual-design/evidence-patterns/data-tables.md)
+- [Tabs And Segmented Controls](../product-design/evidence-patterns/tabs-and-segmented-controls.md)
+- [Autocomplete Acceptance](../product-design/evidence-patterns/autocomplete.md)
+- [Breadcrumb Hierarchy](../product-design/evidence-patterns/breadcrumbs.md)
+- [Bottom Navigation Destinations](../product-design/evidence-patterns/bottom-navigation.md)
+- [Dark Mode Contrast](../design-verification/evidence-patterns/dark-mode-contrast.md)
 
 ## Source-Backed Deep Dives
 

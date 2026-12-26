@@ -21,7 +21,7 @@ Reference: the captured kream.co.kr home (the capture shows a partly styled rend
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for scroll-derived zoom.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for scroll-derived zoom.
 - Sticky stacking rows with a top shadow so each new row reads as sliding over.
 
 ## Layout Floor

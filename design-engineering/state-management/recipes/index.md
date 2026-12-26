@@ -61,4 +61,4 @@ Locally authored synthesis and examples. No upstream implementation is copied. T
 ## IA Navigation
 
 Parent: [State Management](../index.md).
-Next: [Continue the state management route](../verification.md).
+Next: [Continue the state management route](../../../design-verification/state-management/verification.md).

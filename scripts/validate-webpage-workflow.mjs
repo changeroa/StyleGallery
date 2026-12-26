@@ -79,7 +79,7 @@ const requiredIncludes = {
     "Source order, accessibility, brand correctness, and usability cannot be inferred from the image.",
     "Final implementation proof:",
   ],
-  "design-engineering/consumer-migration-readiness.md": [
+  "design-verification/consumer-migration-readiness.md": [
     "lifecycle: experimental",
     "provenance_kind: local",
     "# Consumer Migration Readiness",

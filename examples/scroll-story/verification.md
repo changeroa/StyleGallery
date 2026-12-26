@@ -55,4 +55,4 @@ Consumer reference reason: This example-local verification does not select a con
 
 No design-terminology records were used.
 
-Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Transition Stability Test Methods](../../ui-verification/transition-stability-tests.md).
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../design-verification/browser-evidence.md), [Transition Stability Test Methods](../../design-verification/transition-stability-tests.md).

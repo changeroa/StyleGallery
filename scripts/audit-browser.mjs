@@ -86,7 +86,7 @@ export async function runStage(budget, name, weight, fn) {
   budget.stages.push({ name, status: "done", ms: Date.now() - started });
   return outcome.value;
 }
-// Richness floor (showcase/QA.md I16-I18), calibrated on expression/measured-benchmarks.md.
+// Richness floor (showcase/QA.md I16-I18), calibrated on visual-design/measured-benchmarks.md.
 const richness = { surfaceShare: 0.08, textShare: 0.1, transitionsPerScreen: 4, minTransitions: 12, slowHoverMs: 350, minClipped: 2, minHairlines: 3 };
 
 // Runs in the page for the screen currently in view: share of the viewport covered by visual surfaces and by text.

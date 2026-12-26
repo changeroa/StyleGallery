@@ -9,7 +9,7 @@
       "must_pass": true,
       "query": "When should form validation wait until blur instead of typing?",
       "qrels": {
-        "design-engineering/evidence-patterns/inline-validation.md": 3
+        "product-design/evidence-patterns/inline-validation.md": 3
       }
     },
     {
@@ -19,7 +19,7 @@
       "must_pass": true,
       "query": "How do I build a form error summary with field recovery links?",
       "qrels": {
-        "design-engineering/evidence-patterns/error-recovery.md": 3
+        "product-design/evidence-patterns/error-recovery.md": 3
       }
     },
     {
@@ -29,7 +29,7 @@
       "must_pass": true,
       "query": "Should a form use persistent labels or disappearing placeholders?",
       "qrels": {
-        "design-engineering/evidence-patterns/form-labels.md": 3
+        "product-design/evidence-patterns/form-labels.md": 3
       }
     },
     {
@@ -39,7 +39,7 @@
       "must_pass": true,
       "query": "When should a phone input use a localized mask?",
       "qrels": {
-        "design-engineering/evidence-patterns/input-masks.md": 3
+        "product-design/evidence-patterns/input-masks.md": 3
       }
     },
     {
@@ -49,7 +49,7 @@
       "must_pass": true,
       "query": "How should applied faceted filters combine OR and AND?",
       "qrels": {
-        "design-engineering/evidence-patterns/faceted-filters.md": 3
+        "product-design/evidence-patterns/faceted-filters.md": 3
       }
     },
     {
@@ -59,7 +59,7 @@
       "must_pass": true,
       "query": "What should no results and first use empty states show?",
       "qrels": {
-        "design-engineering/evidence-patterns/empty-states.md": 3
+        "product-design/evidence-patterns/empty-states.md": 3
       }
     },
     {
@@ -69,7 +69,7 @@
       "must_pass": true,
       "query": "How do sortable data tables expose sorting and sticky headers?",
       "qrels": {
-        "design-engineering/evidence-patterns/data-tables.md": 3
+        "visual-design/evidence-patterns/data-tables.md": 3
       }
     },
     {
@@ -79,7 +79,7 @@
       "must_pass": true,
       "query": "Should I use tabs or a segmented selector for a value?",
       "qrels": {
-        "design-engineering/evidence-patterns/tabs-and-segmented-controls.md": 3
+        "product-design/evidence-patterns/tabs-and-segmented-controls.md": 3
       }
     },
     {
@@ -89,7 +89,7 @@
       "must_pass": true,
       "query": "When does an active autocomplete suggestion become accepted?",
       "qrels": {
-        "design-engineering/evidence-patterns/autocomplete.md": 3
+        "product-design/evidence-patterns/autocomplete.md": 3
       }
     },
     {
@@ -99,7 +99,7 @@
       "must_pass": true,
       "query": "Should breadcrumbs follow hierarchy or browsing history?",
       "qrels": {
-        "design-engineering/evidence-patterns/breadcrumbs.md": 3
+        "product-design/evidence-patterns/breadcrumbs.md": 3
       }
     },
     {
@@ -109,7 +109,7 @@
       "must_pass": true,
       "query": "Which peer destinations belong in bottom navigation?",
       "qrels": {
-        "design-engineering/evidence-patterns/bottom-navigation.md": 3
+        "product-design/evidence-patterns/bottom-navigation.md": 3
       }
     },
     {
@@ -119,7 +119,7 @@
       "must_pass": true,
       "query": "What contrast ratios must a dark theme meet?",
       "qrels": {
-        "design-engineering/evidence-patterns/dark-mode-contrast.md": 3
+        "design-verification/evidence-patterns/dark-mode-contrast.md": 3
       }
     },
     {
@@ -129,7 +129,7 @@
       "must_pass": true,
       "query": "Where are evidence based interface patterns for forms and navigation?",
       "qrels": {
-        "design-engineering/evidence-patterns/index.md": 3
+        "product-design/evidence-patterns/index.md": 3
       }
     },
     {
@@ -354,7 +354,7 @@
       "must_pass": true,
       "query": "prefers-reduced-motion",
       "qrels": {
-        "motion/accessible-motion.md": 3,
+        "design-engineering/motion/accessible-motion.md": 3,
         "platform-guides/preferences-and-accessibility.md": 2
       }
     },
@@ -365,7 +365,7 @@
       "must_pass": false,
       "query": "GSAP ScrollTrigger pinned horizontal scroll",
       "qrels": {
-        "motion/techniques/scroll-choreography.md": 3
+        "design-engineering/motion/techniques/scroll-choreography.md": 3
       }
     },
     {
@@ -375,7 +375,7 @@
       "must_pass": false,
       "query": "animation jank and performance",
       "qrels": {
-        "motion/rendering-and-performance.md": 3
+        "design-engineering/motion/rendering-and-performance.md": 3
       }
     },
     {
@@ -385,7 +385,7 @@
       "must_pass": false,
       "query": "what happens when the user clicks again mid animation",
       "qrels": {
-        "motion/interruption-and-retargeting.md": 3
+        "design-engineering/motion/interruption-and-retargeting.md": 3
       }
     },
     {
@@ -521,7 +521,7 @@
       "must_pass": false,
       "query": "film grain noise texture css",
       "qrels": {
-        "expression/techniques/grain-and-texture.md": 3
+        "visual-design/techniques/grain-and-texture.md": 3
       }
     },
     {
@@ -531,7 +531,7 @@
       "must_pass": false,
       "query": "three.js hero background",
       "qrels": {
-        "expression/techniques/webgl-hero.md": 3
+        "visual-design/techniques/webgl-hero.md": 3
       }
     },
     {
@@ -541,8 +541,8 @@
       "must_pass": false,
       "query": "dark editorial visual direction",
       "qrels": {
-        "expression/directions/nocturne-editorial.md": 3,
-        "expression/direction-brief.md": 1
+        "visual-design/directions/nocturne-editorial.md": 3,
+        "visual-design/direction-brief.md": 1
       }
     },
     {
@@ -552,7 +552,7 @@
       "must_pass": false,
       "query": "kinetic typography headline animation",
       "qrels": {
-        "motion/techniques/kinetic-type.md": 3
+        "design-engineering/motion/techniques/kinetic-type.md": 3
       }
     },
     {
@@ -708,7 +708,7 @@
       "must_pass": true,
       "query": "모션 줄이기 접근성",
       "qrels": {
-        "motion/accessible-motion.md": 3,
+        "design-engineering/motion/accessible-motion.md": 3,
         "platform-guides/preferences-and-accessibility.md": 2
       }
     },
@@ -761,8 +761,8 @@
       "query": "스크롤 연출",
       "query_en": "scroll choreography animation",
       "qrels": {
-        "motion/techniques/scroll-choreography.md": 3,
-        "motion/observed-choreography.md": 2
+        "design-engineering/motion/techniques/scroll-choreography.md": 3,
+        "design-engineering/motion/observed-choreography.md": 2
       }
     },
     {
@@ -879,7 +879,7 @@
       "must_pass": false,
       "query": "animate on scroll with css only",
       "qrels": {
-        "motion/techniques/scroll-choreography.md": 3
+        "design-engineering/motion/techniques/scroll-choreography.md": 3
       }
     },
     {
@@ -993,7 +993,7 @@
       "must_pass": false,
       "query": "rules for an unofficial brand study",
       "qrels": {
-        "expression/brand-studies.md": 3
+        "visual-design/brand-studies.md": 3
       }
     },
     {
@@ -1014,7 +1014,7 @@
       "must_pass": false,
       "query": "animate elements as the user scrolls down the story",
       "qrels": {
-        "motion/techniques/scroll-choreography.md": 3
+        "design-engineering/motion/techniques/scroll-choreography.md": 3
       }
     },
     {
@@ -1057,7 +1057,7 @@
       "query": "show where I am in the site hierarchy",
       "qrels": {
         "patterns/in-line-grouping/breadcrumb.md": 3,
-        "design-engineering/evidence-patterns/breadcrumbs.md": 3
+        "product-design/evidence-patterns/breadcrumbs.md": 3
       }
     },
     {
@@ -1077,7 +1077,7 @@
       "must_pass": false,
       "query": "people who get dizzy from animation",
       "qrels": {
-        "motion/accessible-motion.md": 3,
+        "design-engineering/motion/accessible-motion.md": 3,
         "platform-guides/preferences-and-accessibility.md": 2
       }
     },
@@ -1118,7 +1118,7 @@
       "must_pass": false,
       "query": "what to show when a list has nothing in it",
       "qrels": {
-        "design-engineering/evidence-patterns/empty-states.md": 3
+        "product-design/evidence-patterns/empty-states.md": 3
       }
     },
     {
@@ -1138,7 +1138,7 @@
       "must_pass": false,
       "query": "menu bar at the bottom of a phone app",
       "qrels": {
-        "design-engineering/evidence-patterns/bottom-navigation.md": 3,
+        "product-design/evidence-patterns/bottom-navigation.md": 3,
         "platform-guides/adaptive-navigation.md": 2
       }
     },
@@ -1170,7 +1170,7 @@
       "must_pass": false,
       "query": "suggest matches while someone types in a box",
       "qrels": {
-        "design-engineering/evidence-patterns/autocomplete.md": 3
+        "product-design/evidence-patterns/autocomplete.md": 3
       }
     },
     {
@@ -1190,7 +1190,7 @@
       "must_pass": false,
       "query": "letters that move and bounce in a headline",
       "qrels": {
-        "motion/techniques/kinetic-type.md": 3
+        "design-engineering/motion/techniques/kinetic-type.md": 3
       }
     },
     {
@@ -1231,7 +1231,7 @@
       "must_pass": true,
       "query": "Which AI slop UI patterns can a headless browser detect automatically?",
       "qrels": {
-        "expression/anti-patterns.md": 3
+        "design-verification/anti-patterns.md": 3
       }
     },
     {
@@ -1241,8 +1241,8 @@
       "must_pass": true,
       "query": "Is using emoji as feature icons on a landing page a bad idea?",
       "qrels": {
-        "expression/anti-patterns.md": 3,
-        "expression/techniques/drawn-products.md": 1
+        "design-verification/anti-patterns.md": 3,
+        "visual-design/techniques/drawn-products.md": 1
       }
     },
     {
@@ -1253,7 +1253,7 @@
       "query": "AI 슬롭처럼 보이는 랜딩 페이지 패턴",
       "query_en": "landing page patterns that look like AI slop",
       "qrels": {
-        "expression/anti-patterns.md": 3
+        "design-verification/anti-patterns.md": 3
       }
     },
     {
@@ -1263,8 +1263,8 @@
       "must_pass": false,
       "query": "why does my generated homepage look cheap and template-y",
       "qrels": {
-        "expression/anti-patterns.md": 3,
-        "expression/measured-benchmarks.md": 2
+        "design-verification/anti-patterns.md": 3,
+        "visual-design/measured-benchmarks.md": 2
       }
     },
     {

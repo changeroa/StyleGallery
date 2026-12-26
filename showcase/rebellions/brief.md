@@ -21,7 +21,7 @@ Reference: the captured rebellions.ai home. Mood: engineered and quiet - slate, 
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for the hero zoom.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for the hero zoom.
 - Header theme switch by testing which section sits under the header.
 
 ## Layout Floor

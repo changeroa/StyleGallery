@@ -73,7 +73,7 @@ Recomputing every projection is not always cheap; storing a cache can be valid i
 - Delete the final matching item and verify the empty result and zero total.
 - If memoized, repeat with unchanged references and changed filter inputs.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

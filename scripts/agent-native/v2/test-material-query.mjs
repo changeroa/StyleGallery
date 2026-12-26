@@ -106,7 +106,7 @@ test("material-discover returns exactly the seven governed domains and determini
   assert.equal(first.ok, true);
   assert.equal(canonicalize(first), canonicalize(second));
   assert.deepEqual(first.result.domains.map(({ identity }) => identity.stable_ref), [
-    "sg:domain/design-engineering", "sg:domain/design-terminology", "sg:domain/expression", "sg:domain/layout", "sg:domain/motion", "sg:domain/platform-guides", "sg:domain/ui-verification",
+    "sg:domain/design-engineering", "sg:domain/design-terminology", "sg:domain/design-verification", "sg:domain/layout", "sg:domain/platform-guides", "sg:domain/product-design", "sg:domain/visual-design",
   ]);
   const layout = recordForPath("layout/index.md");
   const page = recordForPath("patterns/index.md");
@@ -190,9 +190,9 @@ test("paths-only search preserves ranking while projecting repository-relative p
 test("public domain leaf queries resolve to npm-portable repository paths", () => {
   const cases = [
     ["interface craft critique", "design-engineering/interface-craft.md"],
-    ["motion review workflow", "motion/review-workflow.md"],
+    ["motion review workflow", "design-verification/motion/review-workflow.md"],
     ["Apple interaction", "platform-guides/apple-interaction.md"],
-    ["motion interaction recipes", "motion/interaction-recipes.md"],
+    ["motion interaction recipes", "design-engineering/motion/interaction-recipes.md"],
     ["component contract", "design-engineering/component-contract.md"],
     ["android interaction", "platform-guides/android-interaction.md"],
     ["windows interaction", "platform-guides/windows-interaction.md"],
@@ -216,7 +216,7 @@ test("duplicate query and field occurrences are idempotent", () => {
 test("synthetic equal scores tie strictly by projected StableRef", () => {
   const root = temporaryRepository();
   try {
-    const paths = ["motion/index.md", "platform-guides/index.md"];
+    const paths = ["design-engineering/motion/index.md", "platform-guides/index.md"];
     for (const repositoryPath of paths) fs.appendFileSync(path.join(root, repositoryPath), "\nzzztietoken\nzzztietoken\n");
     rebindSources(root, paths);
     const result = createMaterialOperationRegistry({ repositoryRoot: root }).invoke("material-search", { query: "zzztietoken", limit: 10 }).result;

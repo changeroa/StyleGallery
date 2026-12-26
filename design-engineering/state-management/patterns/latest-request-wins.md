@@ -84,7 +84,7 @@ Latest-wins prevents this local overwrite; it does not guarantee fresh server da
 - Start B while A is pending; A completion must not clear B's pending indicator.
 - Dispose before completion; no displayed state may update.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

@@ -22,7 +22,7 @@ Reference: the captured flex.team AX landing. Mood: black stage, one explosion o
 
 ## Techniques
 
-- [Grain and texture](../../expression/techniques/grain-and-texture.md) and [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for the hero.
+- [Grain and texture](../../visual-design/techniques/grain-and-texture.md) and [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for the hero.
 - Canvas dot wave gated by visibility.
 
 ## Layout Floor

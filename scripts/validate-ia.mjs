@@ -17,13 +17,13 @@ const rootRoles = [
 ];
 const domainRoutes = [
   ["Layout", "layout/index.md"],
-  ["Motion", "motion/index.md"],
+  ["Product Design", "product-design/index.md"],
+  ["Visual Design", "visual-design/index.md"],
   ["Design Engineering", "design-engineering/index.md"],
   ["Platform Guides", "platform-guides/index.md"],
-  ["Expression", "expression/index.md"],
-  ["UI Verification", "ui-verification/index.md"],
+  ["Design Verification", "design-verification/index.md"],
 ];
-const leafDirectories = ["patterns", "recipes", "quality", "motion", "design-engineering", "platform-guides", "expression", "ui-verification", "consumer-reference"];
+const leafDirectories = ["patterns", "recipes", "quality", "product-design", "visual-design", "design-engineering", "platform-guides", "design-verification", "consumer-reference"];
 const nestedIndexes = [
   "design-engineering/reference-profiles/index.md",
   "design-engineering/reference-profiles/governed-local/index.md",
@@ -40,10 +40,10 @@ const governedProfileLinks = [
   "[Terminal evidence coverage](terminal/generated/evidence-coverage.md)",
 ];
 const migrationRoutes = [
-  ["README.md", "[Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md)"],
-  ["index.md", "[Consumer migration readiness](design-engineering/consumer-migration-readiness.md)"],
-  ["design-engineering/index.md", "[Consumer Migration Readiness](consumer-migration-readiness.md)"],
-  ["consumer-reference/index.md", "[Consumer Migration Readiness](../design-engineering/consumer-migration-readiness.md)"],
+  ["README.md", "[Consumer Migration Readiness](design-verification/consumer-migration-readiness.md)"],
+  ["index.md", "[Consumer migration readiness](design-verification/consumer-migration-readiness.md)"],
+  ["design-engineering/index.md", "[Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md)"],
+  ["consumer-reference/index.md", "[Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md)"],
   ["quality/index.md", "[Consumer migration evidence gate](gates/consumer-migration-evidence.md)"],
   ["quality/gates/index.md", "[Consumer migration evidence gate](consumer-migration-evidence.md)"],
   ["quality/evidence/index.md", "[Consumer migration evidence](consumer-migration.md)"],

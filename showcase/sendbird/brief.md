@@ -21,7 +21,7 @@ Reference: the captured sendbird.com home, a short page with one headline and tw
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for the coral bloom.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for the coral bloom.
 
 ## Layout Floor
 
