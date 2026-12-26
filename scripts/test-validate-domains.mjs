@@ -257,6 +257,7 @@ const additionalLocalLeaves = {
     ["evidence-patterns/input-masks.md", "Localized Input Masks"],
     ["evidence-patterns/tabs-and-segmented-controls.md", "Tabs And Segmented Controls"],
     ["design-decision-sequence.md", "Design Decision Sequence"],
+    ["trust-and-consent.md", "Trust And Consent"],
   ],
   "design-verification": [
     ["evidence-patterns/dark-mode-contrast.md", "Dark Mode Contrast"],
@@ -275,6 +276,9 @@ const additionalLocalLeaves = {
   ],
   "visual-design": [
     ["evidence-patterns/data-tables.md", "Data Table Interaction"],
+    ["visual-perception.md", "Gestalt Visual Perception"],
+    ["composition.md", "Composition"],
+    ["evidence-patterns/data-display.md", "Data And Evidence Display"],
     ["brand-studies.md", "Brand Studies"],
     ["directions/nocturne-editorial.md", "Nocturne Editorial Direction"],
     ["directions/warm-print.md", "Warm Print Direction"],

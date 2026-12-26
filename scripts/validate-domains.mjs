@@ -61,6 +61,7 @@ const domainDetails = {
       { path: "product-design/evidence-patterns/input-masks.md", provenance: "local" },
       { path: "product-design/evidence-patterns/tabs-and-segmented-controls.md", provenance: "local" },
       { path: "product-design/design-decision-sequence.md", provenance: "local" },
+      { path: "product-design/trust-and-consent.md", provenance: "local" },
     ],
     referenceDocuments: ["product-design/evidence-patterns/index.md"],
   },
@@ -68,6 +69,9 @@ const domainDetails = {
     label: "Visual Design",
     leaves: [
       { path: "visual-design/evidence-patterns/data-tables.md", provenance: "local" },
+      { path: "visual-design/visual-perception.md", provenance: "local" },
+      { path: "visual-design/composition.md", provenance: "local" },
+      { path: "visual-design/evidence-patterns/data-display.md", provenance: "local" },
       { path: "visual-design/direction-brief.md", provenance: "local" },
       { path: "visual-design/brand-studies.md", provenance: "local" },
       { path: "visual-design/directions/nocturne-editorial.md", provenance: "local" },

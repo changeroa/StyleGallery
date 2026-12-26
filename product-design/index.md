@@ -1,6 +1,6 @@
 # Product Design
 
-The Product Design domain owns decisions about what users learn and do: information hierarchy, content, navigation, and flow and interaction.
+The Product Design domain owns decisions about what users learn and do: information hierarchy, content, navigation, flow and interaction, and trust and consent.
 
 ## Scope Boundary
 
@@ -11,6 +11,7 @@ Out of scope: visual treatment (Visual Design), implementation (Design Engineeri
 ## Documents
 
 - [Design Decision Sequence](design-decision-sequence.md)
+- [Trust And Consent](trust-and-consent.md)
 - [Motion Decision Tree](motion/decision-tree.md)
 - [Evidence-Based Interface Patterns](evidence-patterns/index.md)
 - [Inline Validation Timing](evidence-patterns/inline-validation.md)

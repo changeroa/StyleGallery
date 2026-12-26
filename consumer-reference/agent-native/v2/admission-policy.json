@@ -885,6 +885,11 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "product-design/trust-and-consent.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "quality/audit/README.md",
       "domain": "shared",
       "lifecycle": "stable"
@@ -1105,6 +1110,11 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "visual-design/composition.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "visual-design/direction-brief.md",
       "domain": "visual-design",
       "lifecycle": "experimental"
@@ -1136,6 +1146,11 @@
     },
     {
       "repository_path": "visual-design/directions/warm-print.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/evidence-patterns/data-display.md",
       "domain": "visual-design",
       "lifecycle": "experimental"
     },
@@ -1196,6 +1211,11 @@
     },
     {
       "repository_path": "visual-design/techniques/webgl-hero.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/visual-perception.md",
       "domain": "visual-design",
       "lifecycle": "experimental"
     }
@@ -1277,5 +1297,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:73151639cfdbbfd932e9b528a311dc5d23636a038b2696f13523d1d7e205fffd"
+  "version_id": "sg:policy/material-admission-v2@sha256:d020e74eaa81c3ef08f72783a37ea50aedcf47de4bac92a45a8879a838958763"
 }
