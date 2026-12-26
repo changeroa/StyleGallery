@@ -270,6 +270,7 @@ const additionalLocalLeaves = {
     ["transition-stability-tests.md", "Transition Stability Test Methods"],
     ["exploratory-qa.md", "Exploratory UX QA And HAR Reports"],
     ["usability-review.md", "Krug Usability Review"],
+    ["emoji-icon-anti-patterns.md", "Emoji And Icon Anti-Patterns By Model"],
     ["usability-user-testing.md", "Moderated Usability Testing"],
     ["sources.md", "UI Verification Sources And Scope"],
     ["state-management/verification.md", "State Management Verification Matrix"],

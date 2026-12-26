@@ -21,6 +21,8 @@ The values you produce belong to the product that uses them. They never become L
 
 A generated image is a reference. Do not ship it, or a crop of it, as a product asset, photograph, icon, or illustration.
 
+Before accepting icons in a generated sheet or screen, check them against [Emoji And Icon Anti-Patterns By Model](../../design-verification/emoji-icon-anti-patterns.md).
+
 ## Start Here
 
 Follow the five steps in order. Do not skip a step because the image already looks finished.

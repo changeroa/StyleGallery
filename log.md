@@ -2,6 +2,16 @@
 
 ## 2026-12-26
 
+Understood as: collect the odd emoji and icon patterns seen in AI-made screens and images, separated by model, without claiming how often a model does them.
+
+- `design-verification/emoji-icon-anti-patterns.md`, linked from the anti-pattern catalog and the design system generation hub.
+- Registered as a Design Verification page. No rule, threshold, or Layout pattern changed.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change adds draft guidance and selects no consumer-reference profile or record.
+
+## 2026-12-26
+
 Understood as: write the four missing pages for visual perception, composition, data and evidence display, and trust and consent in the four-branch folders, keeping book claims apart from our own judgment.
 
 - `visual-design/visual-perception.md`, `visual-design/composition.md`, `visual-design/evidence-patterns/data-display.md`, and `product-design/trust-and-consent.md`.

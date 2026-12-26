@@ -116,6 +116,7 @@
     "design-terminology/typography-semantics.md",
     "design-verification/anti-patterns.json",
     "design-verification/anti-patterns.md",
+    "design-verification/emoji-icon-anti-patterns.md",
     "design-verification/behavior-flow-tests.md",
     "design-verification/browser-evidence.md",
     "design-verification/client-runtime-review.md",

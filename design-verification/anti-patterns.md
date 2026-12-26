@@ -79,6 +79,8 @@ The existing machine rules retain `measured-baseline`; their QA-derived operatio
 
 The eyebrow, pill, gradient-text, icon-card, frame, and first-paint rules adapt measurements from leonxlnx/taste-skill (MIT, revision `b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2`; `skills/taste-skill/references/research.md` and `references/motion.md`). The method is rewritten here and no upstream text or code is copied. Their numbers come from a model-panel study of gallery and award sites, not from human judges, so each entry names that source. Each threshold was checked against the 12 live homepages of the 2026-10-19 audit run and recalibrated where strong sites failed it: frame gutters are counted per frame, gaps must exceed 600px, a visually hidden h1 counts, decorative product mock-ups may hide body text, and screens held by a sticky scene are skipped. Scroll scenes pinned by script, with position toggled during scrolling rather than set to sticky, are not recognised as pinned and can still read as gaps. App and content profiles relax every frame, eyebrow, and pill rule. `slop.blocked-first-paint` stays an error everywhere.
 
+Observed emoji and icon cases by model, with alternatives and prompt lines, are in [Emoji And Icon Anti-Patterns By Model](emoji-icon-anti-patterns.md).
+
 ## Page Profiles
 
 The machine thresholds were calibrated on landing and brand homepages, so they hold a reading page or an application to the wrong standard. The catalog's `profiles` object names three page profiles and, for each, the rules that become warnings instead of errors:
