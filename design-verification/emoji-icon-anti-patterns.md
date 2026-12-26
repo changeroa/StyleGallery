@@ -1,7 +1,7 @@
 ---
 type: Domain Guide
 title: Emoji And Icon Anti-Patterns By Model
-description: Observed cases of odd emoji and icon use in AI-made screens, grouped by model and by code versus image generation, with how to spot each anti-pattern, what to use instead, when emoji are fine, and unverified prompt lines.
+description: Observed cases of odd emoji and icon use in AI-made screens, grouped by model and by code versus image generation, with recognition signs, alternatives, acceptable emoji uses, and unverified prompt lines.
 aliases: ["emoji icons","AI emoji slop","icon anti-patterns","emoji by model","이모지 안티패턴","아이콘 안티패턴","모델별 이모지"]
 questions: ["Why does an AI-made screen have emoji everywhere?","Which emoji and icon problems have been observed for GPT, Claude, and Gemini?","AI가 만든 화면의 이상한 이모지·아이콘은 어떻게 알아보고 무엇으로 바꾸나?"]
 domain: design-verification
@@ -20,7 +20,7 @@ This page records observed cases and review questions. It adds no detection rule
 
 ## Reusable Method
 
-Name the information each emoji or icon is meant to carry, check the screen against the five anti-patterns, then keep it, replace it, or remove it. Check generated images the same way.
+Name the information each emoji or icon is meant to carry, check the screen against the five anti-patterns, then leave, replace, or remove it. Check generated images the same way.
 
 ## How To Read The Cases
 
@@ -37,7 +37,7 @@ Claude, GPT, and Gemini each have a code-screen slot and an image-generation slo
 
 ### Claude: code screens
 
-| Source | Model and version | Published | Checked | What the source shows |
+| Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [doc-tools commit 8b0fc5a](https://github.com/major-NEELKAMAL/doc-tools/commit/8b0fc5a061b1) | Claude Opus 5.5 | 2026-12-15 | 2026-12-26 | Added buttons, links, and labels that each start with an emoji (`🔁 Change`, `✂️ Apply crop`, `🛡️ Privacy policy`). The commit title says adding emoji icons was the task. |
 | [selim-academy commit 50f4bc9](https://github.com/elsayedselim09/selim-academy/commit/50f4bc916e14) | Claude Opus 5.5 | 2026-12-21 | 2026-12-26 | A redesign titled "unified SVG icons" whose added lines include quick-action chips and filter buttons that each start with an emoji. |
@@ -50,7 +50,7 @@ Not applicable. Anthropic states that Claude [cannot generate or edit images](ht
 
 ### GPT: code screens
 
-| Source | Model and version | Published | Checked | What the source shows |
+| Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [Deadlock-Bots commit ecea79f](https://github.com/EarlySalty/Deadlock-Bots/commit/ecea79f82275) | GPT 5.6 | 2026-07-14 | 2026-12-26 | A merge whose title says it adds audit log actions with emoji icons: the added action filter options starts with an emoji, and several options in a row share one (`📁` for three channel actions, `🔐` for three permission actions). |
 
@@ -60,7 +60,7 @@ No verified case (확인한 사례 없음). Searched on 2026-12-26 in the OpenAI
 
 ### Gemini: code screens
 
-| Source | Model and version | Published | Checked | What the source shows |
+| Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [nexa-home-iot-commerce commit cb89e71](https://github.com/AlphaB135/nexa-home-iot-commerce/commit/cb89e7117d0b) | Gemini 3.5 Flash (Antigravity) | 2026-07-15 | 2026-12-26 | A badge beside a section heading starts with `🔥`, and the product card falls back to `🔌` for any product without its own drawing. |
 | [govSim commit 69498a2](https://github.com/brbrainerd/govSim/commit/69498a2440b3) | Gemini 3.1 Pro | 2026-10-19 | 2026-12-26 | Replaces emoji with an SVG emblem component that maps several different emoji to one drawing (for example `⚖️`, `✂️`, `✍️`, and `📜` all become `scales`). |
@@ -75,7 +75,7 @@ No verified case (확인한 사례 없음) for a model outside these three. The 
 
 ### Model Unverified
 
-| Source | Model and version | Published | Checked | What the source shows |
+| Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [pontoao commit e67014d](https://github.com/manpito/pontoao/commit/e67014d91c2b) | Model unverified (모델 미확인); authored by the Jules agent | 2026-10-20 | 2026-12-26 | Every side-menu item gets an emoji in the icon slot. The commit title says colored icons were the task. |
 | [edem2627-aldea commit f8cd1fc](https://github.com/mimove/edem2627-aldea/commit/f8cd1fc96342) | Model unverified (모델 미확인); co-authored by Codex | 2026-12-26 | 2026-12-26 | Map signs in a game screen each start with an emoji. |
@@ -85,7 +85,7 @@ No verified case (확인한 사례 없음) for a model outside these three. The 
 
 ### Emoji in the icon slot
 
-- **Spot it:** a navigation item, button, list marker, or card holds an emoji where the rest of the product would draw an icon.
+- **Spot it:** a navigation item, button, bullet, or card holds an emoji where the rest of the product would draw an icon.
 - **Why it matters:** the emoji brings its own color and style, ignores the text color and theme, and is read aloud by its Unicode name unless hidden.
 - **Use instead:** one icon set drawn with `currentColor`, or a plain text label when no icon adds meaning. Hide decorative icons from assistive technology.
 - **Cases:** pontoao, nexa-home-iot-commerce.
@@ -94,21 +94,21 @@ No verified case (확인한 사례 없음) for a model outside these three. The 
 
 - **Spot it:** most headings, buttons, or options start with an emoji, so none of them stands out.
 - **Why it matters:** the marks compete with the labels and with the primary action.
-- **Use instead:** text labels, with hierarchy from size, weight, and space. Keep an icon only where it helps a user find or tell apart an action.
+- **Use instead:** text labels, with hierarchy from size, weight, and space. Leave an icon only where it helps a user find or tell apart an action.
 - **Cases:** doc-tools, selim-academy, Deadlock-Bots, edem2627-aldea.
 
-### Picture that does not fit the meaning
+### Drawing that does not fit the meaning
 
-- **Spot it:** read the label with the picture covered, then the picture alone. They suggest different things, or the drawing itself is wrong.
-- **Why it matters:** the user may act on the picture.
+- **Spot it:** read the label with the drawing covered, then the drawing alone. They suggest different things, or the drawing itself is wrong.
+- **Why it matters:** the user may act on the drawing.
 - **Use instead:** an established icon for that action, checked at its real size, or no icon.
 - **Cases:** Hacker News comment 44597780. No external case of a mismatched emoji glyph was verified.
 
 ### The same icon for different items
 
-- **Spot it:** items whose meaning differs carry one identical picture.
-- **Why it matters:** the picture uses space and tells nothing apart.
-- **Use instead:** a picture that varies with the data, or none.
+- **Spot it:** items whose meaning differs carry one identical drawing.
+- **Why it matters:** the drawing uses space and tells nothing apart.
+- **Use instead:** a drawing that varies with the data, or none.
 - **Cases:** the StyleGallery generation trial (IYEN-201), where every plant has the same leaf; Deadlock-Bots; govSim.
 
 ### Emoji that look different on each operating system
@@ -126,7 +126,7 @@ These uses must stay within [`slop.emoji-icons`](anti-patterns.md), which report
 | --- | --- |
 | Emoji in the icon slot | None as an icon. A slot that stands for an interface action or category needs a drawn icon. |
 | Emoji on every heading and button | Emoji that users typed, shown inside running text, or a single mark that does not reach the rule's count. |
-| Picture that does not fit the meaning | None. A wrong picture is wrong wherever it appears. |
+| Drawing that does not fit the meaning | None. A wrong drawing is wrong wherever it appears. |
 | The same icon for different items | A repeated status mark is fine when the items share that status; a mark meant to tell items apart is not. |
 | Emoji that look different on each operating system | Emoji that are the user's own content, where the platform's own rendering is expected. |
 
@@ -138,7 +138,7 @@ Unverified proposals (미검증 제안): none of these lines has been tested for
 
 | Model | Code screens | Image generation |
 | --- | --- | --- |
-| Claude | Do not use emoji as icons or heading decoration; use one SVG icon set with `currentColor`, give different items different icons or none, and keep emoji only in user-written text. | None: Claude does not generate images. |
+| Claude | Do not use emoji as icons or heading decoration; use one SVG icon set with `currentColor`, give different items different icons or none, and use emoji only in user-written text. | None: Claude does not generate images. |
 | GPT | Same line as Claude. | Common sentence (no model case): Draw no emoji; use one consistent icon style, make each icon match its label, and never repeat one icon for different items. |
 | Gemini | Same line as Claude. | Common sentence (no model case): the GPT image line. |
 
