@@ -90,7 +90,7 @@ An in-memory guard cannot guarantee preservation after process termination or de
 - Attempt another destination while the decision is open; apply the declared policy.
 - Save A, edit B, then acknowledge A; do not leave with dirty B.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

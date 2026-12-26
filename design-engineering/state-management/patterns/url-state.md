@@ -85,7 +85,7 @@ A URL is not a safe persistence medium for private data, nor does parsing prove 
 - Back, Forward, reload, and paste a deep link; displayed controls agree with the URL.
 - Reject malformed page values; avoid URL-to-state-to-URL loops.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

@@ -85,7 +85,7 @@ const PAGE_RETIRED_WORKFLOW_SHA256 = "c4b368a312cf55e85be2d8dd8bf531824edfd03177
 const PAGE_JOB_SHA256 = "090f6c7a9f9f645c982fdf90be4b1907c7a10c420a79ad46292a21cff34f0937";
 const PAGE_SYNTHETIC_REPOSITORIES = Object.freeze(["ark-jo/stylegallery", "changeroa/stylegallery", "example/stylegallery-page-evidence-ci"]);
 const PAGE_PROTECTED = Object.freeze([
-  ["consumer-reference/contract.md", "b914920989ff2ce08ebc67fa3167d0da766c260c93f03257a9144c6093ff6713", "lifecycle_documentation"],
+  ["consumer-reference/contract.md", "8b0013d12b4f7a13d94ee81b80472614ee2fe03a48d8c8814498f0839c3512e1", "lifecycle_documentation"],
   ["consumer-reference/schema/page-evidence-manifest.schema.json", "eb856f164bca20e43eff1b705b78407d38443b34695f9686f5a6102cd9213173", "manifest_schema"],
   ["consumer-reference/schema/page-evidence-session.schema.json", "30175d9ba46d2705d72c89b02ceb09c6f0e790f3512bbe0e198a984d64393b32", "session_schema"],
   ["scripts/create-page-evidence-session.mjs", "74ac67c53ab945fd7244c227d5c5b74cb545bfb170af9aadf3ce9decc201332e", "session_creator"],

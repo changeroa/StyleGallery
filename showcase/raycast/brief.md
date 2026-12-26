@@ -21,7 +21,7 @@ Reference: the captured raycast.com home (2026-09-21, 1440x900, 15,983px). Mood:
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) via blurred rotated stripes.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) via blurred rotated stripes.
 - Two-tone centered section titles (white line, dim line).
 
 ## Layout Floor

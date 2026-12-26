@@ -77,7 +77,7 @@ A shared owner does not require an application-wide store or prove efficient sub
 - Reject an invalid intent and verify the UI exposes the rejection.
 - Remove and recreate one reader; it must receive the current value.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

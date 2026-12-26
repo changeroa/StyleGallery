@@ -21,7 +21,7 @@ Reference: the captured tossbank.com home. Mood: night-mode finance magazine - a
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for the sky-to-black hero.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for the sky-to-black hero.
 - Original SVG icon compositions on pastel gradients replace 3D renders.
 
 ## Layout Floor

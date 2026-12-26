@@ -21,7 +21,7 @@ Reference: the captured channel.io/ko home. Mood: soft, optimistic, pastel light
 
 ## Techniques
 
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for pastel stages.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for pastel stages.
 - Gradient-border input via padding-box/border-box backgrounds.
 
 ## Layout Floor

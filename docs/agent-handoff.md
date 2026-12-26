@@ -35,14 +35,14 @@ npx stylegallery setup             # 설치된 Claude Code, Codex, OmO에 연결
 
 | 만들려는 화면 | 출발 문서(레시피) | 레시피가 정한 패턴 묶음 | 같이 넘기면 좋은 문서 |
 | --- | --- | --- | --- |
-| 대시보드, 관리자 화면 | [Dashboard](../recipes/dashboard.md) | page-grid, card-grid, cluster | 숫자가 많으면 [Fintech Clarity](../expression/directions/fintech-clarity.md), 개발 도구면 [Developer Tool](../expression/directions/developer-tool.md) |
-| 랜딩 페이지, 제품 홈 | [Homepage](../recipes/homepage.md) | cover, content-limiter, stack, cluster, ram-grid, frame | [Webpage Generation Workflow](../guides/webpage-generation-workflow.md), [Expression Direction Brief](../expression/direction-brief.md) |
+| 대시보드, 관리자 화면 | [Dashboard](../recipes/dashboard.md) | page-grid, card-grid, cluster | 숫자가 많으면 [Fintech Clarity](../visual-design/directions/fintech-clarity.md), 개발 도구면 [Developer Tool](../visual-design/directions/developer-tool.md) |
+| 랜딩 페이지, 제품 홈 | [Homepage](../recipes/homepage.md) | cover, content-limiter, stack, cluster, ram-grid, frame | [Webpage Generation Workflow](../guides/webpage-generation-workflow.md), [Expression Direction Brief](../visual-design/direction-brief.md) |
 | 신청서, 가입, 결제 같은 폼 | [Form Flow](../recipes/form-flow.md) | content-limiter, stack, cluster | 저장·임시저장·되돌리기가 있으면 [State Management](../design-engineering/state-management/index.md) |
 | 설정 화면 | [SaaS Settings](../recipes/saas-settings.md) | 레시피 문서 참고 | [Design Engineering Decision Tree](../design-engineering/decision-tree.md) |
-| 글, 문서, 블로그 페이지 | [Article Page](../recipes/article-page.md) | 레시피 문서 참고 | [Warm Print](../expression/directions/warm-print.md) 또는 [Nocturne Editorial](../expression/directions/nocturne-editorial.md) |
+| 글, 문서, 블로그 페이지 | [Article Page](../recipes/article-page.md) | 레시피 문서 참고 | [Warm Print](../visual-design/directions/warm-print.md) 또는 [Nocturne Editorial](../visual-design/directions/nocturne-editorial.md) |
 | 목록과 상세가 나란한 화면 | [List Detail](../recipes/list-detail.md) | 레시피 문서 참고 | [Layout Pattern Catalog](../CATALOG.md) |
 
-어느 레시피인지 모르겠으면 [Layout Recipes](../recipes/index.md)에서 화면과 가장 비슷한 것을 고르거나, 에이전트에게 "[Decision Tree](../guides/decision-tree.md)로 레시피를 먼저 골라서 알려 줘"라고 맡기세요. 한국 서비스·커머스 느낌이 필요하면 어떤 화면이든 [Korean Service](../expression/directions/korean-service.md) 디렉션을 분위기 문서로 넘기면 됩니다.
+어느 레시피인지 모르겠으면 [Layout Recipes](../recipes/index.md)에서 화면과 가장 비슷한 것을 고르거나, 에이전트에게 "[Decision Tree](../guides/decision-tree.md)로 레시피를 먼저 골라서 알려 줘"라고 맡기세요. 한국 서비스·커머스 느낌이 필요하면 어떤 화면이든 [Korean Service](../visual-design/directions/korean-service.md) 디렉션을 분위기 문서로 넘기면 됩니다.
 
 ## 예시 프롬프트
 
@@ -66,7 +66,7 @@ StyleGallery를 참고해서 [가계부 앱] 랜딩 페이지를 만들어 줘.
 
 - 진행 순서: guides/webpage-generation-workflow.md(Webpage Generation Workflow)를 따라 쓰임새를 먼저 분류하고, 화면 뼈대는 recipes/homepage.md(Homepage 레시피)의 패턴 묶음을 써.
 - 들어갈 내용: [한 줄 소개, 핵심 기능 3개, 사용 화면 캡처, 요금, 가입 버튼].
-- 분위기: expression/direction-brief.md 양식을 채워서 정해. 디렉션은 [expression/directions/fintech-clarity.md]. 외부 레퍼런스 [토스 홈페이지]에서는 [큰 숫자와 넓은 여백]만 가져오고 문구나 로고는 쓰지 마.
+- 분위기: visual-design/direction-brief.md 양식을 채워서 정해. 디렉션은 [visual-design/directions/fintech-clarity.md]. 외부 레퍼런스 [토스 홈페이지]에서는 [큰 숫자와 넓은 여백]만 가져오고 문구나 로고는 쓰지 마.
 - 만들기 전에 먼저 보고해 줘: 읽은 문서 경로 목록, 고른 패턴 묶음, 채운 디렉션 브리프, 섹션 순서.
 ```
 
@@ -78,7 +78,7 @@ StyleGallery를 참고해서 [모임 참가 신청] 폼 화면을 만들어 줘.
 - 화면 뼈대: recipes/form-flow.md(Form Flow 레시피)를 출발 문서로 쓰고, 패턴 묶음(content-limiter, stack, cluster)을 그대로 써.
 - 들어갈 내용: [이름, 연락처, 참가 날짜 선택, 동의 체크, 제출 버튼]. 입력 중간에 나가도 [임시 저장]되게 해 줘.
 - 상태 처리: 저장·오류·재시도는 design-engineering/state-management/index.md를 읽고 정해.
-- 분위기: [expression/directions/korean-service.md].
+- 분위기: [visual-design/directions/korean-service.md].
 - 만들기 전에 먼저 보고해 줘: 읽은 문서 경로 목록, 고른 패턴 묶음, 입력 항목 순서와 오류 메시지 위치.
 ```
 
@@ -94,11 +94,11 @@ StyleGallery를 참고해서 [모임 참가 신청] 폼 화면을 만들어 줘.
 StyleGallery와 외부 레퍼런스는 맡는 부분이 다릅니다. 이렇게 나눠서 말하면 결과가 섞이지 않습니다.
 
 - **StyleGallery가 정하는 것**: 화면 뼈대, 영역 순서, 반응형, 스크롤, 접근성. 레시피와 패턴 문서가 이 부분을 맡습니다.
-- **레퍼런스가 정하는 것**: 색, 글꼴 느낌, 질감, 빛, 분위기. [Expression Direction Brief](../expression/direction-brief.md)의 `reference` 칸에 "어떤 사이트에서 무엇을 가져오는지"를 적는 방식으로 넘깁니다.
+- **레퍼런스가 정하는 것**: 색, 글꼴 느낌, 질감, 빛, 분위기. [Expression Direction Brief](../visual-design/direction-brief.md)의 `reference` 칸에 "어떤 사이트에서 무엇을 가져오는지"를 적는 방식으로 넘깁니다.
 
-레퍼런스를 줄 때는 "드리블 네온 느낌"처럼 넓게 말하지 말고, 가져올 점을 하나나 둘로 좁혀 주세요. 예를 들어 "어두운 배경 위 형광 포인트 색 한 가지와 카드 가장자리의 은은한 빛"처럼 적습니다. 빛·그라데이션 효과는 [Gradient Atmosphere](../expression/techniques/gradient-atmosphere.md)에 구체적인 방법이 있습니다.
+레퍼런스를 줄 때는 "드리블 네온 느낌"처럼 넓게 말하지 말고, 가져올 점을 하나나 둘로 좁혀 주세요. 예를 들어 "어두운 배경 위 형광 포인트 색 한 가지와 카드 가장자리의 은은한 빛"처럼 적습니다. 빛·그라데이션 효과는 [Gradient Atmosphere](../visual-design/techniques/gradient-atmosphere.md)에 구체적인 방법이 있습니다.
 
-레퍼런스의 레이아웃을 그대로 따라 하라고 하면 레시피와 충돌합니다. 레이아웃은 레시피를 따르고, 레퍼런스에서는 겉모습만 가져오라고 적으세요. 실제 브랜드를 다시 해석하는 작업이라면 [Brand Studies](../expression/brand-studies.md) 규칙(비공식 표시, 문구·로고 복사 금지)을 따르라고 덧붙입니다.
+레퍼런스의 레이아웃을 그대로 따라 하라고 하면 레시피와 충돌합니다. 레이아웃은 레시피를 따르고, 레퍼런스에서는 겉모습만 가져오라고 적으세요. 실제 브랜드를 다시 해석하는 작업이라면 [Brand Studies](../visual-design/brand-studies.md) 규칙(비공식 표시, 문구·로고 복사 금지)을 따르라고 덧붙입니다.
 
 ## 결과가 일관된지 확인하는 법
 

@@ -13,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export function auditCatalogs() {
   return {
     hig: JSON.parse(fs.readFileSync(path.join(root, "platform-guides/hig-universal-principles.json"), "utf8")),
-    slop: JSON.parse(fs.readFileSync(path.join(root, "expression/anti-patterns.json"), "utf8")),
+    slop: JSON.parse(fs.readFileSync(path.join(root, "design-verification/anti-patterns.json"), "utf8")),
   };
 }
 

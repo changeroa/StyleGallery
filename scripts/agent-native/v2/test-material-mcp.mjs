@@ -123,7 +123,7 @@ try {
     assert.deepEqual(envelope(response), executeMaterialCli(cliArgs));
   }
 
-  const domainRecords = manifest.materials.filter(({ repository_path }) => ["layout/index.md", "motion/index.md", "design-engineering/index.md", "platform-guides/index.md", "design-terminology/index.md", "expression/index.md", "ui-verification/index.md"].includes(repository_path));
+  const domainRecords = manifest.materials.filter(({ repository_path }) => ["layout/index.md", "design-engineering/motion/index.md", "design-engineering/index.md", "platform-guides/index.md", "design-terminology/index.md", "visual-design/index.md", "design-verification/index.md"].includes(repository_path));
   const generated = manifest.materials.find(({ domain, lifecycle }) => domain === "layout" && lifecycle === "generated");
   assert.equal(domainRecords.length, 7);
   for (const record of [...domainRecords, generated]) {

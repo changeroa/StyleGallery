@@ -74,7 +74,7 @@ A baseline is an acknowledged observation, not a guarantee that nobody else edit
 - Receive a remote update while dirty; preserve entered values.
 - Discard explicitly; restore the acknowledged baseline without sending a save.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

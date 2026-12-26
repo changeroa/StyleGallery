@@ -15,7 +15,7 @@ Primary role: asynchronous presentation and measurement guide.
 
 ## Repository Boundary
 
-This page owns the product's account of pending work and results. Request authority remains in [State Management](state-management/index.md), motion in [Motion](../motion/index.md), and evidence claims in [Quality](../quality/index.md). A loading treatment is not a reusable Layout pattern.
+This page owns the product's account of pending work and results. Request authority remains in [State Management](state-management/index.md), motion in [Motion](motion/index.md), and evidence claims in [Quality](../quality/index.md). A loading treatment is not a reusable Layout pattern.
 
 ## Reusable Method
 
@@ -99,7 +99,7 @@ For dynamic status, update an existing concise region without moving focus. Use 
 </section>
 ```
 
-This local fragment describes one completed file and the second in progress. The state owner must update both values together from accepted work; it does not implement uploading. For completed-zero and first-use guidance, use [Empty States And No Results](evidence-patterns/empty-states.md).
+This local fragment describes one completed file and the second in progress. The state owner must update both values together from accepted work; it does not implement uploading. For completed-zero and first-use guidance, use [Empty States And No Results](../product-design/evidence-patterns/empty-states.md).
 
 ## Opinionated Guidance
 
@@ -109,7 +109,7 @@ Keep repeated announcements bounded. When several regions update, establish whic
 
 ## Platform-Specific Guidance
 
-Native progress controls and web progress semantics differ in APIs and announcement behavior. Real screen-reader tests are needed for the selected combination. For reduced-motion loading treatment, use [Accessible Motion](../motion/accessible-motion.md); for app suspension and navigation lifetime, preserve the state owner's contract.
+Native progress controls and web progress semantics differ in APIs and announcement behavior. Real screen-reader tests are needed for the selected combination. For reduced-motion loading treatment, use [Accessible Motion](motion/accessible-motion.md); for app suspension and navigation lifetime, preserve the state owner's contract.
 
 ## Unsupported Absolutes
 
@@ -128,4 +128,4 @@ Locally authored synthesis. The linked specifications and first-party performanc
 ## IA Navigation
 
 Parent: [Design Engineering](index.md).
-Next: [State Verification Matrix](state-management/verification.md).
+Next: [State Verification Matrix](../design-verification/state-management/verification.md).

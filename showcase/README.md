@@ -30,13 +30,13 @@ A brand study (`brand_study: true`) reinterprets a named real brand. It addition
 - Visible text containing "Unofficial" on the page.
 - No copied logos, trademarks as artwork, or verbatim marketing copy. Write original copy in the brand's register instead.
 
-See [Brand Studies](../expression/brand-studies.md) for the reasoning and limits.
+See [Brand Studies](../visual-design/brand-studies.md) for the reasoning and limits.
 
 ## Asset Selection
 
 Reuse existing assets first: reference-site media, supplied files, and project assets. Record the source and selected file for each image/video slot in the brief. Cropping, sizing, compression, masks, and grading adapt an existing asset to the page.
 
-Create new assets only for intentionally graphical/vector work: icons, diagrams, patterns, abstract graphics, and vector illustrations. Do not generate photography, video, or realistic product renders, or replace them with CSS/SVG/canvas stand-ins. If the right asset is missing, find an existing one or record the gap rather than drawing a substitute to pass the richness check. Working product UI can still be implemented as behavior; it is not a replacement for photographic media. See [Image Weight](../expression/techniques/image-weight.md).
+Create new assets only for intentionally graphical/vector work: icons, diagrams, patterns, abstract graphics, and vector illustrations. Do not generate photography, video, or realistic product renders, or replace them with CSS/SVG/canvas stand-ins. If the right asset is missing, find an existing one or record the gap rather than drawing a substitute to pass the richness check. Working product UI can still be implemented as behavior; it is not a replacement for photographic media. See [Image Weight](../visual-design/techniques/image-weight.md).
 
 ## Brief Template
 
@@ -119,9 +119,9 @@ The repository ships the contract, the checker, and the guidance, but no committ
 
 ## Starting A Work Fast
 
-Read this page, the [Expression Direction Brief](../expression/direction-brief.md), one [Expression direction](../expression/index.md), and the [Motion techniques](../motion/techniques/scroll-choreography.md) you need. Skip governance, provenance, and consumer-reference documents: a showcase work creates no governed record. Plan one image, drawn scene, or product surface per screen before writing CSS ([Image Weight](../expression/techniques/image-weight.md)). Build, add a hub card, run `bun run showcase:serve` and `node scripts/check-showcase.mjs --work <slug> --richness error`, look at the screenshots, and iterate.
+Read this page, the [Expression Direction Brief](../visual-design/direction-brief.md), one [Expression direction](../visual-design/index.md), and the [Motion techniques](../design-engineering/motion/techniques/scroll-choreography.md) you need. Skip governance, provenance, and consumer-reference documents: a showcase work creates no governed record. Plan one image, drawn scene, or product surface per screen before writing CSS ([Image Weight](../visual-design/techniques/image-weight.md)). Build, add a hub card, run `bun run showcase:serve` and `node scripts/check-showcase.mjs --work <slug> --richness error`, look at the screenshots, and iterate.
 
 ## IA Navigation
 
 Parent: [StyleGallery](../index.md).
-Next: [Expression](../expression/index.md).
+Next: [Visual Design](../visual-design/index.md).

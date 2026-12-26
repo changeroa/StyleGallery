@@ -39,4 +39,4 @@ A passing record supports: “the named migration scenarios and evidence agree w
 ## IA Navigation
 
 Parent: [Evidence References](index.md).
-Next: [Consumer Migration Readiness](../../design-engineering/consumer-migration-readiness.md).
+Next: [Consumer Migration Readiness](../../design-verification/consumer-migration-readiness.md).

@@ -82,7 +82,7 @@ One client promise cannot prevent another tab, device, or retry from executing t
 - Fail the operation; a subsequent explicit attempt can start.
 - For per-entity scope, verify different entities do not block each other.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

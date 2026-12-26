@@ -12,10 +12,10 @@ Out of scope: finished-page art direction, term comparison, layout structure, mo
 
 | This collection owns | This collection does not own |
 | --- | --- |
-| Deciding what to fix before generating a specimen | Art direction of a finished page ([Expression](../../expression/index.md)) |
+| Deciding what to fix before generating a specimen | Art direction of a finished page ([Expression](../../visual-design/index.md)) |
 | Prompting and choosing a specimen sheet | Comparing what design terms mean across sources ([Design Terminology](../../design-terminology/index.md)) |
 | Turning observed image values into code values | Spatial structure, scroll ownership, and layout CSS ([Layout](../../layout/index.md)) |
-| Using the chosen specimen as the reference for later screens | Movement ([Motion](../../motion/index.md)), state contracts ([State Management](../state-management/index.md)), and verification of the built product ([UI Verification](../../ui-verification/index.md)) |
+| Using the chosen specimen as the reference for later screens | Movement ([Motion](../motion/index.md)), state contracts ([State Management](../state-management/index.md)), and verification of the built product ([UI Verification](../../design-verification/index.md)) |
 
 The values you produce belong to the product that uses them. They never become Layout values, consumer-reference tokens, or defaults for another product.
 

@@ -34,8 +34,8 @@ This route turns a product request into a bounded implementation decision. It ow
 | How should a form, search, or destructive action recover? | [Worked Examples](worked-examples.md) | Scenario-specific acceptance cases |
 | Does a product detail serve the task? | [Interface Craft Decisions](interface-craft.md) | Claim with an observable and evidence boundary |
 | How do distinct identities use one Layout contract? | [Reference Profiles](reference-profiles/index.md) | Explicit profile selection and value ownership |
-| Will an existing consumer survive migration? | [Consumer Migration Readiness](consumer-migration-readiness.md) | Thirteen-dimension consumer-owned conformance record |
-| What should move and why? | [Motion Decision Tree](../motion/decision-tree.md) | Motion brief with interruption policy |
+| Will an existing consumer survive migration? | [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md) | Thirteen-dimension consumer-owned conformance record |
+| What should move and why? | [Motion Decision Tree](../product-design/motion/decision-tree.md) | Motion brief with interruption policy |
 | Is a platform convention transferable? | [Platform Adaptation Workflow](../platform-guides/adaptation-workflow.md) | Native fact, web mapping, fallback, and runtime matrix |
 
 ## Worked Intake

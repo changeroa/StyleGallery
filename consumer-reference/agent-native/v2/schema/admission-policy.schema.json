@@ -13,15 +13,15 @@
     "media_type": { "const": "text/markdown" },
     "allowed_materials": {
       "type": "array",
-      "minItems": 226,
-      "maxItems": 226,
+      "minItems": 239,
+      "maxItems": 239,
       "items": {
         "type": "object",
         "additionalProperties": false,
         "required": ["repository_path", "domain", "lifecycle"],
         "properties": {
           "repository_path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9._ -]+(?:/[A-Za-z0-9._ -]+)*\\.md$" },
-          "domain": { "enum": ["layout", "motion", "design-engineering", "platform-guides", "design-terminology", "expression", "ui-verification", "shared"] },
+          "domain": { "enum": ["layout", "product-design", "design-engineering", "platform-guides", "design-terminology", "visual-design", "design-verification", "shared"] },
           "lifecycle": { "enum": ["draft", "stable", "deprecated", "experimental", "generated"] }
         }
       }

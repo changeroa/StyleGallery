@@ -9,7 +9,7 @@ brand_study: false
 
 ## Direction
 
-Built only from the Creative Build Route: [Showcase](../README.md), the [Expression Direction Brief](../../expression/direction-brief.md), the [Warm Print Direction](../../expression/directions/warm-print.md), and the techniques it links.
+Built only from the Creative Build Route: [Showcase](../README.md), the [Expression Direction Brief](../../visual-design/direction-brief.md), the [Warm Print Direction](../../visual-design/directions/warm-print.md), and the techniques it links.
 
 ```yaml
 subject: a two-wheel pottery studio selling small-batch stoneware and running evening classes
@@ -36,14 +36,14 @@ consumer_reference_reason: A showcase work selects no consumer reference record.
 
 ## System
 
-Warm Print values, calibrated with [Display Type Calibration](../../expression/techniques/display-type-calibration.md): display type is 4.3 times the body, not the 12.5rem the direction used to allow.
+Warm Print values, calibrated with [Display Type Calibration](../../visual-design/techniques/display-type-calibration.md): display type is 4.3 times the body, not the 12.5rem the direction used to allow.
 
 ## Techniques
 
-- [Image Weight](../../expression/techniques/image-weight.md): one drawn slot per screen, every scene in a rounded `sg-frame` clip and marked `data-surface`.
-- [Drawn Products](../../expression/techniques/drawn-products.md): four pot symbols (`vase`, `bowl`, `cup`, `jar`) filled with `currentColor`, shaded with one gradient overlay, and reused everywhere by `<use>`.
-- [Live Product Demos](../../expression/techniques/live-product-demos.md): the glaze studio.
-- [Masks, Clips, And Hairlines](../../expression/techniques/surface-detail.md): marquee edge fade, rounded clips, hairlines.
+- [Image Weight](../../visual-design/techniques/image-weight.md): one drawn slot per screen, every scene in a rounded `sg-frame` clip and marked `data-surface`.
+- [Drawn Products](../../visual-design/techniques/drawn-products.md): four pot symbols (`vase`, `bowl`, `cup`, `jar`) filled with `currentColor`, shaded with one gradient overlay, and reused everywhere by `<use>`.
+- [Live Product Demos](../../design-engineering/techniques/live-product-demos.md): the glaze studio.
+- [Masks, Clips, And Hairlines](../../visual-design/techniques/surface-detail.md): marquee edge fade, rounded clips, hairlines.
 
 ## Layout Floor
 
@@ -51,7 +51,7 @@ Sticky header of 68px with `--sg-header: 84px`; hash targets land below it. Grid
 
 ## Measured Result
 
-Measured on 2026-09-28 at 1440x900 with the profiler behind [Measured Expression Benchmarks](../../expression/measured-benchmarks.md):
+Measured on 2026-09-28 at 1440x900 with the profiler behind [Measured Expression Benchmarks](../../visual-design/measured-benchmarks.md):
 
 - Largest text 73px over a 17px body (ratio 4.3; measured originals: median 3.95, p75 5.5).
 - 56 elements with transitions over about 7 screens (floor: 4 per screen; measured originals: median 76 per page).

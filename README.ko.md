@@ -12,7 +12,7 @@ description: 도메인별로 관리하는 이식 가능한 인터페이스 지�
   <img width="1774" height="887" alt="ChatGPT Image 2026년 9월 17일 오후 04_28_00" src="https://github.com/user-attachments/assets/a5ce35c0-546a-4e19-9d79-751a51c5e103" />
 </p>
 
-코딩 에이전트를 위한 인터페이스 지식 모음입니다. 레이아웃 패턴, 레시피, 모션, 디자인 엔지니어링, 플랫폼 가이드, 디자인 용어, 표현(Expression), UI 검증(UI Verification)을 도메인별로 관리하고, CLI나 MCP 서버로 검색해 읽을 수 있습니다.
+코딩 에이전트를 위한 인터페이스 지식 모음입니다. 레이아웃 패턴, 레시피, 제품 디자인, 모션, 디자인 엔지니어링, 플랫폼 가이드, 디자인 용어, 시각 디자인(Visual Design), 디자인 검증(Design Verification)을 도메인별로 관리하고, CLI나 MCP 서버로 검색해 읽을 수 있습니다.
 
 [English](README.md) · [Guide](GUIDE.md) · [Catalog](CATALOG.md) · [CLI reference](docs/cli.md) · [MCP server](docs/mcp.md) · [Contributing](CONTRIBUTING.md)
 
@@ -50,12 +50,12 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 | 도메인 | 맡는 것 |
 | --- | --- |
 | [Layout](layout/index.md) | 의미 있는 공간 구조, 흐름, 크기, 정렬, 포함 관계, 스크롤, 조합. |
-| [Motion](motion/index.md) | 모션 용어, 검토 절차, 근거 범위를 밝힌 실무 가이드. |
+| [Product Design](product-design/index.md) | 사용자가 무엇을 알고 하게 할지 정하는 일: 정보 위계, 콘텐츠, 탐색, 흐름과 상호작용. |
 | [Design Engineering](design-engineering/index.md) | 제품 계층의 구현 판단과 검증 질문. |
 | [Platform Guides](platform-guides/index.md) | 이름 있는 플랫폼 관례와의 범위를 정한 비교. |
 | [Design Terminology](design-terminology/index.md) | 디자인 시스템별 용어 정의, 용어군, 시스템 간 충돌 사례 비교. |
-| [Expression](expression/index.md) | 완성된 페이지의 아트 디렉션: 디렉션 브리프, 값이 있는 디렉션, 시각 기법 레시피, 브랜드 연구 정책. |
-| [UI Verification](ui-verification/index.md) | UI 검증: 상태별 안내, 클라이언트 실행 결함 리뷰, 흐름 테스트, 브라우저 증거, 전이 중 유지, 탐색형 QA, 사용성 리뷰를 하나의 판정·증거 규칙으로 묶음. |
+| [Visual Design](visual-design/index.md) | 완성된 페이지의 아트 디렉션: 디렉션 브리프, 값이 있는 디렉션, 시각 기법 레시피, 데이터 표현, 브랜드 연구 정책. |
+| [Design Verification](design-verification/index.md) | UI 검증: 상태별 안내, 클라이언트 실행 결함 리뷰, 흐름 테스트, 브라우저 증거, 전이 중 유지, 탐색형 QA, 사용성 리뷰를 하나의 판정·증거 규칙으로 묶음. |
 
 도메인마다 맡지 않는 것과 출처 정책은 [StyleGallery Domains](DOMAINS.md)에 있습니다.
 
@@ -69,12 +69,12 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 2. [Layout Pattern Catalog](CATALOG.md)와 [StyleGallery Domains](DOMAINS.md): 공간 문제를 이미 알 때(Catalog), 어느 도메인이 맡는 질문인지 알아야 할 때(Domains) 읽습니다.
 3. 도메인별 README: 한 도메인 안에서 작업할 때 읽습니다. 각 문서가 그 도메인의 모든 문서를 나열합니다.
    - [Layout](layout/index.md)
-   - [Motion](motion/index.md)
+   - [Product Design](product-design/index.md)
    - [Design Engineering](design-engineering/index.md)
    - [Platform Guides](platform-guides/index.md)
    - [Design Terminology](design-terminology/index.md)
-   - [Expression](expression/index.md)
-   - [UI Verification](ui-verification/index.md)
+   - [Visual Design](visual-design/index.md)
+   - [Design Verification](design-verification/index.md)
 4. [CLI reference](docs/cli.md)와 [MCP server and agent setup](docs/mcp.md): 터미널에서 실행하거나 에이전트에 연결할 때 읽습니다.
 5. [Contributing](CONTRIBUTING.md)과 [Governance, Lifecycle, And Docs-As-Code](GOVERNANCE.md): 패턴, 문서, 생성기, 검증 스크립트를 바꾸기 전에 읽습니다.
 
@@ -97,7 +97,7 @@ npx stylegallery read sg:layout/sticky-header --section css  # 필요한 섹션�
 - [Audit kit](quality/audit/README.md)
 - [Examples](examples/index.md)
 - [stylegallery-search skill](skills/stylegallery-search/SKILL.md)
-- [Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md)
+- [Consumer Migration Readiness](design-verification/consumer-migration-readiness.md)
 - [Agent-Native StyleGallery](consumer-reference/agent-native/README.md)
 - [SG Website Compilation](scripts/compiler/README.md)
 - [Agent instructions](AGENTS.md)

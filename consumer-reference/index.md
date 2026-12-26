@@ -31,4 +31,4 @@ Out of scope: profiles, themes, components, browser runtime, decorative styling,
 ## IA Navigation
 
 Parent: [StyleGallery](../index.md).
-Next: [Consumer Migration Readiness](../design-engineering/consumer-migration-readiness.md).
+Next: [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md).

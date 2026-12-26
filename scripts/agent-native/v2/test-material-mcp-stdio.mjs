@@ -257,7 +257,7 @@ try {
     assert.deepEqual(envelope(response), executeMaterialCli(cli));
   }
 
-  const selected = manifest.materials.filter(({ repository_path }) => ["layout/index.md", "motion/index.md", "design-engineering/index.md", "platform-guides/index.md", "design-terminology/index.md"].includes(repository_path));
+  const selected = manifest.materials.filter(({ repository_path }) => ["layout/index.md", "design-engineering/motion/index.md", "design-engineering/index.md", "platform-guides/index.md", "design-terminology/index.md"].includes(repository_path));
   selected.push(manifest.materials.find(({ domain, lifecycle }) => domain === "layout" && lifecycle === "generated"));
   for (const record of selected) {
     const response = await deadline(material.client.readResource({ uri: materialResourceUri(record.stable_ref) }), "read material");

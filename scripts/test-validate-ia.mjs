@@ -31,13 +31,13 @@ const baseFiles = {
     "| --- | --- |",
     "| [README](README.md) | Repository guide |",
     "| [Layout](layout/index.md) | Layout domain |",
-    "| [Motion](motion/index.md) | Motion domain |",
+    "| [Product Design](product-design/index.md) | Product Design domain |",
     "| [Design Engineering](design-engineering/index.md) | Design Engineering domain |",
     "| [Platform Guides](platform-guides/index.md) | Platform Guides domain |",
-    "| [Expression](expression/index.md) | Expression domain |",
-    "| [UI Verification](ui-verification/index.md) | UI Verification domain |",
+    "| [Visual Design](visual-design/index.md) | Expression domain |",
+    "| [Design Verification](design-verification/index.md) | UI Verification domain |",
     "| [Consumer Reference](consumer-reference/index.md) | Shared infrastructure contract |",
-    "| [Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md) | Migration method |",
+    "| [Consumer Migration Readiness](design-verification/consumer-migration-readiness.md) | Migration method |",
     "",
   ].join("\n"),
   "CONTRIBUTING.md": [
@@ -56,13 +56,13 @@ const baseFiles = {
     "Primary role: OKF bundle map.",
     "",
     "- [Layout](layout/index.md)",
-    "- [Motion](motion/index.md)",
+    "- [Product Design](product-design/index.md)",
     "- [Design Engineering](design-engineering/index.md)",
     "- [Platform Guides](platform-guides/index.md)",
-    "- [Expression](expression/index.md)",
-    "- [UI Verification](ui-verification/index.md)",
+    "- [Visual Design](visual-design/index.md)",
+    "- [Design Verification](design-verification/index.md)",
     "- [Consumer reference](consumer-reference/index.md)",
-    "- [Consumer migration readiness](design-engineering/consumer-migration-readiness.md)",
+    "- [Consumer migration readiness](design-verification/consumer-migration-readiness.md)",
     "",
   ].join("\n"),
   "GUIDE.md": [
@@ -103,11 +103,11 @@ const baseFiles = {
   "quality/evidence/index.md": "# Evidence\n\n- [Consumer migration evidence](consumer-migration.md)\n",
   "quality/evidence/consumer-migration.md": leaf("Consumer Migration Evidence", "index.md", "../../design-engineering/consumer-migration-readiness.md"),
   "layout/index.md": "# Layout\n\n- [Catalog](../CATALOG.md)\n",
-  "motion/index.md": "# Motion\n\n- [Review](review.md)\n",
-  "motion/review.md": leaf("Motion review", "index.md", "../design-engineering/index.md"),
-  "design-engineering/index.md": "# Design Engineering\n\n- [Craft](craft.md)\n- [Consumer Migration Readiness](consumer-migration-readiness.md)\n- [Reference Profiles](reference-profiles/index.md)\n",
+  "product-design/index.md": "# Product Design\n\n- [Review](review.md)\n",
+  "product-design/review.md": leaf("Product review", "index.md", "../design-engineering/index.md"),
+  "design-engineering/index.md": "# Design Engineering\n\n- [Craft](craft.md)\n- [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md)\n- [Reference Profiles](reference-profiles/index.md)\n",
   "design-engineering/craft.md": leaf("Craft", "index.md", "../platform-guides/index.md"),
-  "design-engineering/consumer-migration-readiness.md": leaf("Consumer Migration Readiness", "index.md", "../quality/gates/consumer-migration-evidence.md"),
+  "design-verification/consumer-migration-readiness.md": leaf("Consumer Migration Readiness", "index.md", "../quality/gates/consumer-migration-evidence.md"),
   "design-engineering/reference-profiles/index.md": "# Reference Profiles\n\n- [Governed Local Profiles](governed-local/index.md)\n- [External Adaptation](external-adaptation/index.md)\n\nParent: [Design Engineering](../index.md).\nNext: [Governed Local Profiles](governed-local/index.md).\n",
   "design-engineering/reference-profiles/governed-local/index.md": [
     "# Governed Local Profiles",
@@ -121,11 +121,11 @@ const baseFiles = {
   "design-engineering/reference-profiles/external-adaptation/index.md": "# External Adaptation\n\nParent: [Reference Profiles](../index.md).\nNext: [Platform Guides](../../../platform-guides/index.md).\n",
   "platform-guides/index.md": "# Platform Guides\n\n- [Apple](apple.md)\n",
   "platform-guides/apple.md": leaf("Apple", "index.md", "../layout/index.md"),
-  "expression/index.md": "# Expression\n\n- [Direction brief](direction-brief.md)\n",
-  "expression/direction-brief.md": leaf("Direction brief", "index.md", "../layout/index.md"),
-  "ui-verification/index.md": "# UI Verification\n\n- [Browser evidence](browser-evidence.md)\n",
-  "ui-verification/browser-evidence.md": leaf("Browser evidence", "index.md", "../layout/index.md"),
-  "consumer-reference/index.md": "# Consumer Reference\n\n- [Contract](contract.md)\n- [Consumer Migration Readiness](../design-engineering/consumer-migration-readiness.md)\n",
+  "visual-design/index.md": "# Expression\n\n- [Direction brief](direction-brief.md)\n",
+  "visual-design/direction-brief.md": leaf("Direction brief", "index.md", "../layout/index.md"),
+  "design-verification/index.md": "# UI Verification\n\n- [Browser evidence](browser-evidence.md)\n",
+  "design-verification/browser-evidence.md": leaf("Browser evidence", "index.md", "../layout/index.md"),
+  "consumer-reference/index.md": "# Consumer Reference\n\n- [Contract](contract.md)\n- [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md)\n",
   "consumer-reference/contract.md": leaf("Consumer Reference Contract", "index.md", "../quality/index.md"),
 };
 
@@ -161,16 +161,16 @@ const cases = [
   {
     name: "missing_motion_readme_route",
     mutate: {
-      "README.md": baseFiles["README.md"].replace("| [Motion](motion/index.md) | Motion domain |\n", ""),
+      "README.md": baseFiles["README.md"].replace("| [Product Design](product-design/index.md) | Product Design domain |\n", ""),
     },
-    expect: "README.md: missing [Motion](motion/index.md)",
+    expect: "README.md: missing [Product Design](product-design/index.md)",
   },
   {
     name: "motion_readme_route_only_in_fence",
     mutate: {
-      "README.md": baseFiles["README.md"].replace("| [Motion](motion/index.md) | Motion domain |\n", "```md\n[Motion](motion/index.md)\n```\n"),
+      "README.md": baseFiles["README.md"].replace("| [Product Design](product-design/index.md) | Product Design domain |\n", "```md\n[Product Design](product-design/index.md)\n```\n"),
     },
-    expect: "README.md: missing [Motion](motion/index.md)",
+    expect: "README.md: missing [Product Design](product-design/index.md)",
   },
   {
     name: "missing_design_engineering_index_route",
@@ -210,9 +210,9 @@ const cases = [
   {
     name: "missing_consumer_migration_root_route",
     mutate: {
-      "README.md": baseFiles["README.md"].replace("| [Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md) | Migration method |\n", ""),
+      "README.md": baseFiles["README.md"].replace("| [Consumer Migration Readiness](design-verification/consumer-migration-readiness.md) | Migration method |\n", ""),
     },
-    expect: "README.md: missing [Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md)",
+    expect: "README.md: missing [Consumer Migration Readiness](design-verification/consumer-migration-readiness.md)",
   },
   {
     name: "missing_consumer_migration_gate_route",
@@ -224,16 +224,16 @@ const cases = [
   {
     name: "missing_domain_leaf_parent",
     mutate: {
-      "motion/review.md": "# Motion review\n\nNext: [Next](../design-engineering/index.md)\n",
+      "product-design/review.md": "# Motion review\n\nNext: [Next](../design-engineering/index.md)\n",
     },
-    expect: "motion/review.md: missing Parent navigation link",
+    expect: "product-design/review.md: missing Parent navigation link",
   },
   {
     name: "missing_domain_leaf_next",
     mutate: {
-      "motion/review.md": "# Motion review\n\nParent: [Motion](index.md)\n",
+      "product-design/review.md": "# Motion review\n\nParent: [Motion](index.md)\n",
     },
-    expect: "motion/review.md: missing Next navigation link",
+    expect: "product-design/review.md: missing Next navigation link",
   },
   {
     name: "success_path",

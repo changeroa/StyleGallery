@@ -87,7 +87,7 @@ An inverse UI patch is not a backend undo protocol. The sample does not implemen
 - Deliver an old failure during a new edit; retain the new overlay.
 - Return a normalized server value and verify it replaces the prediction.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

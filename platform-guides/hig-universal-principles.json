@@ -1010,7 +1010,7 @@
       "source_url": "https://developer.apple.com/design/human-interface-guidelines/path-controls",
       "group": "Navigation and search",
       "disposition": "excluded",
-      "reason": "macOS path control; web breadcrumb guidance lives in design-engineering/evidence-patterns/breadcrumbs.md."
+      "reason": "macOS path control; web breadcrumb guidance lives in product-design/evidence-patterns/breadcrumbs.md."
     },
     {
       "page": "search-fields",
@@ -1043,7 +1043,7 @@
       "source_url": "https://developer.apple.com/design/human-interface-guidelines/token-fields",
       "group": "Navigation and search",
       "disposition": "excluded",
-      "reason": "macOS token field; web chip-input guidance lives in design-engineering/evidence-patterns/autocomplete.md."
+      "reason": "macOS token field; web chip-input guidance lives in product-design/evidence-patterns/autocomplete.md."
     },
     {
       "page": "action-sheets",

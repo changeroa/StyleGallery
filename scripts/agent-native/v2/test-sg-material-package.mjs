@@ -153,7 +153,7 @@ const required = new Set([
   // `stylegallery audit status` validates ledgers against this schema at runtime.
   "quality/audit/ledger.schema.json",
   // Companion machine catalogs are runtime inputs, never material admission.
-  "expression/anti-patterns.json",
+  "design-verification/anti-patterns.json",
   "platform-guides/hig-universal-principles.json",
   // Transport setup documentation is packaged without admitting tool code or
   // private upstream documents to the governed material corpus.
@@ -176,7 +176,7 @@ try {
   }
   // Fixture entries exist only in this copy; the published table stays empty.
   const movedPath = "consumer-reference/agent-native/v2/moved-references.json";
-  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(repositoryRoot, movedPath), "utf8")).entries, []);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(repositoryRoot, movedPath), "utf8")).entries.length, 63);
   fs.writeFileSync(path.join(packageCopy, movedPath), JSON.stringify({ schema_version: "1.0", entries: movedFixture }));
   const packed = spawnSync("npm", ["pack", "--json", "--pack-destination", packOutput], {
     cwd: packageCopy,
@@ -293,7 +293,7 @@ try {
         (error) => error.message.includes("material_reference_moved") && error.message.includes(movedTarget.id) && error.message.includes(movedTarget.path), reference);
     }
     const domainWorkflows = [
-      ["motion interaction recipes", "motion/interaction-recipes.md"],
+      ["motion interaction recipes", "design-engineering/motion/interaction-recipes.md"],
       ["component contract", "design-engineering/component-contract.md"],
       ["상태 관리", "design-engineering/state-management/index.md"],
       ["latest request wins", "design-engineering/state-management/patterns/latest-request-wins.md"],

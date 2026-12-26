@@ -50,12 +50,12 @@ Every command prints JSON. Options: [CLI reference](docs/cli.md). Setup details:
 | Domain | Owns |
 | --- | --- |
 | [Layout](layout/index.md) | Semantic spatial structure, flow, sizing, alignment, containment, scrolling, and composition. |
-| [Motion](motion/index.md) | Motion terminology, review procedure, and evidence-bounded practice guidance. |
+| [Product Design](product-design/index.md) | Deciding what users learn and do: information hierarchy, content, navigation, and flow and interaction choices. |
 | [Design Engineering](design-engineering/index.md) | Product-layer craft decisions and verification questions. |
 | [Platform Guides](platform-guides/index.md) | Bounded comparison with named platform conventions. |
 | [Design Terminology](design-terminology/index.md) | Comparative design-term definitions, term families, and cross-system conflict cases for named systems. |
-| [Expression](expression/index.md) | Art direction for finished pages: direction briefs, named directions with values, visual technique recipes, and brand-study policy. |
-| [UI Verification](ui-verification/index.md) | Verifying product UI work: state guidance, client runtime review, flow tests, browser evidence, transition stability, exploratory QA, and usability review, with one verdict and evidence contract. |
+| [Visual Design](visual-design/index.md) | Art direction for finished pages: direction briefs, named directions with values, visual technique recipes, data presentation, and brand-study policy. |
+| [Design Verification](design-verification/index.md) | Verifying product UI work: state guidance, client runtime review, flow tests, browser evidence, transition stability, exploratory QA, and usability review, with one verdict and evidence contract. |
 
 Not owned by each domain: [StyleGallery Domains](DOMAINS.md).
 
@@ -69,12 +69,12 @@ Reading order:
 2. [Layout Pattern Catalog](CATALOG.md) and [StyleGallery Domains](DOMAINS.md): read when you know the spatial problem (Catalog) or need to know which domain owns a question (Domains).
 3. Domain READMEs: read when you work inside one domain. Each lists every document in it.
    - [Layout](layout/index.md)
-   - [Motion](motion/index.md)
+   - [Product Design](product-design/index.md)
    - [Design Engineering](design-engineering/index.md)
    - [Platform Guides](platform-guides/index.md)
    - [Design Terminology](design-terminology/index.md)
-   - [Expression](expression/index.md)
-   - [UI Verification](ui-verification/index.md)
+   - [Visual Design](visual-design/index.md)
+   - [Design Verification](design-verification/index.md)
 4. [CLI reference](docs/cli.md) and [MCP server and agent setup](docs/mcp.md): read when you run StyleGallery from a terminal or connect it to an agent.
 5. [Contributing](CONTRIBUTING.md) and [Governance, Lifecycle, And Docs-As-Code](GOVERNANCE.md): read before you change a pattern, document, generator, or validator.
 
@@ -97,7 +97,7 @@ Every other document is listed in one of these:
 - [Audit kit](quality/audit/README.md)
 - [Examples](examples/index.md)
 - [stylegallery-search skill](skills/stylegallery-search/SKILL.md)
-- [Consumer Migration Readiness](design-engineering/consumer-migration-readiness.md)
+- [Consumer Migration Readiness](design-verification/consumer-migration-readiness.md)
 - [Agent-Native StyleGallery](consumer-reference/agent-native/README.md)
 - [SG Website Compilation](scripts/compiler/README.md)
 - [Agent instructions](AGENTS.md)

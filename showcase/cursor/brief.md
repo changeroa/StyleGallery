@@ -21,7 +21,7 @@ Reference: the captured cursor.com home (Korean locale, 2026-09-21, 1440x900, 8,
 
 ## Techniques
 
-- [Grain and texture](../../expression/techniques/grain-and-texture.md) with multiply-blended SVG turbulence on painted panels.
+- [Grain and texture](../../visual-design/techniques/grain-and-texture.md) with multiply-blended SVG turbulence on painted panels.
 - Two-tone feature headlines (ink sentence, grey continuation).
 
 ## Layout Floor

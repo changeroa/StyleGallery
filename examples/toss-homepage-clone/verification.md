@@ -43,4 +43,4 @@ Consumer reference reason: This standalone clone verification selects no consume
 
 No design-terminology records were used.
 
-Related UI Verification guidance: [Browser Evidence And Verdicts](../../ui-verification/browser-evidence.md), [Krug Usability Review](../../ui-verification/usability-review.md).
+Related UI Verification guidance: [Browser Evidence And Verdicts](../../design-verification/browser-evidence.md), [Krug Usability Review](../../design-verification/usability-review.md).

@@ -77,7 +77,7 @@ A UI reset is not an authorization or secure data-erasure mechanism.
 - Switch A → B → A; reject the first generation's callback.
 - Inspect focus, local errors, draft, and subscriptions after switching.
 
-Record actual outcomes separately using the [verification matrix](../verification.md).
+Record actual outcomes separately using the [verification matrix](../../../design-verification/state-management/verification.md).
 
 ## Source, License, And Attribution
 

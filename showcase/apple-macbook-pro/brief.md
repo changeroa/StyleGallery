@@ -21,7 +21,7 @@ Reference: the captured apple.com/macbook-pro page (2026-09-21, 1440x900, 30,873
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) with the kit's `sg-track`/`sg-stage` pinned stage.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) with the kit's `sg-track`/`sg-stage` pinned stage.
 - Gradient-clipped display text; dark-to-light local nav switch.
 
 ## Layout Floor

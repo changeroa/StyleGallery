@@ -22,7 +22,7 @@ Reference: the captured arc.net home (2026-09-21, 1440x900, 6,035px). Mood: a zi
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for the pinned window.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for the pinned window.
 - Scalloped edges from repeating radial-gradient masks.
 
 ## Layout Floor

@@ -65,17 +65,7 @@
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "design-engineering/consumer-migration-readiness.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
       "repository_path": "design-engineering/decision-tree.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/design-decision-sequence.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
     },
@@ -110,71 +100,6 @@
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "design-engineering/evidence-patterns/autocomplete.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/bottom-navigation.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/breadcrumbs.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/dark-mode-contrast.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/data-tables.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/empty-states.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/error-recovery.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/faceted-filters.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/form-labels.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/index.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/inline-validation.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/input-masks.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "design-engineering/evidence-patterns/tabs-and-segmented-controls.md",
-      "domain": "design-engineering",
-      "lifecycle": "experimental"
-    },
-    {
       "repository_path": "design-engineering/index.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
@@ -186,6 +111,61 @@
     },
     {
       "repository_path": "design-engineering/loading-and-feedback.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/accessible-motion.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/index.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/interaction-recipes.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/interruption-and-retargeting.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/motion-brief.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/observed-choreography.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/practice-reference.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/rendering-and-performance.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/techniques/kinetic-type.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/techniques/scroll-choreography.md",
+      "domain": "design-engineering",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-engineering/motion/vocabulary.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
     },
@@ -295,7 +275,7 @@
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "design-engineering/state-management/verification.md",
+      "repository_path": "design-engineering/techniques/live-product-demos.md",
       "domain": "design-engineering",
       "lifecycle": "experimental"
     },
@@ -360,6 +340,96 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "design-verification/anti-patterns.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/behavior-flow-tests.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/browser-evidence.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/client-runtime-review.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/consumer-migration-readiness.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/evidence-patterns/dark-mode-contrast.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/exploratory-qa.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/index.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/motion/review-workflow.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/motion/usability-anti-patterns.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/sources.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/state-design-cases.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/state-design.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/state-management/verification.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/transition-stability-tests.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/transition-stability.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/usability-review.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "design-verification/usability-user-testing.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "docs/cli.md",
       "domain": "shared",
       "lifecycle": "stable"
@@ -373,51 +443,6 @@
       "repository_path": "docs/releasing.md",
       "domain": "shared",
       "lifecycle": "stable"
-    },
-    {
-      "repository_path": "expression/anti-patterns.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/brand-studies.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/direction-brief.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/directions/nocturne-editorial.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/directions/warm-print.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/index.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/techniques/gradient-atmosphere.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/techniques/grain-and-texture.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "expression/techniques/webgl-hero.md",
-      "domain": "expression",
-      "lifecycle": "experimental"
     },
     {
       "repository_path": "guides/decision-tree.md",
@@ -458,76 +483,6 @@
       "repository_path": "log.md",
       "domain": "shared",
       "lifecycle": "stable"
-    },
-    {
-      "repository_path": "motion/accessible-motion.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/decision-tree.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/index.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/interaction-recipes.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/interruption-and-retargeting.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/motion-brief.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/observed-choreography.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/practice-reference.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/rendering-and-performance.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/review-workflow.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/techniques/kinetic-type.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/techniques/scroll-choreography.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/usability-anti-patterns.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
-    },
-    {
-      "repository_path": "motion/vocabulary.md",
-      "domain": "motion",
-      "lifecycle": "experimental"
     },
     {
       "repository_path": "patterns/centering/center.md",
@@ -860,6 +815,76 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "product-design/design-decision-sequence.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/autocomplete.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/bottom-navigation.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/breadcrumbs.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/empty-states.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/error-recovery.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/faceted-filters.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/form-labels.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/index.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/inline-validation.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/input-masks.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/evidence-patterns/tabs-and-segmented-controls.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/index.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "product-design/motion/decision-tree.md",
+      "domain": "product-design",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "quality/audit/README.md",
       "domain": "shared",
       "lifecycle": "stable"
@@ -1075,63 +1100,103 @@
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/behavior-flow-tests.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/brand-studies.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/browser-evidence.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/direction-brief.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/client-runtime-review.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/developer-tool.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/exploratory-qa.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/fintech-clarity.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/index.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/hardware-catalogue.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/sources.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/korean-service.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/state-design-cases.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/nocturne-editorial.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/state-design.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/directions/warm-print.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/transition-stability-tests.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/evidence-patterns/data-tables.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/transition-stability.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/index.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/usability-review.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/measured-benchmarks.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     },
     {
-      "repository_path": "ui-verification/usability-user-testing.md",
-      "domain": "ui-verification",
+      "repository_path": "visual-design/study-atlas.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/canvas-3d.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/display-type-calibration.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/drawn-products.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/gradient-atmosphere.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/grain-and-texture.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/image-weight.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/surface-detail.md",
+      "domain": "visual-design",
+      "lifecycle": "experimental"
+    },
+    {
+      "repository_path": "visual-design/techniques/webgl-hero.md",
+      "domain": "visual-design",
       "lifecycle": "experimental"
     }
   ],
@@ -1212,5 +1277,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:254ce8242acb9ce1358dece647f2e3c662c986798b76f9b9e7a1305c6959056c"
+  "version_id": "sg:policy/material-admission-v2@sha256:73151639cfdbbfd932e9b528a311dc5d23636a038b2696f13523d1d7e205fffd"
 }

@@ -201,7 +201,7 @@ function mutatedRuntimeRecord(name, source, fixture) {
 }
 
 function documentedLifecycleIsExecutable() {
-  const document = fs.readFileSync(path.join(repositoryRoot, "design-engineering", "consumer-migration-readiness.md"), "utf8");
+  const document = fs.readFileSync(path.join(repositoryRoot, "design-verification", "consumer-migration-readiness.md"), "utf8");
   const start = document.indexOf("## Verification Contract");
   const end = document.indexOf("## Source, License, And Attribution");
   const verification = document.slice(start, end);

@@ -130,7 +130,7 @@ const files = {
     "Final implementation proof:",
     "",
   ].join("\n"),
-  "design-engineering/consumer-migration-readiness.md": [
+  "design-verification/consumer-migration-readiness.md": [
     "---",
     "lifecycle: experimental",
     "provenance_kind: local",
@@ -225,9 +225,9 @@ const cases = [
   {
     name: "missing_migration_dimension",
     mutate: {
-      "design-engineering/consumer-migration-readiness.md": files["design-engineering/consumer-migration-readiness.md"].replace("`atomic_batch_behavior`", "`batch_behavior`"),
+      "design-verification/consumer-migration-readiness.md": files["design-verification/consumer-migration-readiness.md"].replace("`atomic_batch_behavior`", "`batch_behavior`"),
     },
-    expect: "design-engineering/consumer-migration-readiness.md: missing `atomic_batch_behavior`",
+    expect: "design-verification/consumer-migration-readiness.md: missing `atomic_batch_behavior`",
   },
   {
     name: "migration_field_in_ordinary_handoff",

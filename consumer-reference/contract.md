@@ -29,7 +29,7 @@ Consumer reference reason: This handoff does not require consumer-specific visua
 
 ### Migration-Only Extension
 
-An ordinary implementation handoff uses only the shape above. When an existing consumer is being migrated and explicitly elects the experimental [Consumer Migration Readiness](../design-engineering/consumer-migration-readiness.md) method, add:
+An ordinary implementation handoff uses only the shape above. When an existing consumer is being migrated and explicitly elects the experimental [Consumer Migration Readiness](../design-verification/consumer-migration-readiness.md) method, add:
 
 ```txt
 Consumer migration conformance: declared

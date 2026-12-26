@@ -42,7 +42,7 @@ A user in any row above never meets a snag, a surprise, a regression, or a degra
 15. **I15 No regression.** The repository's existing validators report the same failures as before, the material registry stays consistent, and every new Markdown file passes OKF and link validation.
 16. **I16 No empty screen.** Every screen a visitor scrolls to shows a picture, drawn scene, render, or live product surface, or dense text; never a headline alone on a gradient.
 17. **I17 The page answers.** Links, buttons, cards, tabs, and media frames change state under the pointer, quickly (100-320ms), on enough elements that the page feels alive between its big moments.
-18. **I18 Finished surfaces.** Masks, rounded clips, and hairlines finish the surfaces, as they do on the measured originals in [Measured Expression Benchmarks](../expression/measured-benchmarks.md).
+18. **I18 Finished surfaces.** Masks, rounded clips, and hairlines finish the surfaces, as they do on the measured originals in [Measured Expression Benchmarks](../visual-design/measured-benchmarks.md).
 
 ## QA Scenarios
 
@@ -78,4 +78,4 @@ Automated scenarios run in `node scripts/check-showcase.mjs` for every work and 
 ## IA Navigation
 
 Parent: [Showcase](README.md).
-Next: [Expression](../expression/index.md).
+Next: [Visual Design](../visual-design/index.md).

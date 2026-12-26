@@ -33,11 +33,11 @@ Do not use `mixed` as a mode. If a page has more than one reading posture, keep 
 | `index.md` | Reference | None | OKF bundle index and link map. |
 | `log.md` | Reference | None | Chronological update record. |
 | `layout/index.md` | Reference | How-to | Enter the existing Layout planning, pattern, recipe, and quality routes without moving them. |
-| `motion/index.md` | Reference | Explanation | Enter Motion terminology, review, and practice references. |
+| `design-engineering/motion/index.md` | Reference | Explanation | Enter Motion terminology, review, and practice references. |
 | `motion/*.md` | Reference or How-to | Explanation | Apply experimental motion terminology and review guidance inside its evidence boundary. |
 | `design-engineering/index.md` | Reference | Explanation | Enter Design Engineering product-level decision guidance. |
 | `design-engineering/*.md` | Explanation | How-to | Apply experimental practitioner methods without treating taste as proof. |
-| `design-engineering/consumer-migration-readiness.md` | How-to | Policy/procedure | Build a consumer-owned migration evidence chain without claiming universal authority. |
+| `design-verification/consumer-migration-readiness.md` | How-to | Policy/procedure | Build a consumer-owned migration evidence chain without claiming universal authority. |
 | `platform-guides/index.md` | Reference | Explanation | Enter bounded comparative platform references. |
 | `platform-guides/*.md` | Explanation | Reference | Compare a named platform with explicit source, version, adaptation, and evidence limits. |
 | `guides/decision-tree.md` | How-to | Reference | Route from constraints to pattern families and recipes. |
@@ -124,9 +124,9 @@ The wildcard rows are intentional. Generated pattern pages share one stable refe
 | --- | --- | --- |
 | Understand what the repository is for. | `README.md` | `DOMAINS.md` |
 | Choose the owning StyleGallery domain. | `DOMAINS.md` | The selected domain `index.md` |
-| Name or review product motion. | `motion/index.md` | The matching Motion reference or workflow |
+| Name or review product motion. | `design-engineering/motion/index.md` | The matching Motion reference or workflow |
 | Review a product-level craft decision. | `design-engineering/index.md` | `design-engineering/interface-craft.md`, then the relevant quality gate |
-| Prove an existing consumer migration. | `design-engineering/consumer-migration-readiness.md` | `quality/gates/consumer-migration-evidence.md`, then the consumer-owned conformance record |
+| Prove an existing consumer migration. | `design-verification/consumer-migration-readiness.md` | `quality/gates/consumer-migration-evidence.md`, then the consumer-owned conformance record |
 | Compare an Apple interaction convention. | `platform-guides/index.md` | `platform-guides/apple-interaction.md` and current official sources |
 | Choose a layout when the pattern name is unknown. | `GUIDE.md` | `guides/decision-tree.md` |
 | Turn raw content into a homepage or webpage. | `guides/webpage-generation-workflow.md` | `recipes/homepage.md`, `quality/gates/harmony-evaluation.md` |

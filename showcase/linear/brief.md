@@ -22,8 +22,8 @@ Reference: the captured linear.app landing page. Mood: near-black calm, one neo-
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md) for scroll-derived progress.
-- [Kinetic type](../../motion/techniques/kinetic-type.md) for split-word entrance and scroll-read highlighting.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md) for scroll-derived progress.
+- [Kinetic type](../../design-engineering/motion/techniques/kinetic-type.md) for split-word entrance and scroll-read highlighting.
 - Masked product surfaces and the repeated two-column feature header come from the capture.
 
 ## Layout Floor

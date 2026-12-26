@@ -22,8 +22,8 @@ Reference: the captured toss.im home. Mood: daylight, white space, one confident
 
 ## Techniques
 
-- [Scroll choreography](../../motion/techniques/scroll-choreography.md): sticky stages with progress derived from position.
-- [Gradient atmosphere](../../expression/techniques/gradient-atmosphere.md) for painted scenes.
+- [Scroll choreography](../../design-engineering/motion/techniques/scroll-choreography.md): sticky stages with progress derived from position.
+- [Gradient atmosphere](../../visual-design/techniques/gradient-atmosphere.md) for painted scenes.
 - Clip-path inset growth for card-to-full-bleed transitions; scroll fades use text color alpha, never opacity, so offline reading checks stay green.
 
 ## Layout Floor

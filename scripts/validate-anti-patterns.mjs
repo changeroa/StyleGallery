@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-// Validates expression/anti-patterns.json, the machine-readable AI-slop catalog,
-// and its agreement with expression/anti-patterns.md.
+// Validates design-verification/anti-patterns.json, the machine-readable AI-slop catalog,
+// and its agreement with design-verification/anti-patterns.md.
 //   node scripts/validate-anti-patterns.mjs [--catalog <file>] [--json]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CATALOG = "expression/anti-patterns.json";
+const CATALOG = "design-verification/anti-patterns.json";
 const ID_PATTERN = /^slop\.[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TOP_KEYS = ["schema_version", "record_kind", "title", "companion_document", "lifecycle", "description", "measurement_context", "entries", "reviewed_and_rejected"];
 const ENTRY_FIELDS = ["id", "first_seen", "evidence_grade", "title", "definition", "detectable", "severity", "rationale", "sources"];
 const EVIDENCE_GRADES = ["measured-differential", "measured-baseline", "consensus-opinion", "owner-taste"];
 const REJECTED_FIELDS = ["id", "title", "source_repository", "source_path", "source_revision", "reason"];
 const DETECTION_FIELDS = ["scope", "measure", "threshold", "violation"];
-const BENCHMARK_SOURCES = ["expression/measured-benchmarks.md", "showcase/QA.md"];
+const BENCHMARK_SOURCES = ["visual-design/measured-benchmarks.md", "showcase/QA.md"];
 // The catalog must keep covering the anti-patterns P3 was commissioned to name.
 export const REQUIRED_IDS = [
   "slop.headline-only-gradient-screen",

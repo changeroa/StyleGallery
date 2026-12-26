@@ -147,4 +147,4 @@ Acceptance checks:
 ## IA Navigation
 
 Parent: [StyleGallery](../index.md).
-Next: [Motion](../motion/index.md).
+Next: [Motion](../design-engineering/motion/index.md).
