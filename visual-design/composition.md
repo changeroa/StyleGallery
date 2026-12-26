@@ -56,7 +56,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Does not fit when:** symmetry is used as a beauty score. **Book:** on real web pages that relationship was weak.
 - **If misused:** one side is empty for no reason.
 - **Check:** blur the screen and see whether the first-priority item sits near the center of weight or the starting point. Repeat with real photos and text.
-- **Basis:** **Book:** Clarke, chapter 6; Hass, section 3.4; Noam Tractinsky,, *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 19.2.1.
+- **Basis:** **Book:** Clarke, chapter 6; Hass, section 3.4; Noam Tractinsky, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 19.2.1.
 
 ### 4. Leave Looking Room And Crop
 

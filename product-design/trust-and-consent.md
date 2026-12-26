@@ -38,7 +38,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Does not fit when:** color or badges are used to raise trust. **Book:** few studies have tested rules such as "finance means blue."
 - **If misused:** eight certification logos and no way to learn how refunds work.
 - **Check:** stop just before payment and ask what the total is and how to take it back.
-- **Basis:** **Book:** Dianne Cyr,, *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), chapter 38. One book. **Our judgment:** how it is applied.
+- **Basis:** **Book:** Dianne Cyr, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), chapter 38. One book. **Our judgment:** how it is applied.
 
 ### 2. Separate Persuasion From Deception
 

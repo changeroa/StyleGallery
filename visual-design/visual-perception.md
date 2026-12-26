@@ -39,7 +39,7 @@ Gestalt is a framework that organizes observed phenomena; it is not an explanati
 - **Does not fit when:** signals say different things. **Book:** some signals overpower others.
 - **If misused:** a label reads as belonging to the field below it; card borders multiply until the grouping disappears.
 - **Check:** replace the wording with gray bars, ask someone to draw the groups, and compare with the real groups. At 320px width and 200% enlargement, measure that space inside a group stays smaller than space between groups.
-- **Basis:** **Book:** Johnson, chapter 2; Stephen Few,, *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 35.3; Kieran Healy, *Data Visualization: A Practical Introduction*, 2nd edition web manuscript (year unverified), chapter 1; Patrick J. Lynch and Sarah Horton, *Web Style Guide*, 4th edition, 2016, chapter 8. **Our judgment:** the escalation order.
+- **Basis:** **Book:** Johnson, chapter 2; Stephen Few, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 35.3; Kieran Healy, *Data Visualization: A Practical Introduction*, 2nd edition web manuscript (year unverified), chapter 1; Patrick J. Lynch and Sarah Horton, *Web Style Guide*, 4th edition, 2016, chapter 8. **Our judgment:** the escalation order.
 
 ### 2. Separate Front From Back
 

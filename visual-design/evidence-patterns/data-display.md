@@ -35,7 +35,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Does not fit when:** there is a single number, where **our judgment** prefers text; or there are two questions, which need two figures.
 - **If misused:** readers of the chart keep pressing download.
 - **Check:** have someone answer from the figure alone and record time and wrong answers.
-- **Basis:** **Book:** Stephen Few,, *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), chapter 35, introduction and section 35.2. One book. **Our judgment:** question first.
+- **Basis:** **Book:** Stephen Few, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), chapter 35, introduction and section 35.2. One book. **Our judgment:** question first.
 
 ### 2. Keep Axes And Areas Honest
 
