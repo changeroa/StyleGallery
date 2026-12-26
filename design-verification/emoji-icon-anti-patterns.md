@@ -40,7 +40,6 @@ Claude, GPT, and Gemini each have a code-screen slot and an image-generation slo
 | Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [doc-tools commit 8b0fc5a](https://github.com/major-NEELKAMAL/doc-tools/commit/8b0fc5a061b1) | Claude Opus 5.5 | 2026-12-15 | 2026-12-26 | Added buttons, links, and labels that each start with an emoji (`🔁 Change`, `✂️ Apply crop`, `🛡️ Privacy policy`). The commit title says adding emoji icons was the task. |
-| [selim-academy commit 50f4bc9](https://github.com/elsayedselim09/selim-academy/commit/50f4bc916e14) | Claude Opus 5.5 | 2026-12-21 | 2026-12-26 | A redesign titled "unified SVG icons" whose added lines include quick-action chips and filter buttons that each start with an emoji. |
 | [Hacker News comment 45872833](https://news.ycombinator.com/item?id=45872833) | Claude, version unverified (버전 미확인) | 2025-11-10 | 2026-12-26 | A commenter describes one posted site as having gradients and emoji, and attributes it to Claude Code from its commit co-author lines. |
 | [Hacker News comment 44597780](https://news.ycombinator.com/item?id=44597780) | Claude, version unverified (버전 미확인) | 2025-07-17 | 2026-12-26 | A refresh button's self-drawn circular arrow had its arrowhead pointing at the center of the circle. This is a drawn icon, not an emoji. |
 
@@ -52,7 +51,7 @@ Not applicable. Anthropic states that Claude [cannot generate or edit images](ht
 
 | Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
-| [Deadlock-Bots commit ecea79f](https://github.com/EarlySalty/Deadlock-Bots/commit/ecea79f82275) | GPT 5.6 | 2026-07-14 | 2026-12-26 | A merge whose title says it adds audit log actions with emoji icons: the added action filter options starts with an emoji, and several options in a row share one (`📁` for three channel actions, `🔐` for three permission actions). |
+| [Deadlock-Bots commit ecea79f](https://github.com/EarlySalty/Deadlock-Bots/commit/ecea79f82275) | GPT 5.6 | 2026-07-14 | 2026-12-26 | A merge whose title says it adds audit log actions with emoji icons: the added action filter options each start with an emoji, and several options in a row share one (`📁` for three channel actions, `🔐` for three permission actions). |
 
 ### GPT: image generation
 
@@ -78,8 +77,8 @@ No verified case (확인한 사례 없음) for a model outside these three. The 
 | Source | Model and version | Published | Checked | What the source contains |
 | --- | --- | --- | --- | --- |
 | [pontoao commit e67014d](https://github.com/manpito/pontoao/commit/e67014d91c2b) | Model unverified (모델 미확인); authored by the Jules agent | 2026-10-20 | 2026-12-26 | Every side-menu item gets an emoji in the icon slot. The commit title says colored icons were the task. |
-| [edem2627-aldea commit f8cd1fc](https://github.com/mimove/edem2627-aldea/commit/f8cd1fc96342) | Model unverified (모델 미확인); co-authored by Codex | 2026-12-26 | 2026-12-26 | Map signs in a game screen each start with an emoji. |
-| [StyleGallery generation trial](../examples/design-system-generation/README.md) | Model unverified (모델 미확인) | 2026-12-25 | 2026-12-26 | Every plant has the same leaf icon, although the specimen and the screen reference vary it by plant. |
+| [edem2627-aldea commit f8cd1fc](https://github.com/mimove/edem2627-aldea/commit/f8cd1fc96342) | Model unverified (모델 미확인); co-authored by Codex | 2026-12-26 | 2026-12-26 | Map signs in a game screen each start with an emoji. The signs already carried emoji before this commit, which rewrites them. |
+| [StyleGallery generation trial](../examples/design-system-generation/README.md) | Model unverified (모델 미확인) | 2026-12-26 | 2026-12-26 | Every plant has the same leaf icon, although the specimen and the screen reference vary it by plant. |
 
 ## Anti-Patterns
 
@@ -95,7 +94,7 @@ No verified case (확인한 사례 없음) for a model outside these three. The 
 - **Spot it:** most headings, buttons, or options start with an emoji, so none of them stands out.
 - **Why it matters:** the marks compete with the labels and with the primary action.
 - **Use instead:** text labels, with hierarchy from size, weight, and space. Leave an icon only where it helps a user find or tell apart an action.
-- **Cases:** doc-tools, selim-academy, Deadlock-Bots, edem2627-aldea.
+- **Cases:** doc-tools, Deadlock-Bots, edem2627-aldea.
 
 ### Drawing that does not fit the meaning
 
