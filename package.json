@@ -120,6 +120,7 @@
     "design-verification/browser-evidence.md",
     "design-verification/client-runtime-review.md",
     "design-verification/consumer-migration-readiness.md",
+    "design-verification/emoji-icon-anti-patterns.md",
     "design-verification/evidence-patterns/dark-mode-contrast.md",
     "design-verification/exploratory-qa.md",
     "design-verification/index.md",

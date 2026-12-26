@@ -185,6 +185,7 @@ const domainDetails = {
       { path: "design-verification/transition-stability-tests.md", provenance: "local" },
       { path: "design-verification/exploratory-qa.md", provenance: "local" },
       { path: "design-verification/usability-review.md", provenance: "local" },
+      { path: "design-verification/emoji-icon-anti-patterns.md", provenance: "local" },
       { path: "design-verification/usability-user-testing.md", provenance: "local" },
       { path: "design-verification/sources.md", provenance: "local" },
     ],

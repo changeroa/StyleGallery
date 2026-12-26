@@ -365,6 +365,11 @@
       "lifecycle": "experimental"
     },
     {
+      "repository_path": "design-verification/emoji-icon-anti-patterns.md",
+      "domain": "design-verification",
+      "lifecycle": "experimental"
+    },
+    {
       "repository_path": "design-verification/evidence-patterns/dark-mode-contrast.md",
       "domain": "design-verification",
       "lifecycle": "experimental"
@@ -1297,5 +1302,5 @@
       "code": "material_path_internal_excluded"
     }
   ],
-  "version_id": "sg:policy/material-admission-v2@sha256:d020e74eaa81c3ef08f72783a37ea50aedcf47de4bac92a45a8879a838958763"
+  "version_id": "sg:policy/material-admission-v2@sha256:2c5b5d8fe9d35ede57506eb689ef4701ca437f2235d6741c03882a39ce7ddd4a"
 }

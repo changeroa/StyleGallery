@@ -122,6 +122,7 @@ Read [UI Verification Sources And Scope](sources.md) only to explain the applica
 - [State verification matrix](state-management/verification.md)
 - [Dark Mode Contrast](evidence-patterns/dark-mode-contrast.md)
 - [AI-Slop UI Anti-Patterns](anti-patterns.md)
+- [Emoji And Icon Anti-Patterns By Model](emoji-icon-anti-patterns.md)
 - [Motion Review Workflow](motion/review-workflow.md)
 - [Motion Usability Anti-Patterns](motion/usability-anti-patterns.md)
 
