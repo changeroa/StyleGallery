@@ -29,13 +29,13 @@ Grouping and emphasis as perception belong to [Gestalt Visual Perception](visual
 
 ## Reusable Method
 
-Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users. Sources disagree more here than elsewhere, so read the condition with each rule.
+Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users. A sentence under Fits when, Does not fit when, If misused, or Check that carries no label is our judgment. Sources disagree more here than elsewhere, so read the condition with each rule.
 
 ### 1. Show Rank As A Visible Difference
 
 - **Decide:** what is first, second, and later on screen. **Book:** differences in size, weight, color, and position read as importance, and it helps to begin by changing one attribute per level.
 - **Fits when:** a screen with one decision has one focal point.
-- **Does not fit when:** a dashboard serves several tasks. **Our judgment:** give each region one focal point. **Book:** when the rank itself is undecided, drawing cannot fix it.
+- **Does not fit when:** a dashboard serves several tasks. **Our judgment:** give each region one focal point. **Book:** when the rank itself is undecided, drawing cannot fix it (*Web Style Guide*, chapter 8).
 - **If misused:** two primary buttons compete; text looks like a heading but a screen reader announces plain text.
 - **Check:** ask what three things were seen first and compare with the written rank. Compare with the heading structure.
 - **Basis:** **Book:** Patrick J. Lynch and Sarah Horton, *Web Style Guide*, 4th edition, 2016, chapters 8 and 9; Alex Hass, *Graphic Design and Print Production Fundamentals* (BCcampus), 2015, section 3.3; Andy Clarke, *Art Direction for the Web*, 2019, chapter 6.
@@ -46,14 +46,14 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Fits when:** content has recurring relationships.
 - **Does not fit when:** cards would be invented to fill empty cells.
 - **If misused:** a few pixels of offset read as a mistake; on a narrow screen secondary text comes before the body.
-- **Check:** break it with the longest title, a missing image, 200% text, and 320px width.
+- **Check:** **Book:** design for the worst case (Boulton, chapter 24). **Our judgment:** break it with the longest title, a missing image, 200% text, and 320px width.
 - **Basis:** **Book:** Mark Boulton, *Designing for the Web*, 2009, chapters 23 and 24; Hass, section 3.4; Rune Madsen, *Programming Design Systems*, web edition (year unverified), geometric composition; Clarke, chapter 6; *Web Style Guide*, chapter 8. **Our judgment:** the conditions that separate convention from offset.
 
 ### 3. Balance The Page
 
 - **Decide:** symmetrical or asymmetrical. **Book:** symmetry reads calm and asymmetry reads energetic; simple content suits symmetry and varied content suits asymmetry. **Our judgment:** balance the pull on the eye, which equal pixel widths do not guarantee.
 - **Fits when:** the content type is known.
-- **Does not fit when:** symmetry is used as a beauty score. **Book:** on real web pages that relationship was weak.
+- **Does not fit when:** symmetry is used as a beauty score. **Book:** on real web pages that relationship was weak (Tractinsky, section 19.2.1).
 - **If misused:** one side is empty for no reason.
 - **Check:** blur the screen and see whether the first-priority item sits near the center of weight or the starting point. Repeat with real photos and text.
 - **Basis:** **Book:** Clarke, chapter 6; Hass, section 3.4; Noam Tractinsky, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 19.2.1.
@@ -73,7 +73,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Fits when:** repeated comparison work is dense and first-time understanding is looser.
 - **Does not fit when:** spacing habits from another market are copied unchanged; see the Korean density values linked above.
 - **If misused:** a table gains space and a comparison splits across two screens.
-- **Check:** run the same task at two densities and compare scrolling, mistaken presses, and time. Keep pointer targets at least 24 by 24 CSS px.
+- **Check:** run the same task at two densities and compare scrolling, mistaken presses, and time. Keep pointer targets at least 24 by 24 CSS px, or meet one of the exceptions in WCAG 2.2 success criterion 2.5.8 (Target Size, Minimum, Level AA).
 - **Basis:** **Book:** Hass, sections 3.3 and 3.4; *Web Style Guide*, chapter 8. **Our judgment:** both rules under Decide.
 
 ## Opinionated Guidance

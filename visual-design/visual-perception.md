@@ -28,7 +28,7 @@ This page owns why elements look grouped, forward, or urgent. It links to the ow
 
 ## Reusable Method
 
-Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users.
+Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users. A sentence under Fits when, Does not fit when, If misused, or Check that carries no label is our judgment.
 
 Gestalt is a framework that organizes observed phenomena; it is not an explanation of their cause. **Book:** Jeff Johnson, *Designing with the Mind in Mind*, 2nd edition, 2014, chapter 2.
 
@@ -36,7 +36,7 @@ Gestalt is a framework that organizes observed phenomena; it is not an explanati
 
 - **Decide:** which signal says that items belong together. **Book:** proximity, similarity, a shared border, and a connecting line each make items read as one group. **Our judgment:** use one signal as the main one and escalate in this order: spacing, alignment, faint fill, border, rule.
 - **Fits when:** relationship is meaning, as in forms, lists, and settings.
-- **Does not fit when:** signals say different things. **Book:** some signals overpower others.
+- **Does not fit when:** signals say different things. **Book:** some signals overpower others (Healy, chapter 1).
 - **If misused:** a label reads as belonging to the field below it; card borders multiply until the grouping disappears.
 - **Check:** replace the wording with gray bars, ask someone to draw the groups, and compare with the real groups. At 320px width and 200% enlargement, measure that space inside a group stays smaller than space between groups.
 - **Basis:** **Book:** Johnson, chapter 2; Stephen Few, in *The Encyclopedia of Human-Computer Interaction*, 2nd edition (year unverified), section 35.3; Kieran Healy, *Data Visualization: A Practical Introduction*, 2nd edition web manuscript (year unverified), chapter 1; Patrick J. Lynch and Sarah Horton, *Web Style Guide*, 4th edition, 2016, chapter 8. **Our judgment:** the escalation order.
@@ -54,7 +54,7 @@ Gestalt is a framework that organizes observed phenomena; it is not an explanati
 
 - **Decide:** what must be seen at a glance. **Book:** a single differing attribute is noticed immediately, before the eye scans item by item. **Our judgment:** write down what must be noticed and reserve that attribute for it.
 - **Fits when:** errors, deadlines, and new notifications.
-- **Does not fit when:** everything on the screen is urgent. **Book:** if everything is emphasized, nothing is.
+- **Does not fit when:** everything on the screen is urgent. **Book:** if everything is emphasized, nothing is (*Web Style Guide*, chapter 8).
 - **If misused:** badges, discount prices, and errors share one red and the real error is missed.
 - **Check:** show the screen for five seconds and ask what is urgent. Ask again with real data that carries twelve badges.
 - **Basis:** **Book:** Healy, chapter 1; Few, section 35.3; *Web Style Guide*, chapter 8; Claus O. Wilke, *Fundamentals of Data Visualization*, 2019, chapters 4 and 20. **Our judgment:** reserving an attribute.
@@ -63,7 +63,7 @@ Gestalt is a framework that organizes observed phenomena; it is not an explanati
 
 - **Decide:** what has to be compared side by side. **Book:** working memory is small, so keep the things being compared visible together. **Our judgment:** reduce recall and eye travel, which is a different goal from reducing the number of elements.
 - **Fits when:** plan comparison and multi-step forms.
-- **Does not fit when:** it is read as "less is always easier." **Book:** an experiment found the most stripped-down chart harder to read.
+- **Does not fit when:** it is read as "less is always easier." **Book:** an experiment found the most stripped-down chart harder to read (Healy, chapter 1).
 - **If misused:** plans are split into tabs and the reader has to memorize the previous price.
 - **Check:** count returns to a previous view and values copied wrongly.
 - **Basis:** **Book:** Few, section 35.3; Wilke, chapter 20; Healy, chapter 1.

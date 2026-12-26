@@ -26,7 +26,7 @@ This page owns the choice of form and the honesty of the display. It links to th
 
 ## Reusable Method
 
-Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users. The three main authors support different parts, so several decisions rest on one book.
+Each decision marks its statements. **Book** is a claim found in the cited chapter, restated in our words. **Our judgment** is a choice this repository made; it has not been tested on screens or users. A sentence under Fits when, Does not fit when, If misused, or Check that carries no label is our judgment. The three main authors support different parts, so several decisions rest on one book.
 
 ### 1. Choose The Form
 
@@ -41,7 +41,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 
 - **Decide:** where the axis starts and what the filled area means. **Book:** filled area must be proportional to the value, so bars start at zero.
 - **Fits when:** bars and filled areas.
-- **Does not fit when:** the mark is a point or a line, which does not require zero. **Book:** for a small change, plot the difference instead of cutting the axis.
+- **Does not fit when:** the mark is a point or a line. **Book:** points and lines are read by position and do not require zero, and for a small change, plot the difference instead of cutting the axis (Wilke, chapter 17).
 - **If misused:** a 2% rise in sales looks doubled.
 - **Check:** compare the ratio of bar lengths with the ratio of values. Cover the numbers and ask how many times larger one looks.
 - **Basis:** **Book:** Claus O. Wilke, *Fundamentals of Data Visualization*, 2019, chapter 17 (one book for the bar rule); Kieran Healy, *Data Visualization: A Practical Introduction*, 2nd edition web manuscript (year unverified), chapter 1, showing that a sound axis can still mislead.
@@ -59,8 +59,8 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 
 - **Decide:** where names go. **Book:** prefer direct labels to a legend, and repeat color with shape or label.
 - **Fits when:** there are few groups and room for names.
-- **Does not fit when:** there are fifty names. **Book:** label only what you discuss and give the rest in a table.
-- **If misused:** a reader with color vision deficiency cannot tell the lines apart; labels overlap on a phone.
+- **Does not fit when:** there are fifty names. **Book:** label only what you discuss and give the rest in a table (Wilke, chapter 19).
+- **If misused:** **Book:** a reader with color vision deficiency cannot tell the lines apart (Wilke, chapters 19 and 20). **Our judgment:** labels overlap on a phone.
 - **Check:** grayscale, a color vision simulation, and WCAG 1.4.1.
 - **Basis:** **Book:** Wilke, chapters 19 and 20; Healy, chapter 1, on stacked bars.
 
@@ -78,7 +78,7 @@ Each decision marks its statements. **Book** is a claim found in the cited chapt
 - **Decide:** what decoration stays. **Our judgment:** strip a screen that is read every day; a figure seen once and meant to be remembered may use imagery tied to its subject. Do not use 3D.
 - **Fits when:** how often the screen is read is known.
 - **Does not fit when:** removal is treated as always right.
-- **If misused:** an axis is so faint that the points float.
+- **If misused:** **Book:** an axis is so faint that the points float (Wilke, chapter 23).
 - **Check:** remove elements one at a time and find where answers slow down.
 - **Basis:** **Book:** Few, chapter 35; Wilke, chapter 23; Healy, chapter 1. These disagree with each other. **Our judgment:** the conditions.
 
