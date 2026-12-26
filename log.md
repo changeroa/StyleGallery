@@ -1,5 +1,15 @@
 # StyleGallery Log
 
+## 2026-12-27
+
+Understood as: publish the documents and checks merged after 0.1.19 as `stylegallery` 0.1.20.
+
+- Bumped `package.json` to 0.1.20. No document, rule, threshold, or Layout pattern changed in this entry.
+- Moved document IDs from the four-branch folder move stay listed in `consumer-reference/agent-native/v2/moved-references.json`.
+
+Consumer reference: not_applicable
+Consumer reference reason: This change bumps the package version and selects no consumer-reference profile or record.
+
 ## 2026-12-26
 
 Understood as: collect the odd emoji and icon patterns seen in AI-made screens and images, separated by model, without claiming how often a model does them.
